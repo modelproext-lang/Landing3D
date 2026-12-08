@@ -1,0 +1,5 @@
+# Bloquea el acceso directo a la configuración y archivos internos
+<FilesMatch "^(config\.php|config\.example\.php|LEEME\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

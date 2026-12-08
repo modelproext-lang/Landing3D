@@ -1,18 +1,17 @@
 <?php
 /**
- * Recibe el formulario de la landing y lo envía por correo al alias de Odoo CRM.
- * Hosting: SiteGround (PHP con mail()).
+ * Recibe el formulario de la landing y crea la oportunidad en Odoo CRM por API (JSON-RPC),
+ * con cada dato en su campo. Si Odoo falla, manda el lead por correo para no perderlo.
  *
- * CONFIGURA ANTES DE PUBLICAR:
- *  - ODOO_ALIAS: alias de correo de Odoo que crea oportunidades (ej. ventas@tuempresa.odoo.com).
- *  - FROM_EMAIL: un buzón que EXISTA en protechmexico.com (SiteGround rechaza remitentes ajenos).
+ * Credenciales: NO van en este archivo ni en el repositorio.
+ * Copia config.example.php como config.php (mismo folder, o mejor una carpeta arriba
+ * de public_html) y llénalo en el servidor.
  */
-const ODOO_ALIAS = 'PENDIENTE@protechmexico.com';  // PENDIENTE
-const FROM_EMAIL = 'ofertas@protechmexico.com';    // PENDIENTE: confirmar que el buzón existe
-const COPY_TO    = '';                             // opcional: copia a un vendedor, ej. 'contacto@protechmexico.com'
-
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
+
+$cfgFile = is_file(__DIR__ . '/../odoo-config.php') ? __DIR__ . '/../odoo-config.php' : __DIR__ . '/config.php';
+$CFG = is_file($cfgFile) ? (require $cfgFile) : [];
 
 function out($ok, $err = '') {
     $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false;
@@ -38,44 +37,105 @@ if (f('website') !== '') out(true);
 $t0 = (int) f('t0', 20);
 if ($t0 > 0 && (microtime(true) * 1000 - $t0) < 3000) out(true);
 
-$nombre   = f('nombre', 80);
-$empresa  = f('empresa', 120);
-$whatsapp = f('whatsapp', 20);
-$correo   = f('correo', 120);
-$lic      = f('licencias', 10);
-$edicion  = f('edicion', 60);
-$modal    = f('modalidad', 30);
-
-$digits = preg_replace('/\D/', '', $whatsapp);
-if ($nombre === '' || $empresa === '' || strlen($digits) < 10 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+$L = [
+    'nombre'    => f('nombre', 80),
+    'empresa'   => f('empresa', 120),
+    'whatsapp'  => f('whatsapp', 20),
+    'correo'    => f('correo', 120),
+    'licencias' => f('licencias', 10),
+    'edicion'   => f('edicion', 80),
+    'modalidad' => f('modalidad', 40),
+];
+$digits = preg_replace('/\D/', '', $L['whatsapp']);
+if ($L['nombre'] === '' || $L['empresa'] === '' || strlen($digits) < 10 || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL)) {
     http_response_code(422); out(false, 'invalid');
 }
-if (strpos(ODOO_ALIAS, 'PENDIENTE') === 0) { http_response_code(503); out(false, 'not_configured'); }
+$phone = strlen($digits) === 10 ? '+52 ' . $digits : '+' . $digits;
 
 $utm = [];
 foreach (['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'] as $k) {
-    $v = f($k, 200); if ($v !== '') $utm[] = "$k: $v";
+    $v = f($k, 200); if ($v !== '') $utm[$k] = $v;
 }
 
-$subject = 'Oferta Fin de Año ZWCAD - ' . $empresa . ' - ' . $nombre;
-$body = "Nuevo lead de ofertas.protechmexico.com (Oferta de Fin de Año ZWCAD 2026)\n\n"
-      . "Nombre: $nombre\n"
-      . "Empresa: $empresa\n"
-      . "WhatsApp: $whatsapp\n"
-      . "Correo: $correo\n"
-      . "Licencias: " . ($lic ?: 'No indicó') . "\n"
-      . "Edición: " . ($edicion ?: 'No eligió') . "\n"
-      . "Modalidad: " . ($modal ?: 'No eligió') . "\n\n"
-      . "Origen:\n" . ($utm ? implode("\n", $utm) : 'Directo / sin UTM') . "\n"
-      . "Fecha: " . date('Y-m-d H:i') . " (hora del servidor)\n";
+/* ---------------- Odoo JSON-RPC ---------------- */
+function odoo_call($url, $service, $method, $args) {
+    $payload = json_encode(['jsonrpc' => '2.0', 'method' => 'call', 'id' => mt_rand(1, 1e9),
+        'params' => ['service' => $service, 'method' => $method, 'args' => $args]]);
+    $ch = curl_init(rtrim($url, '/') . '/jsonrpc');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $payload, CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_TIMEOUT => 15, CURLOPT_CONNECTTIMEOUT => 8]);
+    $raw = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    $res = json_decode((string)$raw, true);
+    if ($code !== 200 || !is_array($res) || isset($res['error'])) {
+        throw new Exception('odoo: ' . ($res['error']['data']['message'] ?? $res['error']['message'] ?? "HTTP $code"));
+    }
+    return $res['result'];
+}
+function odoo_kw($c, $uid, $model, $method, $args, $kw = []) {
+    return odoo_call($c['url'], 'object', 'execute_kw', [$c['db'], $uid, $c['api_key'], $model, $method, $args, (object)$kw]);
+}
+/** Busca un registro por nombre y lo crea si no existe (utm.source, utm.medium, utm.campaign, crm.tag). */
+function odoo_ref($c, $uid, $model, $name) {
+    $ids = odoo_kw($c, $uid, $model, 'search', [[['name', '=', $name]]], ['limit' => 1]);
+    return $ids ? $ids[0] : odoo_kw($c, $uid, $model, 'create', [['name' => $name]]);
+}
 
-$encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-$fromName   = '=?UTF-8?B?' . base64_encode('Ofertas ProTech') . '?=';
-$headers  = "From: $fromName <" . FROM_EMAIL . ">\r\n";
-$headers .= "Reply-To: " . $correo . "\r\n";
-$headers .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n";
-if (COPY_TO !== '') $headers .= "Cc: " . COPY_TO . "\r\n";
+function crear_en_odoo($c, $L, $phone, $utm) {
+    $uid = odoo_call($c['url'], 'common', 'authenticate', [$c['db'], $c['login'], $c['api_key'], (object)[]]);
+    if (!$uid) throw new Exception('odoo: autenticación');
 
-$ok = @mail(ODOO_ALIAS, $encSubject, $body, $headers, '-f' . FROM_EMAIL);
-if (!$ok) { http_response_code(500); out(false, 'mail'); }
-out(true);
+    $titulo = $L['empresa'] . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
+    $nota = '<p><b>Landing Oferta de Fin de Año ZWCAD 2026</b></p><ul>'
+          . '<li>Edición: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
+          . '<li>Modalidad: ' . htmlspecialchars($L['modalidad'] ?: 'No eligió') . '</li>'
+          . '<li>Licencias: ' . htmlspecialchars($L['licencias'] ?: 'No indicó') . '</li>'
+          . '<li>WhatsApp: ' . htmlspecialchars($L['whatsapp']) . '</li></ul>';
+    if ($utm) {
+        $nota .= '<p>Origen:</p><ul>';
+        foreach ($utm as $k => $v) $nota .= '<li>' . $k . ': ' . htmlspecialchars($v) . '</li>';
+        $nota .= '</ul>';
+    }
+
+    $vals = [
+        'name'         => $titulo,
+        'type'         => $c['lead_type'] ?? 'opportunity',
+        'contact_name' => $L['nombre'],
+        'partner_name' => $L['empresa'],
+        'email_from'   => $L['correo'],
+        'phone'        => $phone,
+        'description'  => $nota,
+    ];
+    if (!empty($c['team_id'])) $vals['team_id'] = (int)$c['team_id'];
+    if (!empty($c['user_id'])) $vals['user_id'] = (int)$c['user_id'];
+
+    // Campaña, medio y fuente: se ven en los reportes de Odoo
+    $camp = $utm['utm_campaign'] ?? ($c['campaign'] ?? 'Oferta Fin de Año ZWCAD 2026');
+    $vals['campaign_id'] = odoo_ref($c, $uid, 'utm.campaign', $camp);
+    $vals['source_id']   = odoo_ref($c, $uid, 'utm.source', $utm['utm_source'] ?? 'ofertas.protechmexico.com');
+    if (!empty($utm['utm_medium'])) $vals['medium_id'] = odoo_ref($c, $uid, 'utm.medium', $utm['utm_medium']);
+    if (!empty($c['tag'])) $vals['tag_ids'] = [[6, 0, [odoo_ref($c, $uid, 'crm.tag', $c['tag'])]]];
+
+    return odoo_kw($c, $uid, 'crm.lead', 'create', [$vals]);
+}
+
+function correo_respaldo($c, $L, $utm, $motivo) {
+    $to = $c['fallback_email'] ?? ''; $from = $c['from_email'] ?? '';
+    if ($to === '' || $from === '') return false;
+    $body = "Lead de ofertas.protechmexico.com que NO entró a Odoo ($motivo). Captúralo a mano:\n\n";
+    foreach ($L as $k => $v) $body .= ucfirst($k) . ': ' . ($v ?: '-') . "\n";
+    foreach ($utm as $k => $v) $body .= "$k: $v\n";
+    $h = "From: Ofertas ProTech <$from>\r\nReply-To: {$L['correo']}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+    return @mail($to, '=?UTF-8?B?' . base64_encode('Lead landing ZWCAD (respaldo) - ' . $L['empresa']) . '?=', $body, $h, '-f' . $from);
+}
+
+$listo = !empty($CFG['url']) && !empty($CFG['db']) && !empty($CFG['login']) && !empty($CFG['api_key']);
+if ($listo) {
+    try { crear_en_odoo($CFG, $L, $phone, $utm); out(true); }
+    catch (Exception $e) {
+        error_log('[landing-zwcad] ' . $e->getMessage());
+        if (correo_respaldo($CFG, $L, $utm, 'error de Odoo')) out(true);
+        http_response_code(502); out(false, 'odoo');
+    }
+}
+if (correo_respaldo($CFG, $L, $utm, 'Odoo sin configurar')) out(true);
+http_response_code(503); out(false, 'not_configured');
