@@ -132,11 +132,11 @@
   function tick() {
     var ms = DEADLINE - Date.now();
     var txt;
-    if (ms <= 0) { txt = 'Plan especial ZWCAD Standard desde $5,000 + IVA'; document.documentElement.classList.add('ended'); }
+    if (ms <= 0) { txt = 'Las promociones de Fin de Año terminaron'; document.documentElement.classList.add('ended'); }
     else {
       var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
-      txt = d >= 1 ? 'Perpetua −15% hasta el 18 de dic · quedan ' + d + (d === 1 ? ' día' : ' días') + ' ' + h + ' h'
-                   : 'Último día de la perpetua con 15%';
+      txt = d >= 1 ? 'Promociones hasta el 18 de dic · quedan ' + d + (d === 1 ? ' día' : ' días') + ' ' + h + ' h'
+                   : 'Último día de las promociones';
     }
     cd.textContent = txt;
   }
