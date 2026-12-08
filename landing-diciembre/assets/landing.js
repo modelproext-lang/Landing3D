@@ -198,5 +198,21 @@
     });
   });
 
+  /* ---------- Migración: lista con imagen que cambia ---------- */
+  $$('[data-mg]').forEach(function (mg) {
+    var items = $$('.mg-i', mg), media = $$('.mg-m', mg);
+    function go(k) {
+      items.forEach(function (b) { var on = b.getAttribute('data-k') === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      media.forEach(function (m) {
+        var on = m.getAttribute('data-k') === k; m.classList.toggle('on', on);
+        if (m.tagName === 'VIDEO') { if (on) { m.preload = 'auto'; var r = m.play(); if (r && r.catch) r.catch(function () {}); } else m.pause(); }
+      });
+    }
+    items.forEach(function (b) {
+      b.addEventListener('click', function () { go(b.getAttribute('data-k')); });
+      b.addEventListener('mouseenter', function () { if (hover) go(b.getAttribute('data-k')); });
+    });
+  });
+
   render();
 })();
