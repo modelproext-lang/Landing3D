@@ -43,9 +43,13 @@ body{margin:0;background:#fff}
 
 /* hero */
 .pt .hero{position:relative;overflow:hidden;background:#040f24;color:#c9d6ea;padding:clamp(40px,6vw,80px) 0}
-.pt .hero-bg{position:absolute;inset:0;background:url(../img/zwcad-bim-hero.webp) 70% center/cover no-repeat;opacity:.55}
-.pt .hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,15,36,.97) 0%,rgba(4,15,36,.85) 42%,rgba(4,15,36,.55) 100%)}
-.pt .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.pt .hero-bg{position:absolute;inset:0;background:url(../img/zwcad-bim-hero.webp) right center/cover no-repeat;opacity:.9}
+.pt .hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,15,36,.97) 0%,rgba(4,15,36,.9) 40%,rgba(4,15,36,.2) 68%,rgba(4,15,36,0) 80%)}
+@media(max-width:900px){.pt .hero-bg:after{background:linear-gradient(180deg,rgba(4,15,36,.88),rgba(4,15,36,.8))}}
+.pt .hero-in{position:relative}
+.pt .hero-txt{max-width:640px;padding-block:clamp(16px,3vw,40px)}
+.pt .btn-lg{padding:17px 30px;font-size:17px}
+.pt .fine a{color:#9bd6ff;text-decoration:underline}
 .pt .hero .eb{color:#7cc4ff}.pt .hero .eb:before{background:linear-gradient(90deg,#7cc4ff,#fff)}
 .pt .hero h1{color:#fff;font-size:clamp(32px,4.4vw,54px);margin-bottom:18px}
 .pt .hero .grad{background-image:linear-gradient(90deg,#3cabf6,#9bd6ff)}
@@ -83,7 +87,7 @@ body{margin:0;background:#fff}
 .pt .fok-i{width:56px;height:56px;border-radius:50%;background:#e7f8ee;color:var(--ok);font-size:28px;font-weight:800;display:grid;place-items:center;margin:0 auto}
 .pt .fok p{color:var(--m)}
 .pt [hidden]{display:none!important}
-@media(max-width:900px){.pt .hero-in{grid-template-columns:1fr}.pt .hero-bg{opacity:.35}}
+@media(max-width:900px){.pt .hero-bg{opacity:.35}}
 /* banner: red de datos que sigue al mouse (igual que la portada ZWCAD del sitio) */
 .pt .hero-bg{animation:zbZoom 16s ease-out both}
 .pt .hero-data{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 20%,#000 50%);mask-image:linear-gradient(90deg,transparent 20%,#000 50%)}
@@ -269,3 +273,13 @@ body{margin:0;background:#fff}
 .pt .pay>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--m)}
 .pt .pay>div>b{display:block;color:var(--n);font-size:15px;margin-bottom:2px}.pt .pay span b{color:var(--n)}
 @media(max-width:900px){.pt .pay{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}}
+
+/* cierre con formulario */
+.pt .final-in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pt .final .eb{color:#fff}.pt .final .eb:before{background:#fff}
+.pt .final-chk{list-style:none;display:grid;gap:10px;margin:22px 0;font-weight:600;color:#fff}
+.pt .final-chk li:before{content:"✓ ";color:#9bd6ff;font-weight:800}
+.pt .final .fcard{box-shadow:0 30px 60px -20px rgba(0,20,60,.6)}
+@media(max-width:900px){.pt .final-in{grid-template-columns:minmax(0,1fr)}.pt .final .fcard{max-width:520px;width:100%;margin:0 auto}}
+.pt .final .fcard-h{color:var(--n);-webkit-text-fill-color:var(--n)}
+.pt .final form .btn-p{background-color:var(--b);background-image:linear-gradient(to right,var(--g1),var(--g2),var(--g1));color:#fff}
