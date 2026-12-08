@@ -239,3 +239,33 @@ body{margin:0;background:#fff}
 
 /* oferta terminada */
 .ended .pt .dot{background:#94a3b8;animation:none}
+
+/* hero: precio alterno */
+.pt .hero-pr{margin-bottom:6px}
+.pt .hero-alt{font-size:15px;color:#c9d6ea;margin-bottom:24px}.pt .hero-alt s{color:#8fa3bf}.pt .hero-alt b{color:#fff}
+
+/* plan especial */
+.pt .plan-sec{background:#fff}
+.pt .ps{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;margin-top:36px;background:var(--l);border:1px solid var(--line);border-radius:22px;padding:32px}
+.pt .ps-tl{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.pt .ps-tl li{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+.pt .ps-tl li:not(.last):after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);z-index:1;width:22px;height:22px;border-radius:50%;background:var(--b);color:#fff;font-size:12px;display:grid;place-items:center}
+.pt .ps-tl li.last{background:var(--n);border-color:var(--n);color:#c9d6ea}
+.pt .ps-y{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--b);margin-bottom:8px}
+.pt .ps-tl li.last .ps-y{color:#7cc4ff}
+.pt .ps-tl b{font-size:30px;font-weight:700;color:var(--n);letter-spacing:-.02em}.pt .ps-tl li.last b{color:#fff}
+.pt .ps-tl small{font-size:13px;color:var(--m);margin-left:4px}
+.pt .ps-tl p{font-size:14px;color:var(--m);margin-top:8px}.pt .ps-tl li.last p{color:#c9d6ea}.pt .ps-tl strong{color:#3cf0a0}
+.pt .ps-chk{list-style:none;display:grid;gap:10px;font-size:15px;margin-bottom:20px}
+.pt .ps-chk li{padding-left:24px;position:relative}.pt .ps-chk li:before{content:"✓";position:absolute;left:0;color:var(--b);font-weight:800}
+.pt .ps-side .btn{width:100%}
+.pt .ps-vs{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px;padding:20px 24px;border-radius:16px;border:2px dashed #b9dcff;background:#f5fbff}
+.pt .ps-vs p{font-size:15px;color:var(--t)}.pt .ps-vs .btn{flex:none}
+@media(max-width:900px){.pt .ps{grid-template-columns:1fr;padding:22px}.pt .ps-vs{flex-direction:column;align-items:stretch;text-align:center}}
+@media(max-width:600px){.pt .ps-tl{grid-template-columns:1fr}.pt .ps-tl li:not(.last):after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
+
+/* formas de pago */
+.pt .pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.pt .pay>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--m)}
+.pt .pay>div>b{display:block;color:var(--n);font-size:15px;margin-bottom:2px}.pt .pay span b{color:var(--n)}
+@media(max-width:900px){.pt .pay{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}}

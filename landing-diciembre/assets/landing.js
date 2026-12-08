@@ -11,6 +11,7 @@
   var MODE_LABEL = { ind: 'Individual', red: 'Red (flotante)' };
   var MODE_WA = { ind: 'licencia individual', red: 'licencia de red' };
   var MODE_NOTE = { ind: 'Una licencia instalada en un equipo.', red: 'Instalada en un servidor y compartida por tu equipo. $1,000 MXN más por licencia.' };
+  var ANNUAL = { pro: { ind: 10800, red: 11240 }, mfg: { ind: 12600, red: 13040 } };
   var mode = 'ind';
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -39,6 +40,7 @@
       $('[data-f="save"]', card).textContent = money(save);
     });
     $('[data-mode-note]').textContent = MODE_NOTE[mode];
+    $$('[data-annual]').forEach(function (b) { b.textContent = money(ANNUAL[b.getAttribute('data-annual')][mode]); });
   }
   $$('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -67,6 +69,19 @@
       var k = a.closest('[data-plan]').getAttribute('data-plan');
       select(k);
       track('plan', { edicion: PLANS[k].name, modalidad: MODE_LABEL[mode] });
+      setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
+    });
+  });
+
+  /* Plan especial Standard */
+  $$('.pick-plan').forEach(function (a) {
+    a.addEventListener('click', function () {
+      form.edicion.value = 'Plan especial ZWCAD Standard ($5,000 año 1)';
+      form.modalidad.value = 'Plan especial 3 años';
+      $('[data-sel-text]').textContent = 'Plan especial ZWCAD Standard · $5,000 + IVA el primer año';
+      $('[data-sel]').hidden = false;
+      $$('a.wa').forEach(function (w) { w.href = waHref('Hola ProTech, me interesa el plan especial de ZWCAD Standard desde $5,000.'); });
+      track('plan', { edicion: 'Plan especial Standard' });
       setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
     });
   });
@@ -117,11 +132,11 @@
   function tick() {
     var ms = DEADLINE - Date.now();
     var txt;
-    if (ms <= 0) { txt = 'La Oferta de Fin de Año terminó'; document.documentElement.classList.add('ended'); }
+    if (ms <= 0) { txt = 'Plan especial ZWCAD Standard desde $5,000 + IVA'; document.documentElement.classList.add('ended'); }
     else {
       var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
-      txt = d >= 1 ? 'Termina el 18 de dic · quedan ' + d + (d === 1 ? ' día' : ' días') + ' ' + h + ' h'
-                   : 'Último día · termina hoy a las 11:59 p. m.';
+      txt = d >= 1 ? 'Perpetua −15% hasta el 18 de dic · quedan ' + d + (d === 1 ? ' día' : ' días') + ' ' + h + ' h'
+                   : 'Último día de la perpetua con 15%';
     }
     cd.textContent = txt;
   }
