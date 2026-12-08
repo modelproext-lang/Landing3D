@@ -127,5 +127,61 @@
   }
   tick(); setInterval(tick, 60000);
 
+  /* ---------- Banner: red de puntos que reacciona al mouse ---------- */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function () {
+    var cv = $('.hero-data'); if (!cv || reduce) return;
+    var host = cv.parentNode, ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), pts = [], mx = -1e4, my = -1e4, vis = true;
+    function size() {
+      var r = host.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(110, W * H / 9000)); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: W * (.2 + Math.random() * .8), y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .8, b: Math.random() });
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i], dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < 5200) { var f = (5200 - d2) / 5200 * .9; p.vx += dx / Math.sqrt(d2 + 1) * f * .18; p.vy += dy / Math.sqrt(d2 + 1) * f * .18; }
+        p.vx *= .985; p.vy *= .985;
+        if (Math.abs(p.vx) < .08) p.vx += (Math.random() - .5) * .04; if (Math.abs(p.vy) < .08) p.vy += (Math.random() - .5) * .04;
+        p.x += p.vx; p.y += p.vy; if (p.x < W * .15 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        for (var k = i + 1; k < pts.length; k++) { var q = pts[k], ex = p.x - q.x, ey = p.y - q.y, e = ex * ex + ey * ey;
+          if (e < 9000) { ctx.strokeStyle = 'rgba(90,184,255,' + (1 - e / 9000) * .35 + ')'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }
+        var near = d2 < 32000;
+        ctx.fillStyle = near ? 'rgba(155,230,255,.95)' : 'rgba(90,184,255,' + (.45 + p.b * .4) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, near ? p.r + 1 : p.r, 0, 6.283); ctx.fill();
+      }
+      if (mx > 0) for (var t = 0; t < pts.length; t++) { var a = pts[t], gx = a.x - mx, gy = a.y - my, g = gx * gx + gy * gy;
+        if (g < 32000) { ctx.strokeStyle = 'rgba(60,240,200,' + (1 - g / 32000) * .6 + ')'; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); } }
+      if (vis) requestAnimationFrame(draw);
+    }
+    host.addEventListener('mousemove', function (e) { var r = host.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    host.addEventListener('mouseleave', function () { mx = my = -1e4; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var was = vis; vis = es[0].isIntersecting; if (vis && !was) requestAnimationFrame(draw); }).observe(host);
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
+    size(); requestAnimationFrame(draw);
+  })();
+
+  /* ---------- BIM + IA: pestañas y videos al pasar el mouse o tocar ---------- */
+  $$('.bia-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-bia');
+      $$('.bia-tabs button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+      $$('[data-bia-panel]').forEach(function (p) {
+        var show = p.getAttribute('data-bia-panel') === k; p.hidden = !show;
+        if (!show) $$('.fn', p).forEach(stop);
+      });
+    });
+  });
+  function play(f) { var v = $('video', f); f.classList.add('on'); v.preload = 'auto'; var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+  function stop(f) { var v = $('video', f); f.classList.remove('on'); v.pause(); }
+  var hover = window.matchMedia && matchMedia('(hover: hover)').matches;
+  $$('.fn').forEach(function (f) {
+    if (hover) { f.addEventListener('mouseenter', function () { play(f); }); f.addEventListener('mouseleave', function () { stop(f); }); }
+    f.addEventListener('click', function () {
+      if (hover) return;
+      var on = f.classList.contains('on'); $$('.fn').forEach(stop); if (!on) play(f);
+    });
+  });
+
   render();
 })();

@@ -45,7 +45,7 @@ window.PT_CONFIG = {
 <main>
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div><canvas class="hero-data" aria-hidden="true"></canvas>
   <div class="w hero-in">
     <div class="hero-txt">
       <span class="eb">Oferta de Fin de Año · Hasta el 18 de diciembre</span>
@@ -53,10 +53,11 @@ window.PT_CONFIG = {
       <p class="lead">Pagas una vez y la licencia es tuya para siempre. Ahorra hasta <b>$10,147 MXN</b> en Standard, Professional o MFG.</p>
       <ul class="chk">
         <li>100% compatible con DWG</li>
-        <li>Sin suscripción</li>
-        <li>Individual o de red</li>
+        <li>Abre modelos BIM</li>
+        <li>Herramientas con IA</li>
         <li>Soporte en México</li>
       </ul>
+      <a class="hb" href="#bim-ia"><span class="hb-ring">RVT<br>&amp; IFC</span><span><b>Abre modelos BIM sin tener Revit</b><small>Revisa, extrae información y entrega en DWG. Ver funciones →</small></span></a>
       <div class="hero-pr">
         <span>Desde</span><s>$17,980</s><b>$15,283</b><small>MXN + IVA</small>
       </div>
@@ -212,11 +213,38 @@ window.PT_CONFIG = {
   </div>
 </section>
 
+<!-- BIM + IA -->
+<section class="bia" id="bim-ia">
+  <div class="w">
+    <div class="c">
+      <span class="eb">Por qué ZWCAD es diferente</span>
+      <h2>Enfoque BIM e inteligencia artificial, en el CAD que ya conoces</h2>
+      <p class="lead">Abre modelos de Revit e IFC, y deja que la IA haga el trabajo repetitivo. Pasa el mouse o toca cada función para verla en acción.</p>
+    </div>
+    <div class="bia-tabs" role="tablist" aria-label="Tipo de función">
+      <button type="button" role="tab" aria-selected="true" class="on" data-bia="bim">BIM</button>
+      <button type="button" role="tab" aria-selected="false" data-bia="ia">Inteligencia artificial</button>
+    </div>
+    <div class="bia-grid" data-bia-panel="bim">
+      <figure class="fn"><div class="fn-m"><video muted loop playsinline preload="none" poster="img/fn-rvt.webp" src="img/fn-rvt.mp4"></video><span class="fn-play" aria-hidden="true"></span></div><figcaption><h3>Importación RVT <span class="nw">Nuevo</span></h3><p>Abre modelos de Revit directamente, sin tener Revit instalado. Ve el modelo 3D y sus propiedades.</p></figcaption></figure>
+      <figure class="fn"><div class="fn-m"><video muted loop playsinline preload="none" poster="img/fn-ifc.webp" src="img/fn-ifc.mp4"></video><span class="fn-play" aria-hidden="true"></span></div><figcaption><h3>Importación IFC <span class="nw">Nuevo</span></h3><p>Importa, edita y exporta IFC, el formato abierto de intercambio BIM. Colabora con cualquier software BIM.</p></figcaption></figure>
+      <figure class="fn"><div class="fn-m"><video muted loop playsinline preload="none" poster="img/fn-section.webp" src="img/fn-section.mp4"></video><span class="fn-play" aria-hidden="true"></span></div><figcaption><h3>Section Box <span class="nw">Nuevo</span></h3><p>Corta el modelo 3D con una caja de sección para ver su interior y obtener cortes en tiempo real.</p></figcaption></figure>
+    </div>
+    <div class="bia-grid" data-bia-panel="ia" hidden>
+      <figure class="fn"><div class="fn-m"><video muted loop playsinline preload="none" poster="img/fn-smart-match.webp" src="img/fn-smart-match.mp4"></video><span class="fn-play" aria-hidden="true"></span></div><figcaption><h3>Smart Match <span class="nw ia">IA</span></h3><p>Identifica formas idénticas en el plano y las edita todas a la vez. Menos errores en planos grandes.</p></figcaption></figure>
+      <figure class="fn"><div class="fn-m"><video muted loop playsinline preload="none" poster="img/fn-similar-search.webp" src="img/fn-similar-search.mp4"></video><span class="fn-play" aria-hidden="true"></span></div><figcaption><h3>Similar Search <span class="nw ia">IA</span></h3><p>Encuentra bloques y diseños parecidos aunque tengan otro nombre, para reutilizarlos sin redibujar.</p></figcaption></figure>
+      <figure class="fn"><div class="fn-m"><video muted loop playsinline preload="none" poster="img/fn-smart-plot.webp" src="img/fn-smart-plot.mp4"></video><span class="fn-play" aria-hidden="true"></span></div><figcaption><h3>Smart Plot <span class="nw">Smart</span></h3><p>Detecta los marcos de tus planos y los imprime o exporta a PDF por lotes, en un clic.</p></figcaption></figure>
+    </div>
+    <p class="bia-note">La importación RVT e IFC y las herramientas de IA vienen en <b>ZWCAD Professional y MFG</b>. Funciones BIM disponibles desde ZWCAD 2026 V3.0.</p>
+    <div class="ctas ctas-c"><a class="btn btn-p" href="#precios">Ver precios de Professional</a></div>
+  </div>
+</section>
+
 <!-- POR QUÉ ZWCAD -->
 <section class="why">
   <div class="w">
     <div class="c">
-      <span class="eb">Por qué ZWCAD</span>
+      <span class="eb">Cambio sin fricción</span>
       <h2>Trabaja igual que siempre, pagando menos</h2>
       <p class="lead">Tu equipo sigue con sus archivos, comandos y rutinas. Lo que cambia es el costo.</p>
     </div>
