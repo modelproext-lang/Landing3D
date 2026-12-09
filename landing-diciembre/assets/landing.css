@@ -906,3 +906,14 @@ body{margin:0;background:#fff}
 .pt .lt-mode .c2-per,.pt .lt-mode .c2-kpis,.pt .lt-mode .c2-ch,.pt .lt-mode [data-cc="msg"],.pt .lt-mode [data-cc="how"],.pt .lt-mode .calc-go,.pt .lt-mode label[for="cc-cur"]{display:none}
 .pt .lt-mode .calc-out{justify-content:center}
 .pt .lt-mode .c2-sp{margin-top:8px}
+/* Comparativa: selector tipo switch y fix de columna LT (choque con .lt) */
+.pt .vr-pick{display:flex;width:fit-content;max-width:100%;gap:4px;margin:26px auto 0;padding:5px;border-radius:999px;background:#e8f1fb;border:1px solid #d5e5f7}
+.pt .vr-pick button{padding:11px 22px;border:0;border-radius:999px;background:transparent;box-shadow:none;text-align:center;transform:none}
+.pt .vr-pick button:before,.pt .vr-pick .vr-pk,.pt .vr-pick small{display:none}
+.pt .vr-pick button:hover{transform:none;background:rgba(255,255,255,.55)}
+.pt .vr-pick button.on{background:#fff;box-shadow:0 6px 16px -8px rgba(11,27,51,.35)}
+.pt .vr-pick b{font-size:15px;margin:0;color:#6b7a90;white-space:nowrap}
+.pt .vr-pick button.on b{color:var(--n)}
+.pt .vr-pick b em{font-size:13px}
+.pt .vr-c.lt{max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;scroll-margin:0}
+@media(max-width:760px){.pt .vr-pick{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:16px}.pt .vr-pick button{padding:10px 8px;border-radius:12px}.pt .vr-pick b{font-size:13px;white-space:normal;line-height:1.25}.pt .vr-pick b em{display:block;font-size:11.5px}}
