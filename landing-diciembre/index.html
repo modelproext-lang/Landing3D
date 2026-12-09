@@ -215,8 +215,8 @@ window.PT_CONFIG = {
         <form class="calc-in" onsubmit="return false" novalidate>
           <div class="calc-f"><span class="calc-l" id="cc-al">Selecciona tu versión de AutoCAD®</span>
             <div class="c2-ac" role="radiogroup" aria-labelledby="cc-al">
-              <button type="button" role="radio" aria-checked="true" class="on" data-ac="full"><b>AutoCAD®</b><small>vs ZWCAD Professional</small></button>
-              <button type="button" role="radio" aria-checked="false" data-ac="lt"><b>AutoCAD LT®</b><small>vs ZWCAD Standard</small></button>
+              <button type="button" role="radio" aria-checked="true" class="on" data-ac="full"><span class="c2-if">Si usas</span><b>AutoCAD®</b><small>Tu opción: <em>ZWCAD Professional</em></small></button>
+              <button type="button" role="radio" aria-checked="false" data-ac="lt"><span class="c2-if">Si usas</span><b>AutoCAD LT®</b><small>Tu opción: <em>ZWCAD Standard</em></small></button>
             </div>
             <p class="c2-vs" data-cc="vs">Comparamos con <b>ZWCAD Professional</b>, licencia perpetua.</p>
           </div>
@@ -237,11 +237,14 @@ window.PT_CONFIG = {
           </div>
           <div class="c2-kpis">
             <div class="c2-kpi sv"><small>Ahorro acumulado</small><b data-cc="save">$0</b><span data-cc="pct">0% menos</span></div>
-            <div class="c2-kpi"><small data-cc="acname">AutoCAD®</small><b data-cc="sub">$0</b><span>suscripción total</span></div>
-            <div class="c2-kpi zw"><small data-cc="zname">ZWCAD Professional</small><b data-cc="zw">$0</b><span>pago único</span></div>
+            <div class="c2-cmp">
+              <div class="c2-kpi ac"><small data-cc="acname">AutoCAD®</small><b data-cc="sub">$0</b><ul><li>Suscripción: pagas cada año</li><li data-cc="acy">Total en 3 años</li></ul></div>
+              <span class="c2-vsc" aria-hidden="true">VS</span>
+              <div class="c2-kpi zw"><small data-cc="zname">ZWCAD Professional</small><b data-cc="zw">$0</b><ul><li>Licencia perpetua: pago único</li><li>Es tuya para siempre</li></ul></div>
+            </div>
           </div>
           <div class="c2-ch">
-            <p class="c2-cht">Ahorro acumulado por año</p>
+            <div class="c2-chh"><p class="c2-cht">Lo que pagas acumulado por año</p><span class="c2-lg"><i class="ac"></i><span data-cc="lgac">AutoCAD®</span><i class="zw"></i><span data-cc="lgzw">ZWCAD</span></span></div>
             <div class="c2-bars" data-cc="bars"></div>
           </div>
           <p class="calc-msg" data-cc="msg"></p>

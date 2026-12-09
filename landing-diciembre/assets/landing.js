@@ -316,7 +316,7 @@
     function num(s) { return Math.max(0, parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0); }
     function yrs(n) { return n + (n === 1 ? ' año' : ' años'); }
     function lic(n) { return n + (n === 1 ? ' licencia' : ' licencias'); }
-    function short(v) { var a = Math.abs(v), s = v < 0 ? '−' : ''; return s + '$' + (a >= 1e6 ? (a / 1e6).toFixed(1).replace('.0', '') + 'M' : a >= 1e4 ? Math.round(a / 1e3) + 'k' : Math.round(a).toLocaleString('en-US')); }
+    function short(v) { var a = Math.abs(v), s = v < 0 ? '−' : ''; return s + '$' + (a >= 1e6 ? (a / 1e6).toFixed(1).replace('.0', '') + 'M' : a >= 1e4 ? Math.round(a / 1e3) + 'k' : a >= 1e3 ? (a / 1e3).toFixed(1).replace('.0', '') + 'k' : Math.round(a).toLocaleString('en-US')); }
     var last = null;
     function calc() {
       var k = AC[st.ac].zw, P = PLANS[k], p = P[st.t], price = Math.round(p.list * 0.85);
@@ -327,16 +327,17 @@
       return { k: k, P: P, p: p, price: price, zw: zw, sub: sub, save: save, pct: pct, yearly: yearly, pay: pay };
     }
     function bars(r) {
-      var max = Math.max.apply(null, r.yearly.map(Math.abs).concat([1]));
-      var hasNeg = r.yearly.some(function (v) { return v < 0; }), hasPos = r.yearly.some(function (v) { return v > 0; });
-      var html = '';
-      r.yearly.forEach(function (v, i) {
-        var h = Math.max(.03, Math.abs(v) / max);
-        html += '<div class="c2-b' + (v < 0 ? ' neg' : '') + '" style="--hp:' + h.toFixed(3) + ';--d:' + (i * .08) + 's"><span class="c2-bv">' + short(v) + '</span><i></i><small>Año ' + (i + 1) + '</small></div>';
-      });
-      var box = o('bars'); box.innerHTML = html;
-      box.className = 'c2-bars' + (hasNeg && hasPos ? ' mix' : hasNeg ? ' allneg' : '');
-      box.style.setProperty('--n', r.yearly.length);
+      var ac = [], zw = [], y;
+      for (y = 1; y <= st.y; y++) { ac.push(st.cur * st.n * y); zw.push(r.zw); }
+      var max = Math.max.apply(null, ac.concat(zw).concat([1])), html = '';
+      for (y = 0; y < st.y; y++) {
+        html += '<div class="c2-g" style="--d:' + (y * .08) + 's">' +
+          '<div class="c2-pair">' +
+            '<div class="c2-b ac" style="--hp:' + Math.max(.03, ac[y] / max).toFixed(3) + '"><span class="c2-bv">' + short(ac[y]) + '</span><i></i></div>' +
+            '<div class="c2-b zw' + (y ? ' rep' : '') + '" style="--hp:' + Math.max(.03, zw[y] / max).toFixed(3) + '"><span class="c2-bv">' + short(zw[y]) + '</span><i></i></div>' +
+          '</div><small>Año ' + (y + 1) + '</small></div>';
+      }
+      var box = o('bars'); box.innerHTML = html; box.style.setProperty('--n', st.y);
     }
     function render() {
       var r = calc(); last = r;
@@ -347,7 +348,10 @@
       o('sub').textContent = money(r.sub);
       o('zw').textContent = money(r.zw);
       o('acname').textContent = AC[st.ac].name;
-      o('zname').textContent = r.P.name.replace(' 2026', '').replace('ZWCAD ', 'ZWCAD ');
+      o('zname').textContent = r.P.name.replace(' 2026', '') + ' · ' + MODE_LABEL[st.t];
+      o('acy').textContent = 'Total en ' + yrs(st.y);
+      o('lgac').textContent = AC[st.ac].name;
+      o('lgzw').textContent = r.P.name.replace(' 2026', '');
       o('vs').innerHTML = 'Comparamos con <b>' + r.P.name.replace(' 2026', '') + '</b>, licencia perpetua.';
       out.classList.toggle('neg', r.save < 0);
       var msg;
