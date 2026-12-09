@@ -307,84 +307,105 @@
   /* ---------- Calculadora de ahorro ---------- */
   (function () {
     var c = $('.calc'); if (!c) return;
-    var st = { cur: 28260, n: 1, y: 3, v: 'pro', t: 'ind', ym: false };
+    var AC = { full: { name: 'AutoCAD®', price: 28260, zw: 'std' }, lt: { name: 'AutoCAD LT®', price: 6840, zw: 'std' } };
+    AC.full.zw = 'pro';
+    var LT_REF = 6840;
+    var st = { ac: 'full', cur: 28260, n: 1, y: 3, t: 'ind' };
     var o = function (k) { return $('[data-cc="' + k + '"]', c); };
-    var cur = $('#cc-cur'), nIn = $('#cc-n'), ymIn = $('#cc-ym'), out = $('.calc-out', c);
+    var cur = $('#cc-cur'), nIn = $('#cc-n'), out = $('.calc-out', c);
     function num(s) { return Math.max(0, parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0); }
     function yrs(n) { return n + (n === 1 ? ' año' : ' años'); }
     function lic(n) { return n + (n === 1 ? ' licencia' : ' licencias'); }
+    function short(v) { var a = Math.abs(v), s = v < 0 ? '−' : ''; return s + '$' + (a >= 1e6 ? (a / 1e6).toFixed(1).replace('.0', '') + 'M' : a >= 1e4 ? Math.round(a / 1e3) + 'k' : Math.round(a).toLocaleString('en-US')); }
     var last = null;
     function calc() {
-      var P = PLANS[st.v], p = P[st.t], price = Math.round(p.list * 0.85);
-      var sub = st.cur * st.n * st.y;
-      var ymTot = st.ym ? p.ym * st.n * (st.y - 1) : 0;
-      var zw = price * st.n + ymTot;
-      var save = sub - zw, pct = sub > 0 ? Math.round(save / sub * 100) : 0;
-      /* Año en que la licencia perpetua se paga sola (sin incrementos supuestos) */
-      var pay = 0;
-      for (var y = 1; y <= 10; y++) { var zy = price * st.n + (st.ym ? p.ym * st.n * (y - 1) : 0); if (st.cur * st.n * y >= zy) { pay = y; break; } }
-      return { P: P, p: p, price: price, sub: sub, zw: zw, ymTot: ymTot, save: save, pct: pct, pay: pay };
+      var k = AC[st.ac].zw, P = PLANS[k], p = P[st.t], price = Math.round(p.list * 0.85);
+      var zw = price * st.n, yearly = [];
+      for (var y = 1; y <= st.y; y++) yearly.push(st.cur * st.n * y - zw);
+      var sub = st.cur * st.n * st.y, save = sub - zw, pct = sub > 0 ? Math.round(save / sub * 100) : 0, pay = 0;
+      for (var z = 1; z <= 10; z++) { if (st.cur * st.n * z >= zw) { pay = z; break; } }
+      return { k: k, P: P, p: p, price: price, zw: zw, sub: sub, save: save, pct: pct, yearly: yearly, pay: pay };
+    }
+    function bars(r) {
+      var max = Math.max.apply(null, r.yearly.map(Math.abs).concat([1]));
+      var hasNeg = r.yearly.some(function (v) { return v < 0; }), hasPos = r.yearly.some(function (v) { return v > 0; });
+      var html = '';
+      r.yearly.forEach(function (v, i) {
+        var h = Math.max(.03, Math.abs(v) / max);
+        html += '<div class="c2-b' + (v < 0 ? ' neg' : '') + '" style="--hp:' + h.toFixed(3) + ';--d:' + (i * .08) + 's"><span class="c2-bv">' + short(v) + '</span><i></i><small>Año ' + (i + 1) + '</small></div>';
+      });
+      var box = o('bars'); box.innerHTML = html;
+      box.className = 'c2-bars' + (hasNeg && hasPos ? ' mix' : hasNeg ? ' allneg' : '');
+      box.style.setProperty('--n', r.yearly.length);
     }
     function render() {
       var r = calc(); last = r;
-      var name = r.P.name.replace(' 2026', '').replace('MFG', 'MFG') + ' · ' + MODE_LABEL[st.t];
-      o('k').textContent = 'Tu ahorro estimado en ' + yrs(st.y);
+      var zname = r.P.name.replace(' 2026', '') + ' · ' + MODE_LABEL[st.t];
+      o('k').textContent = '¿Cuánto puedes ahorrar en ' + yrs(st.y) + '?';
       o('save').textContent = r.save >= 0 ? money(r.save) : '−' + money(-r.save);
-      o('pct').textContent = r.save >= 0 ? r.pct + '% menos' : 'Aún no hay ahorro';
+      o('pct').textContent = r.save >= 0 ? r.pct + '% menos que tu suscripción' : 'Aún no hay ahorro en este periodo';
       o('sub').textContent = money(r.sub);
       o('zw').textContent = money(r.zw);
-      o('zname').textContent = name;
-      var mx = Math.max(r.sub, r.zw, 1);
-      o('ba').style.width = (r.sub / mx * 100) + '%';
-      o('bb').style.width = (r.zw / mx * 100) + '%';
+      o('acname').textContent = AC[st.ac].name;
+      o('zname').textContent = r.P.name.replace(' 2026', '').replace('ZWCAD ', 'ZWCAD ');
+      o('vs').innerHTML = 'Comparamos con <b>' + r.P.name.replace(' 2026', '') + '</b>, licencia perpetua.';
       out.classList.toggle('neg', r.save < 0);
       var msg;
       if (r.save >= 0 && r.pay === 1) msg = 'Pagas menos desde el primer año, y la licencia sigue siendo tuya.';
       else if (r.save >= 0) msg = 'Tu licencia se paga sola en el año ' + r.pay + '. Desde ahí, todo es ahorro.';
-      else if (r.pay) msg = 'En ' + yrs(st.y) + ' la suscripción cuesta menos. Con estos montos, la licencia perpetua se paga sola en el año ' + r.pay + '.';
-      else msg = 'Con estos montos la suscripción cuesta menos. Platica con un asesor sobre la opción que más te conviene.';
+      else if (r.pay) msg = 'Con estos montos, la licencia perpetua se paga sola en el año ' + r.pay + '.';
+      else msg = 'Con estos montos la suscripción cuesta menos en este periodo.';
       o('msg').textContent = msg;
-      o('ymtxt').textContent = 'Opcional. ' + money(r.p.ym) + ' por licencia al año como valor de referencia. El 1.er año ya va incluido gratis.';
-      o('how').textContent = 'Cálculo: suscripción ' + money(st.cur) + ' × ' + lic(st.n) + ' × ' + yrs(st.y) + '. ZWCAD: ' + money(r.price) + ' × ' + lic(st.n) +
-        ' (pago único de contado con 15%)' + (st.ym && st.y > 1 ? ' + mantenimiento ' + money(r.p.ym) + ' × ' + lic(st.n) + ' × ' + yrs(st.y - 1) : '') +
-        '. Sin incrementos futuros supuestos. MXN sin IVA.';
+      o('sp').hidden = !(st.ac === 'lt' || st.cur < LT_REF);
+      o('how').textContent = 'Cálculo: ' + AC[st.ac].name + ' ' + money(st.cur) + ' × ' + lic(st.n) + ' × ' + yrs(st.y) + ' vs ' + r.P.name.replace(' 2026', '') + ' ' + money(r.price) + ' × ' + lic(st.n) +
+        ' (pago único de contado con 15%). Sin incrementos futuros supuestos. MXN sin IVA.';
+      bars(r);
     }
     function seg(g, v) {
       $$('[data-g="' + g + '"] button', c).forEach(function (b) { var on = b.getAttribute('data-v') === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
     }
-    $$('.calc-seg', c).forEach(function (g) {
+    $$('[data-g]', c).forEach(function (g) {
       var k = g.getAttribute('data-g');
       $$('button', g).forEach(function (b) {
         b.addEventListener('click', function () { var v = b.getAttribute('data-v'); st[k] = k === 'y' ? +v : v; seg(k, v); render(); });
       });
     });
-    function refOn() { $$('.calc-ref button', c).forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-c') === st.cur); }); }
-    cur.addEventListener('input', function () { st.cur = num(cur.value); refOn(); render(); });
-    cur.addEventListener('blur', function () { cur.value = st.cur.toLocaleString('en-US'); });
-    $$('.calc-ref button', c).forEach(function (b) {
+    $$('.c2-ac button', c).forEach(function (b) {
       b.addEventListener('click', function () {
-        st.cur = +b.getAttribute('data-c'); cur.value = st.cur.toLocaleString('en-US');
-        if (st.cur < 15000) { st.v = 'std'; seg('v', 'std'); }
-        refOn(); render();
+        st.ac = b.getAttribute('data-ac'); st.cur = AC[st.ac].price; cur.value = st.cur.toLocaleString('en-US');
+        $$('.c2-ac button', c).forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+        render();
       });
     });
+    cur.addEventListener('input', function () { st.cur = num(cur.value); render(); });
+    cur.addEventListener('blur', function () { cur.value = st.cur.toLocaleString('en-US'); });
     function setN(n) { st.n = Math.max(1, Math.min(200, n || 1)); render(); }
     nIn.addEventListener('input', function () { setN(parseInt(nIn.value, 10)); });
     nIn.addEventListener('blur', function () { nIn.value = st.n; });
     $$('.calc-qty button', c).forEach(function (b) { b.addEventListener('click', function () { setN(st.n + +b.getAttribute('data-q')); nIn.value = st.n; }); });
-    ymIn.addEventListener('change', function () { st.ym = ymIn.checked; render(); });
-    $('.calc-go', c).addEventListener('click', function () {
+    function summary(r) {
+      return 'Usa ' + AC[st.ac].name + ' · paga ' + money(st.cur) + '/año por licencia · ' + lic(st.n) + ' · ' + MODE_LABEL[st.t] + ' · periodo ' + yrs(st.y) +
+        ' · compara con ' + r.P.name + ' · suscripción ' + money(r.sub) + ' vs ZWCAD ' + money(r.zw) + ' · ahorro ' + money(r.save) + ' (' + r.pct + '%)';
+    }
+    function toForm(interes, label, ev) {
       var r = last || calc();
       form.edicion.value = r.P.name;
       form.modalidad.value = MODE_LABEL[st.t] + (pay ? ' · ' + pay : '');
-      form.calculo.value = 'Paga hoy ' + money(st.cur) + '/año por licencia · ' + lic(st.n) + ' · periodo ' + yrs(st.y) + ' · ' + r.P.name + ' ' + MODE_LABEL[st.t] +
-        ' · mantenimiento desde año 2: ' + (st.ym ? 'sí' : 'no') + ' · suscripción ' + money(r.sub) + ' vs ZWCAD ' + money(r.zw) + ' · ahorro ' + money(r.save) + ' (' + r.pct + '%)';
-      if (st.cur === 6840 && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
+      form.calculo.value = summary(r);
+      if (interes) form.interes.value = interes;
+      else if (st.ac === 'lt' && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
       setLic(st.n);
-      var msg = 'Hola ProTech, calculé mi ahorro con ZWCAD: ' + r.P.name + ' ' + MODE_LABEL[st.t] + ', ' + lic(st.n) + ', hoy pago ' + money(st.cur) + ' al año por licencia. Quiero una propuesta personalizada.';
+      var msg = 'Hola ProTech, calculé mi ahorro con ZWCAD: uso ' + AC[st.ac].name.replace('®', '') + ', ' + lic(st.n) + ', pago ' + money(st.cur) + ' al año por licencia. ' + (interes ? 'Quiero conocer sus planes especiales.' : 'Quiero una propuesta personalizada.');
       $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
-      track('plan', { origen: 'calculadora', edicion: r.P.name, licencias: st.n, ahorro: Math.round(r.save) });
-      goForm(r.P.name + ' · ' + MODE_LABEL[st.t] + ' · ' + lic(st.n) + ' · cálculo de ahorro a ' + yrs(st.y));
+      track('plan', { origen: ev, edicion: r.P.name, licencias: st.n, ahorro: Math.round(r.save) });
+      goForm(label);
+    }
+    $('.calc-go', c).addEventListener('click', function () {
+      var r = last || calc();
+      toForm('', r.P.name.replace(' 2026', '') + ' · ' + MODE_LABEL[st.t] + ' · ' + lic(st.n) + ' · cálculo de ahorro a ' + yrs(st.y), 'calculadora');
+    });
+    $('.c2-sp-go', c).addEventListener('click', function () {
+      toForm('Usuario AutoCAD LT · planes especiales', 'Quiero conocer los planes especiales para usuarios de AutoCAD LT', 'calculadora_plan_especial');
     });
     render();
   })();

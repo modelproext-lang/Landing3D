@@ -205,43 +205,56 @@ window.PT_CONFIG = {
       </div>
       <a class="vb-go" href="#calculadora"><span><b>¿Cuánto ahorrarías tú?</b> Calcula tu ahorro con tus propios números.</span><span class="vb-btn">Usar la calculadora <i aria-hidden="true">→</i></span></a>
     </div>
-    <div class="calc" id="calculadora">
+    <div class="calc c2" id="calculadora">
       <div class="calc-h">
         <span class="eb">Calculadora de ahorro</span>
         <h3>Calcula cuánto ahorras con tus propios números</h3>
-        <p>Captura lo que pagas hoy por tu suscripción CAD y compáralo con licencias perpetuas ZWCAD a precio de promoción.</p>
+        <p>Compara lo que pagas hoy por AutoCAD® con una licencia perpetua ZWCAD a precio de promoción.</p>
       </div>
       <div class="calc-g">
         <form class="calc-in" onsubmit="return false" novalidate>
-          <label class="calc-f" for="cc-cur"><span class="calc-l">¿Cuánto pagas al año por tu suscripción CAD? <small>Por licencia, MXN sin IVA</small></span>
-            <span class="calc-money"><span>$</span><input id="cc-cur" type="text" inputmode="numeric" value="28,260" autocomplete="off"><em>/ año</em></span></label>
-          <div class="calc-ref" role="group" aria-label="Montos de referencia"><span>Referencia:</span><button type="button" data-c="28260" class="on">AutoCAD® $28,260</button><button type="button" data-c="6840">AutoCAD LT® $6,840</button></div>
-          <div class="calc-row">
-            <div class="calc-f"><span class="calc-l" id="cc-nl">Número de licencias</span>
-              <span class="calc-qty" role="group" aria-labelledby="cc-nl"><button type="button" data-q="-1" aria-label="Quitar una licencia">−</button><input id="cc-n" type="number" min="1" max="200" value="1" inputmode="numeric" aria-labelledby="cc-nl"><button type="button" data-q="1" aria-label="Agregar una licencia">+</button></span></div>
-            <div class="calc-f"><span class="calc-l" id="cc-yl">Periodo</span>
-              <span class="calc-seg" role="radiogroup" aria-labelledby="cc-yl" data-g="y"><button type="button" role="radio" aria-checked="false" data-v="1">1 año</button><button type="button" role="radio" aria-checked="true" class="on" data-v="3">3 años</button><button type="button" role="radio" aria-checked="false" data-v="5">5 años</button></span></div>
+          <div class="calc-f"><span class="calc-l" id="cc-al">Selecciona tu versión de AutoCAD®</span>
+            <div class="c2-ac" role="radiogroup" aria-labelledby="cc-al">
+              <button type="button" role="radio" aria-checked="true" class="on" data-ac="full"><b>AutoCAD®</b><small>vs ZWCAD Professional</small></button>
+              <button type="button" role="radio" aria-checked="false" data-ac="lt"><b>AutoCAD LT®</b><small>vs ZWCAD Standard</small></button>
+            </div>
+            <p class="c2-vs" data-cc="vs">Comparamos con <b>ZWCAD Professional</b>, licencia perpetua.</p>
           </div>
-          <div class="calc-f"><span class="calc-l" id="cc-vl">Versión de ZWCAD</span>
-            <span class="calc-seg" role="radiogroup" aria-labelledby="cc-vl" data-g="v"><button type="button" role="radio" aria-checked="false" data-v="std">Standard</button><button type="button" role="radio" aria-checked="true" class="on" data-v="pro">Professional</button><button type="button" role="radio" aria-checked="false" data-v="mfg">MFG</button></span></div>
-          <div class="calc-f"><span class="calc-l" id="cc-tl">Tipo de licencia</span>
-            <span class="calc-seg" role="radiogroup" aria-labelledby="cc-tl" data-g="t"><button type="button" role="radio" aria-checked="true" class="on" data-v="ind">Standalone</button><button type="button" role="radio" aria-checked="false" data-v="red">Network</button></span></div>
-          <label class="calc-chk"><input type="checkbox" id="cc-ym"><span><b>Incluir mantenimiento a partir del 2.º año</b> <small data-cc="ymtxt">Opcional. Valor de referencia por licencia al año. El 1.er año ya va incluido gratis.</small></span></label>
+          <label class="calc-f" for="cc-cur"><span class="calc-l">¿Cuánto pagas al año por licencia? <small>Precio de lista precargado; cámbialo si pagas otro monto. MXN sin IVA.</small></span>
+            <span class="calc-money"><span>$</span><input id="cc-cur" type="text" inputmode="numeric" value="28,260" autocomplete="off"><em>/ año</em></span></label>
+          <div class="calc-row">
+            <div class="calc-f"><span class="calc-l" id="cc-nl">Licencias</span>
+              <span class="calc-qty" role="group" aria-labelledby="cc-nl"><button type="button" data-q="-1" aria-label="Quitar una licencia">−</button><input id="cc-n" type="number" min="1" max="200" value="1" inputmode="numeric" aria-labelledby="cc-nl"><button type="button" data-q="1" aria-label="Agregar una licencia">+</button></span></div>
+            <div class="calc-f"><span class="calc-l" id="cc-tl">Tipo de licencia</span>
+              <span class="calc-seg" role="radiogroup" aria-labelledby="cc-tl" data-g="t"><button type="button" role="radio" aria-checked="true" class="on" data-v="ind">Standalone</button><button type="button" role="radio" aria-checked="false" data-v="red">Network</button></span></div>
+          </div>
+          <p class="c2-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><span>Esta promoción incluye un año de mantenimiento, con acceso a la nueva versión en cuanto sea liberada, lo que representa un ahorro adicional en tu inversión.</span></p>
         </form>
         <div class="calc-out" aria-live="polite">
-          <p class="calc-k" data-cc="k">Tu ahorro estimado en 3 años</p>
-          <p class="calc-big"><b data-cc="save">$0</b><span data-cc="pct">0% menos</span></p>
-          <div class="calc-bars">
-            <div class="calc-bar a"><div class="calc-bl"><span>Suscripción actual</span><b data-cc="sub">$0</b></div><div class="calc-tr"><i data-cc="ba"></i></div></div>
-            <div class="calc-bar b"><div class="calc-bl"><span data-cc="zname">ZWCAD Professional</span><b data-cc="zw">$0</b></div><div class="calc-tr"><i data-cc="bb"></i></div></div>
+          <div class="c2-top">
+            <h4 data-cc="k">¿Cuánto puedes ahorrar en 3 años?</h4>
+            <span class="c2-per" role="radiogroup" aria-label="Periodo" data-g="y"><button type="button" role="radio" aria-checked="false" data-v="1">1 año</button><button type="button" role="radio" aria-checked="true" class="on" data-v="3">3 años</button><button type="button" role="radio" aria-checked="false" data-v="5">5 años</button></span>
+          </div>
+          <div class="c2-kpis">
+            <div class="c2-kpi sv"><small>Ahorro acumulado</small><b data-cc="save">$0</b><span data-cc="pct">0% menos</span></div>
+            <div class="c2-kpi"><small data-cc="acname">AutoCAD®</small><b data-cc="sub">$0</b><span>suscripción total</span></div>
+            <div class="c2-kpi zw"><small data-cc="zname">ZWCAD Professional</small><b data-cc="zw">$0</b><span>pago único</span></div>
+          </div>
+          <div class="c2-ch">
+            <p class="c2-cht">Ahorro acumulado por año</p>
+            <div class="c2-bars" data-cc="bars"></div>
           </div>
           <p class="calc-msg" data-cc="msg"></p>
+          <div class="c2-sp" data-cc="sp" hidden>
+            <span class="c2-sp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.6-.8z"/></svg></span>
+            <div><b>¡Tenemos opciones especiales para ti!</b><p>Uno de nuestros asesores puede ayudarte a conocer nuestros planes especiales y encontrar la mejor opción para tu presupuesto.</p>
+            <button type="button" class="btn c2-sp-go">Conoce nuestros planes especiales <span aria-hidden="true">→</span></button></div>
+          </div>
           <p class="calc-how" data-cc="how"></p>
           <button type="button" class="btn btn-p calc-go">Quiero una propuesta personalizada</button>
         </div>
       </div>
     </div>
-
     <div class="notes">
       <div>
         <h3>Condiciones comerciales</h3>
