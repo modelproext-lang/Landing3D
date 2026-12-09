@@ -652,23 +652,22 @@ window.PT_CONFIG = {
       <p class="lead">Aprovecha esta oportunidad de fin de año y adquiere tu licencia perpetua ZWCAD con beneficios exclusivos.</p>
       <ul class="final-chk">
         <li>15% de descuento de contado</li>
-        <li>1 año de mantenimiento gratis con actualización a la próxima versión</li>
-        <li>Asesoría de ProTech para elegir tu versión</li>
+        <li>1 año de mantenimiento incluido (actualización a la próxima versión cuando sea liberada)</li>
+        <li>Asesoría y soporte técnico incluidos</li>
       </ul>
-      <p class="final-ct">¿Prefieres hablar? <a class="wa" data-msg="Hola ProTech, quiero la licencia perpetua ZWCAD con 15% de descuento." href="https://wa.me/524426044489" target="_blank" rel="noopener">WhatsApp +52 442 604 4489</a> · <a href="tel:+524429494873" data-track="phone">+52 442 949 4873</a> · <a href="mailto:contacto@protechmexico.com" data-track="email">contacto@protechmexico.com</a></p>
     </div>
     <div class="fcard" id="cotizar">
       <form id="lead-form" action="enviar.php" method="post" novalidate>
         <h2 class="fcard-h">Solicita tu cotización</h2>
         <p class="fcard-p">Déjanos tus datos y un asesor de ProTech te contacta con tu cotización.</p>
         <p class="sel" data-sel hidden>Te interesa: <b data-sel-text></b></p>
-        <label>Nombre<input name="nombre" type="text" autocomplete="name" required maxlength="80"></label>
-        <label>Empresa<input name="empresa" type="text" autocomplete="organization" required maxlength="120"></label>
-        <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="10 dígitos"></label>
-        <label>Correo<input name="correo" type="email" autocomplete="email" required maxlength="120"></label>
+        <label><span class="fl">Nombre <i class="rq">*</i></span><input name="nombre" type="text" autocomplete="name" required minlength="3" maxlength="80"></label>
+        <label><span class="fl">Empresa <i class="rq">*</i></span><input name="empresa" type="text" autocomplete="organization" required minlength="2" maxlength="120"></label>
+        <label><span class="fl">WhatsApp <i class="rq">*</i></span><span class="tel"><em>+52</em><input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="12" placeholder="442 123 4567"></span><small class="fh">10 dígitos, sin lada internacional.</small></label>
+        <label><span class="fl">Correo <i class="rq">*</i></span><input name="correo" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@empresa.com"></label>
         <fieldset class="chips">
-          <legend>¿Cuántas licencias? <span>(opcional)</span></legend>
-          <label><input type="radio" name="licencias" value="1"><span>1</span></label>
+          <legend>¿Cuántas licencias? <i class="rq">*</i></legend>
+          <label><input type="radio" name="licencias" value="1" required><span>1</span></label>
           <label><input type="radio" name="licencias" value="2-5"><span>2 a 5</span></label>
           <label><input type="radio" name="licencias" value="6+"><span>6 o más</span></label>
         </fieldset>
@@ -679,6 +678,8 @@ window.PT_CONFIG = {
         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="fbclid"><input type="hidden" name="gclid">
         <input type="hidden" name="t0" value="">
         <div class="hp" aria-hidden="true"><label>No llenar<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <!-- Captcha Cloudflare Turnstile: pega aquí la Site Key (pública). Si queda vacía, el captcha no se muestra. -->
+        <div class="cf-ts" data-ts data-sitekey=""></div>
         <button class="btn btn-p" type="submit">Solicitar cotización</button>
         <p class="ferr" data-ferr role="alert" hidden></p>
         <small>Al enviar aceptas el <a href="https://protechmexico.com/privacy-policy/" target="_blank" rel="noopener">aviso de privacidad</a>.</small>

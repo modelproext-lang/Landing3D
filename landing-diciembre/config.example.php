@@ -20,6 +20,10 @@ return [
     'tag_lt'    => 'Usuario AutoCAD LT',           // etiqueta extra cuando el prospecto usa AutoCAD LT
     'campaign'  => 'Oferta Fin de Año ZWCAD 2026', // campaña si el anuncio no trae utm_campaign
 
+    // Captcha Cloudflare Turnstile (gratis): dash.cloudflare.com → Turnstile → Add site.
+    // La Site Key va en index.html (data-sitekey del div data-ts). La Secret Key va SOLO aquí.
+    'turnstile_secret' => '',
+
     // Respaldo: si Odoo falla, el lead llega por correo para capturarlo a mano
     'fallback_email' => 'contacto@protechmexico.com',
     'from_email'     => 'ofertas@protechmexico.com', // debe ser un buzón real del dominio en SiteGround

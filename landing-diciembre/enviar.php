@@ -49,8 +49,26 @@ $L = [
     'calculo'   => f('calculo', 600),
 ];
 $digits = preg_replace('/\D/', '', $L['whatsapp']);
-if ($L['nombre'] === '' || $L['empresa'] === '' || strlen($digits) < 10 || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL)) {
+if (strlen($digits) === 12 && strpos($digits, '52') === 0) $digits = substr($digits, 2);
+$telOk = preg_match('/^[2-9]\d{9}$/', $digits) && !preg_match('/^(\d)\1{9}$/', $digits) && $digits !== '1234567890';
+if (mb_strlen($L['nombre']) < 3 || mb_strlen($L['empresa']) < 2 || !$telOk
+    || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL) || !in_array($L['licencias'], ['1', '2-5', '6+'], true)) {
     http_response_code(422); out(false, 'invalid');
+}
+
+// Captcha Cloudflare Turnstile (solo si hay secret en config)
+if (!empty($CFG['turnstile_secret'])) {
+    $ctx = stream_context_create(['http' => [
+        'method' => 'POST', 'timeout' => 8,
+        'header' => 'Content-Type: application/x-www-form-urlencoded',
+        'content' => http_build_query([
+            'secret' => $CFG['turnstile_secret'],
+            'response' => f('cf-turnstile-response', 2048),
+            'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+        ]),
+    ]]);
+    $ts = json_decode((string) @file_get_contents('https://challenges.cloudflare.com/turnstile/v0/siteverify', false, $ctx), true);
+    if (empty($ts['success'])) { http_response_code(422); out(false, 'captcha'); }
 }
 $phone = strlen($digits) === 10 ? '+52 ' . $digits : '+' . $digits;
 

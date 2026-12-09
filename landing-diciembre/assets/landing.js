@@ -95,17 +95,34 @@
   /* ---------- Envío del formulario ---------- */
   var err = $('[data-ferr]');
   function showErr(msg) { err.innerHTML = msg; err.hidden = false; }
+  /* WhatsApp: solo números, formato 442 123 4567 */
+  function telDigits(v) { var d = String(v).replace(/\D/g, ''); if (d.length > 10 && d.indexOf('52') === 0) d = d.slice(2); return d.slice(0, 10); }
+  function telFmt(d) { return d.length > 6 ? d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6) : d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; }
+  function telOk(d) { return /^[2-9]\d{9}$/.test(d) && !/^(\d)\1{9}$/.test(d) && d !== '1234567890' && !/^(\d{2})\1{4}$/.test(d); }
+  form.whatsapp.addEventListener('input', function () { form.whatsapp.value = telFmt(telDigits(form.whatsapp.value)); });
+  /* Captcha (Cloudflare Turnstile), solo si hay Site Key */
+  var ts = $('[data-ts]', form), tsKey = ts && ts.getAttribute('data-sitekey');
+  if (tsKey) {
+    window.ptTs = function () { window.turnstile.render(ts, { sitekey: tsKey, language: 'es', theme: 'light' }); };
+    var sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ptTs&render=explicit'; sc.async = true; sc.defer = true; document.head.appendChild(sc);
+  } else if (ts) ts.hidden = true;
+  var MSG = { nombre: 'Escribe tu nombre.', empresa: 'Escribe el nombre de tu empresa.', whatsapp: 'Escribe un WhatsApp válido de 10 dígitos.', correo: 'Escribe un correo válido.', licencias: 'Elige cuántas licencias necesitas.', captcha: 'Confirma que no eres un robot.' };
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.hidden = true;
-    var bad = ['nombre', 'empresa', 'whatsapp', 'correo'].filter(function (n) { return !form[n].checkValidity() || !form[n].value.trim(); });
-    var digits = form.whatsapp.value.replace(/\D/g, '');
-    if (digits.length < 10) bad.push('whatsapp');
+    var bad = [];
+    if (form.nombre.value.trim().length < 3) bad.push('nombre');
+    if (form.empresa.value.trim().length < 2) bad.push('empresa');
+    if (!telOk(telDigits(form.whatsapp.value))) bad.push('whatsapp');
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.correo.value.trim())) bad.push('correo');
+    if (!form.querySelector('[name=licencias]:checked')) bad.push('licencias');
+    if (tsKey && !(form['cf-turnstile-response'] && form['cf-turnstile-response'].value)) bad.push('captcha');
     $$('input', form).forEach(function (i) { i.removeAttribute('aria-invalid'); });
+    $('.chips', form).classList.toggle('bad', bad.indexOf('licencias') > -1);
     if (bad.length) {
-      bad.forEach(function (n) { form[n].setAttribute('aria-invalid', 'true'); });
-      form[bad[0]].focus();
-      showErr('Revisa los campos marcados. El WhatsApp debe tener 10 dígitos.');
+      bad.forEach(function (n) { if (form[n] && form[n].setAttribute) form[n].setAttribute('aria-invalid', 'true'); });
+      var first = form[bad[0]]; if (first && first.focus) first.focus(); else if (bad[0] === 'licencias') form.querySelector('[name=licencias]').focus();
+      showErr(bad.map(function (n) { return MSG[n]; }).join('<br>'));
       return;
     }
     var btn = $('button[type="submit"]', form);
@@ -119,7 +136,8 @@
         var ok = $('[data-fok]'); ok.hidden = false; ok.focus();
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = 'Quiero mi cotización';
+        btn.disabled = false; btn.textContent = 'Solicitar cotización';
+        if (window.turnstile && tsKey) window.turnstile.reset();
         showErr('No pudimos enviar tus datos. Escríbenos por <a href="' + waHref('Hola ProTech, quiero la Oferta de Fin de Año de ZWCAD.') + '" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.');
       });
   });
