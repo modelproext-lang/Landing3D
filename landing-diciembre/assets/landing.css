@@ -886,3 +886,13 @@ body{margin:0;background:#fff}
 .pt .c2-bars{height:210px}
 @media(max-width:520px){.pt .c2-nm{display:none}.pt .c2-bars{height:190px}}
 @media(min-width:521px){.pt .c2-g .c2-pair,.pt .c2-nm{gap:12px}.pt .c2-nm span{font-size:10px}}
+
+/* Calculadora v4: selector de 3 ediciones y tarjetas limpias */
+.pt .c2-ac3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pt .c2-ac3 button{padding:12px}
+.pt .c2-ac3 button b{font-size:14.5px;line-height:1.2}
+.pt .c2-mxn{font-style:normal;font-size:.5em;font-weight:700;opacity:.75;letter-spacing:.04em}
+.pt .c2-kn{display:block;margin-top:4px;font-size:12.5px;color:#9fb4cf}
+.pt .c2-kpi.zw small,.pt .c2-kpi.ac small{white-space:normal}
+@media(max-width:520px){.pt .c2-ac3 button{padding:10px 8px}.pt .c2-ac3 button b{font-size:13px}.pt .c2-ac3 button small{font-size:11.5px}}
+.pt .c2-kpi b>span{font:inherit;color:inherit;opacity:1;margin:0;display:inline}

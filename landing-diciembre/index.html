@@ -213,14 +213,14 @@ window.PT_CONFIG = {
       </div>
       <div class="calc-g">
         <form class="calc-in" onsubmit="return false" novalidate>
-          <div class="calc-f"><span class="calc-l" id="cc-al">Selecciona tu versión de AutoCAD®</span>
-            <div class="c2-ac" role="radiogroup" aria-labelledby="cc-al">
-              <button type="button" role="radio" aria-checked="true" class="on" data-ac="full"><span class="c2-if">Si usas</span><b>AutoCAD®</b><small>Tu opción: <em>ZWCAD Professional</em></small></button>
-              <button type="button" role="radio" aria-checked="false" data-ac="lt"><span class="c2-if">Si usas</span><b>AutoCAD LT®</b><small>Tu opción: <em>ZWCAD Standard</em></small></button>
+          <div class="calc-f"><span class="calc-l" id="cc-al">¿Qué ZWCAD quieres comparar?</span>
+            <div class="c2-ac c2-ac3" role="radiogroup" aria-labelledby="cc-al">
+              <button type="button" role="radio" aria-checked="false" data-ac="std"><b>ZWCAD Standard</b><small>vs <em>AutoCAD LT®</em></small></button>
+              <button type="button" role="radio" aria-checked="true" class="on" data-ac="pro"><b>ZWCAD Professional</b><small>vs <em>AutoCAD®</em></small></button>
+              <button type="button" role="radio" aria-checked="false" data-ac="mfg"><b>ZWCAD MFG</b><small>vs <em>AutoCAD®</em></small></button>
             </div>
-            <p class="c2-vs" data-cc="vs">Comparamos con <b>ZWCAD Professional</b>, licencia perpetua.</p>
           </div>
-          <label class="calc-f" for="cc-cur"><span class="calc-l">¿Cuánto pagas al año por licencia? <small>Precio de lista precargado; cámbialo si pagas otro monto. MXN sin IVA.</small></span>
+          <label class="calc-f" for="cc-cur"><span class="calc-l" data-cc="curl">¿Cuánto pagas al año por AutoCAD®? <small>Precio de lista precargado; cámbialo si pagas otro monto. MXN sin IVA.</small></span>
             <span class="calc-money"><span>$</span><input id="cc-cur" type="text" inputmode="numeric" value="28,260" autocomplete="off"><em>/ año</em></span></label>
           <div class="calc-row">
             <div class="calc-f"><span class="calc-l" id="cc-nl">Licencias</span>
@@ -236,11 +236,11 @@ window.PT_CONFIG = {
             <span class="c2-per" role="radiogroup" aria-label="Periodo" data-g="y"><button type="button" role="radio" aria-checked="false" data-v="1">1 año</button><button type="button" role="radio" aria-checked="true" class="on" data-v="3">3 años</button><button type="button" role="radio" aria-checked="false" data-v="5">5 años</button></span>
           </div>
           <div class="c2-kpis">
-            <div class="c2-kpi sv"><small>Ahorro acumulado</small><b data-cc="save">$0</b><span data-cc="pct">0% menos</span></div>
+            <div class="c2-kpi sv"><small>Ahorro acumulado</small><b><span data-cc="save">$0</span> <i class="c2-mxn">MXN</i></b><span data-cc="pct">0% menos</span></div>
             <div class="c2-cmp">
-              <div class="c2-kpi ac"><small data-cc="acname">AutoCAD®</small><b data-cc="sub">$0</b><ul><li>Suscripción: pagas cada año</li><li data-cc="acy">Total en 3 años</li></ul></div>
+              <div class="c2-kpi ac"><small data-cc="acname">AutoCAD®</small><b><span data-cc="sub">$0</span> <i class="c2-mxn">MXN</i></b><span class="c2-kn" data-cc="acy">Suscripción, 3 años</span></div>
               <span class="c2-vsc" aria-hidden="true">VS</span>
-              <div class="c2-kpi zw"><small data-cc="zname">ZWCAD Professional</small><b data-cc="zw">$0</b><ul><li>Licencia perpetua: pago único</li><li>Es tuya para siempre</li></ul></div>
+              <div class="c2-kpi zw"><small data-cc="zname">ZWCAD Professional</small><b><span data-cc="zw">$0</span> <i class="c2-mxn">MXN</i></b><span class="c2-kn">Licencia perpetua, pago único</span></div>
             </div>
           </div>
           <div class="c2-ch">

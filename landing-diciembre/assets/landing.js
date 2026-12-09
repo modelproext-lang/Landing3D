@@ -307,10 +307,9 @@
   /* ---------- Calculadora de ahorro ---------- */
   (function () {
     var c = $('.calc'); if (!c) return;
-    var AC = { full: { name: 'AutoCAD®', price: 28260, zw: 'std' }, lt: { name: 'AutoCAD LT®', price: 6840, zw: 'std' } };
-    AC.full.zw = 'pro';
+    var AC = { std: { name: 'AutoCAD LT®', price: 6840, zw: 'std' }, pro: { name: 'AutoCAD®', price: 28260, zw: 'pro' }, mfg: { name: 'AutoCAD®', price: 28260, zw: 'mfg' } };
     var LT_REF = 6840;
-    var st = { ac: 'full', cur: 28260, n: 1, y: 3, t: 'ind' };
+    var st = { ac: 'pro', cur: 28260, n: 1, y: 3, t: 'ind' };
     var o = function (k) { return $('[data-cc="' + k + '"]', c); };
     var cur = $('#cc-cur'), nIn = $('#cc-n'), out = $('.calc-out', c);
     function num(s) { return Math.max(0, parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0); }
@@ -348,11 +347,11 @@
       o('sub').textContent = money(r.sub);
       o('zw').textContent = money(r.zw);
       o('acname').textContent = AC[st.ac].name;
-      o('zname').textContent = r.P.name.replace(' 2026', '') + ' · ' + MODE_LABEL[st.t];
-      o('acy').textContent = 'Total en ' + yrs(st.y);
+      o('zname').textContent = r.P.name.replace(' 2026', '');
+      o('acy').textContent = 'Suscripción, ' + yrs(st.y);
+      o('curl').textContent = '¿Cuánto pagas al año por ' + AC[st.ac].name + '?';
       o('lgac').textContent = AC[st.ac].name;
       o('lgzw').textContent = r.P.name.replace(' 2026', '');
-      o('vs').innerHTML = 'Comparamos con <b>' + r.P.name.replace(' 2026', '') + '</b>, licencia perpetua.';
       out.classList.toggle('neg', r.save < 0);
       var msg;
       if (r.save >= 0 && r.pay === 1) msg = 'Pagas menos desde el primer año, y la licencia sigue siendo tuya.';
@@ -360,7 +359,7 @@
       else if (r.pay) msg = 'Con estos montos, la licencia perpetua se paga sola en el año ' + r.pay + '.';
       else msg = 'Con estos montos la suscripción cuesta menos en este periodo.';
       o('msg').textContent = msg;
-      o('sp').hidden = !(st.ac === 'lt' || st.cur < LT_REF);
+      o('sp').hidden = !(st.ac === 'std' || st.cur < LT_REF);
       o('how').textContent = 'Cálculo: ' + AC[st.ac].name + ' ' + money(st.cur) + ' × ' + lic(st.n) + ' × ' + yrs(st.y) + ' vs ' + r.P.name.replace(' 2026', '') + ' ' + money(r.price) + ' × ' + lic(st.n) +
         ' (pago único de contado con 15%). Sin incrementos futuros supuestos. MXN sin IVA.';
       bars(r);
@@ -397,7 +396,7 @@
       form.modalidad.value = MODE_LABEL[st.t] + (pay ? ' · ' + pay : '');
       form.calculo.value = summary(r);
       if (interes) form.interes.value = interes;
-      else if (st.ac === 'lt' && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
+      else if (st.ac === 'std' && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
       setLic(st.n);
       var msg = 'Hola ProTech, calculé mi ahorro con ZWCAD: uso ' + AC[st.ac].name.replace('®', '') + ', ' + lic(st.n) + ', pago ' + money(st.cur) + ' al año por licencia. ' + (interes ? 'Quiero conocer sus planes especiales.' : 'Quiero una propuesta personalizada.');
       $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
