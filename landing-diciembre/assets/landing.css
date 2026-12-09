@@ -901,3 +901,8 @@ body{margin:0;background:#fff}
 .pt .notes h3{font-size:10.5px;margin-bottom:5px}
 .pt .notes ul{gap:2px}
 .pt .notes li{padding-left:11px}.pt .notes li:before{width:4px;height:4px;top:.6em}
+
+/* Calculadora: Standard (usuarios LT) solo muestra opciones especiales */
+.pt .lt-mode .c2-per,.pt .lt-mode .c2-kpis,.pt .lt-mode .c2-ch,.pt .lt-mode [data-cc="msg"],.pt .lt-mode [data-cc="how"],.pt .lt-mode .calc-go,.pt .lt-mode label[for="cc-cur"]{display:none}
+.pt .lt-mode .calc-out{justify-content:center}
+.pt .lt-mode .c2-sp{margin-top:8px}

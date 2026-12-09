@@ -341,7 +341,9 @@
     function render() {
       var r = calc(); last = r;
       var zname = r.P.name.replace(' 2026', '') + ' · ' + MODE_LABEL[st.t];
-      o('k').textContent = '¿Cuánto puedes ahorrar en ' + yrs(st.y) + '?';
+      var lt = st.ac === 'std';
+      c.classList.toggle('lt-mode', lt);
+      o('k').textContent = lt ? '¿Usas AutoCAD LT?' : '¿Cuánto puedes ahorrar en ' + yrs(st.y) + '?';
       o('save').textContent = r.save >= 0 ? money(r.save) : '−' + money(-r.save);
       o('pct').textContent = r.save >= 0 ? r.pct + '% menos que tu suscripción' : 'Aún no hay ahorro en este periodo';
       o('sub').textContent = money(r.sub);
@@ -359,7 +361,7 @@
       else if (r.pay) msg = 'Con estos montos, la licencia perpetua se paga sola en el año ' + r.pay + '.';
       else msg = 'Con estos montos la suscripción cuesta menos en este periodo.';
       o('msg').textContent = msg;
-      o('sp').hidden = !(st.ac === 'std' || st.cur < LT_REF);
+      o('sp').hidden = !(lt || st.cur < LT_REF);
       o('how').textContent = 'Cálculo: ' + AC[st.ac].name + ' ' + money(st.cur) + ' × ' + lic(st.n) + ' × ' + yrs(st.y) + ' vs ' + r.P.name.replace(' 2026', '') + ' ' + money(r.price) + ' × ' + lic(st.n) +
         ' (pago único de contado con 15%). Sin incrementos futuros supuestos. MXN sin IVA.';
       bars(r);
