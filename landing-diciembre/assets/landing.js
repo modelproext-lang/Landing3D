@@ -315,6 +315,7 @@
   (function () {
     var vr = $('.vr'); if (!vr) return;
     var only = $('[data-only]', vr), go = $('[data-vr-go]', vr);
+    only.checked = true;
     function empties() {
       var pair = vr.getAttribute('data-pair'), key = pair === 'lt' ? 'dl' : 'df';
       $$('.vr-cat', vr).forEach(function (c) {
@@ -351,11 +352,32 @@
         track('select_item', { comparativa: p });
       });
     });
-    only.addEventListener('change', function () {
+    only.addEventListener('click', function () {
+      only.checked = !only.checked;
       vr.classList.toggle('only', only.checked);
-      if (only.checked) $$('.vr-cat', vr).forEach(function (c) { c.open = true; });
+      only.setAttribute('aria-pressed', String(!only.checked));
+      $('[data-only-t]', only).textContent = only.checked ? 'Ver todas las funciones' : 'Ver solo diferencias';
       empties();
+      track('select_item', { comparativa_vista: only.checked ? 'diferencias' : 'todo' });
     });
+    /* Acordeón: se abre al pasar el mouse y se cierra al pasar a otra categoría */
+    var cats = $$('.vr-cat', vr), hv = null;
+    function openOnly(c) {
+      var y0 = c.getBoundingClientRect().top;
+      cats.forEach(function (x) { if (x !== c && x.open) x.open = false; });
+      c.open = true;
+      var dy = c.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+    }
+    cats.forEach(function (c) {
+      var s = $('summary', c);
+      s.addEventListener('click', function (e) { e.preventDefault(); if (c.open) c.open = false; else openOnly(c); });
+      if (hover) {
+        c.addEventListener('mouseenter', function () { clearTimeout(hv); hv = setTimeout(function () { if (!c.open) openOnly(c); }, 140); });
+        c.addEventListener('mouseleave', function () { clearTimeout(hv); });
+      }
+    });
+    var list = $('.vr-list', vr);
+    if (hover && list) list.addEventListener('mouseleave', function () { clearTimeout(hv); hv = setTimeout(function () { cats.forEach(function (x) { x.open = false; }); }, 500); });
     go.addEventListener('click', function () {
       var k = vr.getAttribute('data-pair') === 'lt' ? 'std' : 'pro';
       select(k);
