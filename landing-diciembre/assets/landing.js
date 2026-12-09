@@ -208,11 +208,36 @@
   var hover = window.matchMedia && matchMedia('(hover: hover)').matches;
   $$('.fn').forEach(function (f) {
     if (hover) { f.addEventListener('mouseenter', function () { play(f); }); f.addEventListener('mouseleave', function () { stop(f); }); }
-    f.addEventListener('click', function () {
-      if (hover) return;
-      var on = f.classList.contains('on'); $$('.fn').forEach(stop); if (!on) play(f);
-    });
+    f.setAttribute('tabindex', '0'); f.setAttribute('role', 'button');
+    f.addEventListener('click', function () { openVideo(f); });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(f); } });
   });
+  /* Video en grande (lightbox) */
+  var vlb = document.createElement('div');
+  vlb.className = 'vlb'; vlb.hidden = true; vlb.setAttribute('role', 'dialog'); vlb.setAttribute('aria-modal', 'true');
+  vlb.innerHTML = '<div class="vlb-box"><button type="button" class="vlb-x" aria-label="Cerrar video">×</button>' +
+    '<video controls playsinline loop muted></video><div class="vlb-t"><h3></h3><p></p></div></div>';
+  (document.querySelector('.pt') || document.body).appendChild(vlb);
+  var vlbV = $('video', vlb), vlbLast = null;
+  function openVideo(f) {
+    var v = $('video', f); $$('.fn').forEach(stop);
+    vlbV.poster = v.getAttribute('poster') || ''; vlbV.src = v.getAttribute('src');
+    $('h3', vlb).textContent = ($('h3', f).firstChild || {}).textContent ? $('h3', f).firstChild.textContent.trim() : $('h3', f).textContent;
+    $('p', vlb).textContent = ($('figcaption p', f) || {}).textContent || '';
+    vlbLast = f; vlb.hidden = false; document.documentElement.classList.add('vlb-open');
+    var r = vlbV.play(); if (r && r.catch) r.catch(function () {});
+    $('.vlb-x', vlb).focus();
+    track('video', { funcion: $('h3', vlb).textContent });
+  }
+  function closeVideo() {
+    if (vlb.hidden) return;
+    vlbV.pause(); vlbV.removeAttribute('src'); vlbV.load();
+    vlb.hidden = true; document.documentElement.classList.remove('vlb-open');
+    if (vlbLast) vlbLast.focus();
+  }
+  $('.vlb-x', vlb).addEventListener('click', closeVideo);
+  vlb.addEventListener('click', function (e) { if (e.target === vlb) closeVideo(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeVideo(); });
 
   /* ---------- Migración: lista con imagen que cambia ---------- */
   $$('[data-mg]').forEach(function (mg) {
