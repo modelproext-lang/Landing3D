@@ -993,3 +993,6 @@ html.vlb-open{overflow:hidden}
 html.vlb-open .pnav{display:none}
 @media(max-width:600px){.pt .vlb{padding:12px}.pt .vlb-t h3{font-size:16px}}
 .pt .c2-mxn[hidden]{display:none}
+/* Calculadora: precio menor al de AutoCAD LT → solo planes especiales */
+.pt .c2-low .c2-per,.pt .c2-low .c2-kpis,.pt .c2-low .c2-ch,.pt .c2-low [data-cc="msg"],.pt .c2-low [data-cc="how"],.pt .c2-low .calc-go{display:none}
+.pt .c2-low .c2-sp{margin-top:6px}
