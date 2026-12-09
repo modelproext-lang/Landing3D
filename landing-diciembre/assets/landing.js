@@ -128,8 +128,8 @@
   var cdTop = $('[data-cd-text]'), cdLab = $('[data-cd-label]'), cdN = $('[data-cd-n]');
   function tick() {
     var now = Date.now(), top, lab, ms = 0;
-    if (now < START) { top = 'Promoción del 14 al 18 de diciembre'; lab = 'Válida del lunes 14 al viernes 18 de diciembre · termina en'; ms = DEADLINE - now; }
-    else if (now <= DEADLINE) { ms = DEADLINE - now; top = 'Solo hasta el 18 de diciembre'; lab = ms < 864e5 ? 'Último día de la promoción · termina en' : 'La promoción termina en'; }
+    if (now < START) { top = 'Promoción del 14 al 18 de diciembre'; lab = 'La oferta termina en:'; ms = DEADLINE - now; }
+    else if (now <= DEADLINE) { ms = DEADLINE - now; top = 'Solo hasta el 18 de diciembre'; lab = ms < 864e5 ? 'Último día · la oferta termina en:' : 'La oferta termina en:'; }
     else { top = 'La promoción terminó el 18 de diciembre'; lab = 'La promoción terminó el 18 de diciembre de 2026'; document.documentElement.classList.add('ended'); }
     cdTop.textContent = top;
     if (cdLab) cdLab.textContent = lab;
