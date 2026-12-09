@@ -328,13 +328,13 @@
     }
     function bars(r) {
       var ac = [], zw = [], y;
-      for (y = 1; y <= st.y; y++) { ac.push(st.cur * st.n * y); zw.push(r.zw); }
+      for (y = 1; y <= st.y; y++) { ac.push(st.cur * st.n); zw.push(y === 1 ? r.zw : 0); }
       var max = Math.max.apply(null, ac.concat(zw).concat([1])), html = '';
       for (y = 0; y < st.y; y++) {
         html += '<div class="c2-g" style="--d:' + (y * .08) + 's">' +
           '<div class="c2-pair">' +
             '<div class="c2-b ac" style="--hp:' + Math.max(.03, ac[y] / max).toFixed(3) + '"><span class="c2-bv">' + short(ac[y]) + '</span><i></i></div>' +
-            '<div class="c2-b zw' + (y ? ' rep' : '') + '" style="--hp:' + Math.max(.03, zw[y] / max).toFixed(3) + '"><span class="c2-bv">' + short(zw[y]) + '</span><i></i></div>' +
+            '<div class="c2-b zw' + (y ? ' zero' : '') + '" style="--hp:' + Math.max(.03, zw[y] / max).toFixed(3) + '"><span class="c2-bv">' + short(zw[y]) + '</span><i></i></div>' +
           '</div><small>Año ' + (y + 1) + '</small></div>';
       }
       var box = o('bars'); box.innerHTML = html; box.style.setProperty('--n', st.y);
