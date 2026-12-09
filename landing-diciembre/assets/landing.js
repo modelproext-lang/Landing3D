@@ -281,12 +281,28 @@
         $('[data-cat-n]', c).textContent = n + (only.checked ? (n === 1 ? ' diferencia' : ' diferencias') : ' funciones');
       });
     }
+    var VK = {
+      full: { cov: 79, tot: 79, ex: 14, t1: 'Funciones de AutoCAD® cubiertas', d1: 'Todo lo que haces en AutoCAD® lo haces en ZWCAD Professional.', d2: 'Funciones que AutoCAD® no incluye.' },
+      lt: { cov: 56, tot: 58, ex: 22, t1: 'Funciones de AutoCAD LT® cubiertas', d1: 'Smart Match y GIS vienen en ZWCAD Professional.', d2: 'Funciones que AutoCAD LT® no incluye.' }
+    };
+    function kpis(p) {
+      var d = VK[p], sum = $('.vr-sum', vr);
+      sum.classList.remove('sw'); void sum.offsetWidth; sum.classList.add('sw');
+      ['t1', 'd1', 'd2'].forEach(function (k) { $('[data-vk="' + k + '"]', vr).textContent = d[k]; });
+      ['cov', 'tot', 'ex'].forEach(function (k) {
+        var el = $('[data-vk="' + k + '"]', vr), from = +el.textContent || 0, to = d[k];
+        if (reduce || from === to) { el.textContent = to; return; }
+        var t0 = performance.now();
+        (function step(t) { var q = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - q, 3); el.textContent = Math.round(from + (to - from) * e); if (q < 1) requestAnimationFrame(step); })(t0);
+      });
+    }
     $$('.vr-pick button', vr).forEach(function (b) {
       b.addEventListener('click', function () {
         var p = b.getAttribute('data-pair');
         vr.setAttribute('data-pair', p);
         $$('.vr-pick button', vr).forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
-        $$('.vr-sum', vr).forEach(function (s) { s.hidden = s.getAttribute('data-sum') !== p; });
+        $$('.vr-more', vr).forEach(function (s) { s.hidden = s.getAttribute('data-sum') !== p; s.open = false; });
+        kpis(p);
         go.textContent = p === 'lt' ? 'Cotiza ZWCAD Standard' : 'Cotiza ZWCAD Professional';
         empties();
         track('select_item', { comparativa: p });
