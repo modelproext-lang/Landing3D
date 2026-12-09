@@ -335,7 +335,7 @@
           '<div class="c2-pair">' +
             '<div class="c2-b ac" style="--hp:' + Math.max(.03, ac[y] / max).toFixed(3) + '"><span class="c2-bv">' + short(ac[y]) + '</span><i></i></div>' +
             '<div class="c2-b zw' + (y ? ' zero' : '') + '" style="--hp:' + Math.max(.03, zw[y] / max).toFixed(3) + '"><span class="c2-bv">' + short(zw[y]) + '</span><i></i></div>' +
-          '</div><small>Año ' + (y + 1) + '</small></div>';
+          '</div><div class="c2-nm"><span class="ac">AutoCAD</span><span class="zw">ZWCAD</span></div><small>Año ' + (y + 1) + '</small></div>';
       }
       var box = o('bars'); box.innerHTML = html; box.style.setProperty('--n', st.y);
     }

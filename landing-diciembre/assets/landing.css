@@ -880,3 +880,9 @@ body{margin:0;background:#fff}
 .pt .lt-one .btn{flex:0 0 auto;min-width:200px}
 @media(max-width:720px){.pt .lt-one{flex-direction:column;align-items:stretch;text-align:left;padding:24px 20px}.pt .lt-one .btn{width:100%}}
 .pt .c2-g .c2-b.zw.zero .c2-bv{color:#5cc8ff;font-size:13px}
+.pt .c2-nm{width:100%;display:flex;justify-content:center;gap:5px;margin-top:5px}
+.pt .c2-nm span{flex:0 1 34px;min-width:0;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:visible;display:flex;justify-content:center}
+.pt .c2-nm .ac{color:#ff9a9a}.pt .c2-nm .zw{color:#7cc8ff}
+.pt .c2-bars{height:210px}
+@media(max-width:520px){.pt .c2-nm{display:none}.pt .c2-bars{height:190px}}
+@media(min-width:521px){.pt .c2-g .c2-pair,.pt .c2-nm{gap:12px}.pt .c2-nm span{font-size:10px}}
