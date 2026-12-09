@@ -68,9 +68,10 @@
     $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
   }
   function select(k) { sel = k; showSel(); }
+  function origin(t) { if (form.origen) form.origen.value = t; }
   $$('.pick-pay').forEach(function (a) {
     a.addEventListener('click', function () {
-      pay = a.getAttribute('data-pay'); showSel();
+      pay = a.getAttribute('data-pay'); showSel(); origin('Opciones de inversión · ' + pay);
       track('plan', { modalidad_pago: pay });
       setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
     });
@@ -78,7 +79,7 @@
   $$('.plan .pick').forEach(function (a) {
     a.addEventListener('click', function () {
       var k = a.closest('[data-plan]').getAttribute('data-plan');
-      select(k);
+      select(k); origin('Precios · Cotizar ' + PLANS[k].name.replace(' 2026', ''));
       track('plan', { edicion: PLANS[k].name, modalidad: MODE_LABEL[mode] });
       setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
     });
@@ -294,6 +295,7 @@
     b.addEventListener('click', function () {
       form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
       if (!form.edicion.value) form.edicion.value = 'ZWCAD 2026 Standard';
+      origin('Bloque ¿Usas AutoCAD LT?');
       var msg = 'Hola ProTech, tengo AutoCAD LT y quiero una propuesta personalizada de ZWCAD.';
       $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
       track('plan', { interes: 'autocad_lt' });
@@ -481,6 +483,7 @@
       if (interes) form.interes.value = interes;
       else if (st.ac === 'std' && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
       setLic(st.n);
+      origin(ev === 'calculadora' ? 'Calculadora de ahorro' : 'Calculadora · planes especiales');
       var msg = 'Hola ProTech, calculé mi ahorro con ZWCAD: uso ' + AC[st.ac].name.replace('®', '') + ', ' + lic(st.n) + ', pago ' + money(st.cur) + ' al año por licencia. ' + (interes ? 'Quiero conocer sus planes especiales.' : 'Quiero una propuesta personalizada.');
       $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
       track('plan', { origen: ev, edicion: r.P.name, licencias: st.n, ahorro: Math.round(r.save) });
@@ -491,7 +494,9 @@
       toForm('', r.P.name.replace(' 2026', '') + ' · ' + MODE_LABEL[st.t] + ' · ' + lic(st.n) + ' · cálculo de ahorro a ' + yrs(st.y), 'calculadora');
     });
     $('.c2-sp-go', c).addEventListener('click', function () {
-      toForm('Usuario AutoCAD LT · planes especiales', 'Quiero conocer los planes especiales para usuarios de AutoCAD LT', 'calculadora_plan_especial');
+      var lowP = st.ac !== 'std';
+      toForm(lowP ? 'Planes especiales · paga menos de ' + money(LT_REF) + ' al año' : 'Usuario AutoCAD LT · planes especiales',
+        lowP ? 'Quiero conocer los planes especiales' : 'Quiero conocer los planes especiales para usuarios de AutoCAD LT', 'calculadora_plan_especial');
     });
     render();
   })();

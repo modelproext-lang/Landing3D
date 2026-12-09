@@ -47,6 +47,7 @@ $L = [
     'modalidad' => f('modalidad', 40),
     'interes'   => f('interes', 120),
     'calculo'   => f('calculo', 600),
+    'origen'    => f('origen', 120),
 ];
 $digits = preg_replace('/\D/', '', $L['whatsapp']);
 if (strlen($digits) === 12 && strpos($digits, '52') === 0) $digits = substr($digits, 2);
@@ -105,12 +106,14 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     if (!$uid) throw new Exception('odoo: autenticación');
 
     $esLT = stripos($L['interes'], 'AutoCAD LT') !== false;
-    $titulo = ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
+    $esPE = stripos($L['interes'], 'planes especiales') !== false;
+    $titulo = ($esPE ? '[Plan especial] ' : '') . ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
     $nota = '<p><b>Landing Oferta de Fin de Año ZWCAD 2026</b></p><ul>'
           . '<li>Edición: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
           . '<li>Modalidad: ' . htmlspecialchars($L['modalidad'] ?: 'No eligió') . '</li>'
           . '<li>Licencias: ' . htmlspecialchars($L['licencias'] ?: 'No indicó') . '</li>'
           . ($L['interes'] !== '' ? '<li><b>Interés: ' . htmlspecialchars($L['interes']) . '</b></li>' : '')
+          . '<li>Botón de origen: ' . htmlspecialchars($L['origen'] ?: 'Directo al formulario') . '</li>'
           . ($L['calculo'] !== '' ? '<li>Calculadora de ahorro: ' . htmlspecialchars($L['calculo']) . '</li>' : '')
           . '<li>WhatsApp: ' . htmlspecialchars($L['whatsapp']) . '</li></ul>';
     if ($utm) {
@@ -140,6 +143,7 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     if (!empty($c['tag'])) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag']);
     if ($esLT) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT');
     if ($L['calculo'] !== '') $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Calculadora de ahorro');
+    if ($esPE) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_pe'] ?? 'Plan especial');
     if ($tags) $vals['tag_ids'] = [[6, 0, $tags]];
 
     return odoo_kw($c, $uid, 'crm.lead', 'create', [$vals]);
