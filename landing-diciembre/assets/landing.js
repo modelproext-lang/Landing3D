@@ -22,7 +22,8 @@
   var track = function (ev, d) { if (window.ptTrack) window.ptTrack(ev, d); };
 
   /* ---------- WhatsApp: mensaje prellenado ---------- */
-  function waHref(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
+  var WA_LINK = 'https://wa.me/message/2SI33CRD52MWP1';
+  function waHref() { return WA_LINK; } /* enlace oficial de WhatsApp Business (no admite texto prellenado) */
   $$('a.wa').forEach(function (a) {
     a.href = waHref(a.getAttribute('data-msg') || 'Hola ProTech, quiero la licencia perpetua ZWCAD con 15% de descuento.');
     a.addEventListener('click', function () { track('whatsapp', { edicion: form.edicion.value || '' }); });
