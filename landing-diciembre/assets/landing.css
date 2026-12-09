@@ -949,3 +949,8 @@ body{margin:0;background:#fff}
 .pt .vr-c.y i,.pt .vr-legend i.y{background:#e3f7ea}
 .pt .vr-c.y i:after,.pt .vr-legend i.y:after{border-color:#1f9d55}
 .pt .vr-mg li:before{color:#1f9d55}
+/* Precios: selector Standalone/Network con el mismo estilo de switch de la comparativa */
+.pt .tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#e8f1fb;border:1px solid #d5e5f7;box-shadow:none}
+.pt .tabs button{padding:11px 22px;border:0;border-radius:999px;background:transparent;color:#6b7a90;font:700 15px Geist,Inter,sans-serif;box-shadow:none;transition:background .2s,color .2s,box-shadow .2s}
+.pt .tabs button:hover{background:rgba(255,255,255,.55)}
+.pt .tabs button.on{background:#fff;color:var(--n);box-shadow:0 6px 16px -8px rgba(11,27,51,.35)}
