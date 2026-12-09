@@ -17,6 +17,7 @@ return [
     'team_id'   => 0,                              // ID del equipo de ventas (0 = el predeterminado)
     'user_id'   => 0,                              // ID del vendedor asignado (0 = sin asignar)
     'tag'       => 'Landing Fin de Año 2026',      // etiqueta que se agrega a la oportunidad
+    'tag_lt'    => 'Usuario AutoCAD LT',           // etiqueta extra cuando el prospecto usa AutoCAD LT
     'campaign'  => 'Oferta Fin de Año ZWCAD 2026', // campaña si el anuncio no trae utm_campaign
 
     // Respaldo: si Odoo falla, el lead llega por correo para capturarlo a mano

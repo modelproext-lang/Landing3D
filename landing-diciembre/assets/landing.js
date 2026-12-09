@@ -234,5 +234,160 @@
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   })();
 
+
+  /* ---------- Avisos al formulario (usuario LT, calculadora) ---------- */
+  function goForm(text) {
+    if (text) { $('[data-sel-text]').textContent = text; $('[data-sel]').hidden = false; }
+    var f = $('#cotizar'); if (f) f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 650);
+  }
+  function setLic(n) {
+    var v = n <= 1 ? '1' : (n <= 5 ? '2-5' : '6+');
+    var r = form.querySelector('[name=licencias][value="' + v + '"]'); if (r) r.checked = true;
+  }
+
+  /* Botón: tengo AutoCAD LT */
+  $$('[data-lead-lt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
+      if (!form.edicion.value) form.edicion.value = 'ZWCAD 2026 Standard';
+      var msg = 'Hola ProTech, tengo AutoCAD LT y quiero una propuesta personalizada de ZWCAD.';
+      $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
+      track('plan', { interes: 'autocad_lt' });
+      goForm('Tengo AutoCAD LT y quiero una propuesta personalizada');
+    });
+  });
+
+  /* ---------- Comparativa de versiones ---------- */
+  (function () {
+    var vr = $('.vr'); if (!vr) return;
+    var only = $('[data-only]', vr), go = $('[data-vr-go]', vr);
+    function empties() {
+      var pair = vr.getAttribute('data-pair'), key = pair === 'lt' ? 'dl' : 'df';
+      $$('.vr-cat', vr).forEach(function (c) {
+        var all = $$('.vr-r', c), dif = all.filter(function (r) { return r.getAttribute('data-' + key) === '1'; });
+        var n = only.checked ? dif.length : all.length;
+        c.classList.toggle('empty', only.checked && !dif.length);
+        $('[data-cat-n]', c).textContent = n + (only.checked ? (n === 1 ? ' diferencia' : ' diferencias') : ' funciones');
+      });
+    }
+    $$('.vr-pick button', vr).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-pair');
+        vr.setAttribute('data-pair', p);
+        $$('.vr-pick button', vr).forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+        $$('.vr-sum', vr).forEach(function (s) { s.hidden = s.getAttribute('data-sum') !== p; });
+        go.textContent = p === 'lt' ? 'Cotiza ZWCAD Standard' : 'Cotiza ZWCAD Professional';
+        empties();
+        track('select_item', { comparativa: p });
+      });
+    });
+    only.addEventListener('change', function () {
+      vr.classList.toggle('only', only.checked);
+      if (only.checked) $$('.vr-cat', vr).forEach(function (c) { c.open = true; });
+      empties();
+    });
+    go.addEventListener('click', function () {
+      var k = vr.getAttribute('data-pair') === 'lt' ? 'std' : 'pro';
+      select(k);
+    });
+    empties();
+  })();
+
+  /* ---------- Calculadora de ahorro ---------- */
+  (function () {
+    var c = $('.calc'); if (!c) return;
+    var st = { cur: 28260, n: 1, y: 3, v: 'pro', t: 'ind', ym: false };
+    var o = function (k) { return $('[data-cc="' + k + '"]', c); };
+    var cur = $('#cc-cur'), nIn = $('#cc-n'), ymIn = $('#cc-ym'), out = $('.calc-out', c);
+    function num(s) { return Math.max(0, parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0); }
+    function yrs(n) { return n + (n === 1 ? ' año' : ' años'); }
+    function lic(n) { return n + (n === 1 ? ' licencia' : ' licencias'); }
+    var last = null;
+    function calc() {
+      var P = PLANS[st.v], p = P[st.t], price = Math.round(p.list * 0.85);
+      var sub = st.cur * st.n * st.y;
+      var ymTot = st.ym ? p.ym * st.n * (st.y - 1) : 0;
+      var zw = price * st.n + ymTot;
+      var save = sub - zw, pct = sub > 0 ? Math.round(save / sub * 100) : 0;
+      /* Año en que la licencia perpetua se paga sola (sin incrementos supuestos) */
+      var pay = 0;
+      for (var y = 1; y <= 10; y++) { var zy = price * st.n + (st.ym ? p.ym * st.n * (y - 1) : 0); if (st.cur * st.n * y >= zy) { pay = y; break; } }
+      return { P: P, p: p, price: price, sub: sub, zw: zw, ymTot: ymTot, save: save, pct: pct, pay: pay };
+    }
+    function render() {
+      var r = calc(); last = r;
+      var name = r.P.name.replace(' 2026', '').replace('MFG', 'MFG') + ' · ' + MODE_LABEL[st.t];
+      o('k').textContent = 'Tu ahorro estimado en ' + yrs(st.y);
+      o('save').textContent = r.save >= 0 ? money(r.save) : '−' + money(-r.save);
+      o('pct').textContent = r.save >= 0 ? r.pct + '% menos' : 'Aún no hay ahorro';
+      o('sub').textContent = money(r.sub);
+      o('zw').textContent = money(r.zw);
+      o('zname').textContent = name;
+      var mx = Math.max(r.sub, r.zw, 1);
+      o('ba').style.width = (r.sub / mx * 100) + '%';
+      o('bb').style.width = (r.zw / mx * 100) + '%';
+      out.classList.toggle('neg', r.save < 0);
+      var msg;
+      if (r.save >= 0 && r.pay === 1) msg = 'Pagas menos desde el primer año, y la licencia sigue siendo tuya.';
+      else if (r.save >= 0) msg = 'Tu licencia se paga sola en el año ' + r.pay + '. Desde ahí, todo es ahorro.';
+      else if (r.pay) msg = 'En ' + yrs(st.y) + ' la suscripción cuesta menos. Con estos montos, la licencia perpetua se paga sola en el año ' + r.pay + '.';
+      else msg = 'Con estos montos la suscripción cuesta menos. Platica con un asesor sobre la opción que más te conviene.';
+      o('msg').textContent = msg;
+      o('ymtxt').textContent = 'Opcional. ' + money(r.p.ym) + ' por licencia al año como valor de referencia. El 1.er año ya va incluido gratis.';
+      o('how').textContent = 'Cálculo: suscripción ' + money(st.cur) + ' × ' + lic(st.n) + ' × ' + yrs(st.y) + '. ZWCAD: ' + money(r.price) + ' × ' + lic(st.n) +
+        ' (pago único de contado con 15%)' + (st.ym && st.y > 1 ? ' + mantenimiento ' + money(r.p.ym) + ' × ' + lic(st.n) + ' × ' + yrs(st.y - 1) : '') +
+        '. Sin incrementos futuros supuestos. MXN sin IVA.';
+    }
+    function seg(g, v) {
+      $$('[data-g="' + g + '"] button', c).forEach(function (b) { var on = b.getAttribute('data-v') === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    }
+    $$('.calc-seg', c).forEach(function (g) {
+      var k = g.getAttribute('data-g');
+      $$('button', g).forEach(function (b) {
+        b.addEventListener('click', function () { var v = b.getAttribute('data-v'); st[k] = k === 'y' ? +v : v; seg(k, v); render(); });
+      });
+    });
+    function refOn() { $$('.calc-ref button', c).forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-c') === st.cur); }); }
+    cur.addEventListener('input', function () { st.cur = num(cur.value); refOn(); render(); });
+    cur.addEventListener('blur', function () { cur.value = st.cur.toLocaleString('en-US'); });
+    $$('.calc-ref button', c).forEach(function (b) {
+      b.addEventListener('click', function () {
+        st.cur = +b.getAttribute('data-c'); cur.value = st.cur.toLocaleString('en-US');
+        if (st.cur < 15000) { st.v = 'std'; seg('v', 'std'); }
+        refOn(); render();
+      });
+    });
+    function setN(n) { st.n = Math.max(1, Math.min(200, n || 1)); render(); }
+    nIn.addEventListener('input', function () { setN(parseInt(nIn.value, 10)); });
+    nIn.addEventListener('blur', function () { nIn.value = st.n; });
+    $$('.calc-qty button', c).forEach(function (b) { b.addEventListener('click', function () { setN(st.n + +b.getAttribute('data-q')); nIn.value = st.n; }); });
+    ymIn.addEventListener('change', function () { st.ym = ymIn.checked; render(); });
+    $('.calc-go', c).addEventListener('click', function () {
+      var r = last || calc();
+      form.edicion.value = r.P.name;
+      form.modalidad.value = MODE_LABEL[st.t] + (pay ? ' · ' + pay : '');
+      form.calculo.value = 'Paga hoy ' + money(st.cur) + '/año por licencia · ' + lic(st.n) + ' · periodo ' + yrs(st.y) + ' · ' + r.P.name + ' ' + MODE_LABEL[st.t] +
+        ' · mantenimiento desde año 2: ' + (st.ym ? 'sí' : 'no') + ' · suscripción ' + money(r.sub) + ' vs ZWCAD ' + money(r.zw) + ' · ahorro ' + money(r.save) + ' (' + r.pct + '%)';
+      if (st.cur === 6840 && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
+      setLic(st.n);
+      var msg = 'Hola ProTech, calculé mi ahorro con ZWCAD: ' + r.P.name + ' ' + MODE_LABEL[st.t] + ', ' + lic(st.n) + ', hoy pago ' + money(st.cur) + ' al año por licencia. Quiero una propuesta personalizada.';
+      $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
+      track('plan', { origen: 'calculadora', edicion: r.P.name, licencias: st.n, ahorro: Math.round(r.save) });
+      goForm(r.P.name + ' · ' + MODE_LABEL[st.t] + ' · ' + lic(st.n) + ' · cálculo de ahorro a ' + yrs(st.y));
+    });
+    render();
+  })();
+
+  /* ---------- Entrada suave al hacer scroll ---------- */
+  (function () {
+    var els = $$('.rv'); if (!els.length || reduce || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('rv-on');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
   render();
 })();

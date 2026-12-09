@@ -45,6 +45,8 @@ $L = [
     'licencias' => f('licencias', 10),
     'edicion'   => f('edicion', 80),
     'modalidad' => f('modalidad', 40),
+    'interes'   => f('interes', 120),
+    'calculo'   => f('calculo', 600),
 ];
 $digits = preg_replace('/\D/', '', $L['whatsapp']);
 if ($L['nombre'] === '' || $L['empresa'] === '' || strlen($digits) < 10 || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL)) {
@@ -84,11 +86,14 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     $uid = odoo_call($c['url'], 'common', 'authenticate', [$c['db'], $c['login'], $c['api_key'], (object)[]]);
     if (!$uid) throw new Exception('odoo: autenticación');
 
-    $titulo = $L['empresa'] . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
+    $esLT = stripos($L['interes'], 'AutoCAD LT') !== false;
+    $titulo = ($esLT ? '[Usuario AutoCAD LT] ' : '') . $L['empresa'] . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
     $nota = '<p><b>Landing Oferta de Fin de Año ZWCAD 2026</b></p><ul>'
           . '<li>Edición: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
           . '<li>Modalidad: ' . htmlspecialchars($L['modalidad'] ?: 'No eligió') . '</li>'
           . '<li>Licencias: ' . htmlspecialchars($L['licencias'] ?: 'No indicó') . '</li>'
+          . ($L['interes'] !== '' ? '<li><b>Interés: ' . htmlspecialchars($L['interes']) . '</b></li>' : '')
+          . ($L['calculo'] !== '' ? '<li>Calculadora de ahorro: ' . htmlspecialchars($L['calculo']) . '</li>' : '')
           . '<li>WhatsApp: ' . htmlspecialchars($L['whatsapp']) . '</li></ul>';
     if ($utm) {
         $nota .= '<p>Origen:</p><ul>';
@@ -113,7 +118,11 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     $vals['campaign_id'] = odoo_ref($c, $uid, 'utm.campaign', $camp);
     $vals['source_id']   = odoo_ref($c, $uid, 'utm.source', $utm['utm_source'] ?? 'ofertas.protechmexico.com');
     if (!empty($utm['utm_medium'])) $vals['medium_id'] = odoo_ref($c, $uid, 'utm.medium', $utm['utm_medium']);
-    if (!empty($c['tag'])) $vals['tag_ids'] = [[6, 0, [odoo_ref($c, $uid, 'crm.tag', $c['tag'])]]];
+    $tags = [];
+    if (!empty($c['tag'])) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag']);
+    if ($esLT) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT');
+    if ($L['calculo'] !== '') $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Calculadora de ahorro');
+    if ($tags) $vals['tag_ids'] = [[6, 0, $tags]];
 
     return odoo_kw($c, $uid, 'crm.lead', 'create', [$vals]);
 }
