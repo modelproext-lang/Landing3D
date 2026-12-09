@@ -697,3 +697,7 @@ body{margin:0;background:#fff}
 .pt .mq{padding:8px 0}
 @media(max-width:600px){.pt .logos{padding:34px 0 30px}.pt .mq ul{gap:12px;padding-right:12px}.pt .mq li{height:68px;min-width:130px;padding:0 16px;border-radius:14px}.pt .mq img{height:34px;max-width:120px}}
 @media(max-width:600px){.pt .logos p.lg-s{font-size:11.5px;padding:5px 12px;gap:6px}.pt .lg-s img{width:16px;height:16px}}
+.pt .mq{padding:14px 0}
+.pt .mq img,.pt .mq img:hover{filter:none;opacity:1}
+.pt .mq li{position:relative;z-index:0}
+.pt .mq li:hover{transform:scale(1.12);z-index:2;border-color:#9fd0ff;box-shadow:0 20px 36px -18px rgba(0,100,200,.5)}
