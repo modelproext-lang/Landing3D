@@ -647,3 +647,36 @@ body{margin:0;background:#fff}
 .pt .vr-mg ul{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--n)}
 .pt .vr-mg li:before{content:"✓ ";color:#0f9d58;font-weight:800}
 @media(max-width:760px){.pt .vr-mgs{grid-template-columns:minmax(0,1fr)}}
+
+/* Línea de tiempo de pagos AutoCAD vs ZWCAD */
+.pt .tl{max-width:1000px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 24px 50px -36px rgba(11,27,51,.4)}
+.pt .tl-k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin-bottom:14px}
+.pt .tl-r{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:16px;align-items:center;padding:12px 0}
+.pt .tl-r+.tl-r{border-top:1px dashed var(--line)}
+.pt .tl-l b{display:block;color:var(--n);font-size:16px}
+.pt .tl-l small,.pt .tl-t small{font-size:12.5px;color:var(--m)}
+.pt .tl-t{text-align:right}
+.pt .tl-t b{display:block;font:700 22px Geist,Inter,sans-serif}
+.pt .tl-r.ac .tl-t b{color:#d64545}.pt .tl-r.zw .tl-t b{color:var(--g1)}
+.pt .tl-ys{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
+.pt .tl-ys:before{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--line);z-index:0}
+.pt .tl-y{position:relative;z-index:1;border-radius:12px;padding:9px 6px;text-align:center;display:grid;gap:1px;line-height:1.2}
+.pt .tl-y small{font-size:11.5px;color:var(--m);font-weight:600}
+.pt .tl-y b{font:700 15px Geist,Inter,sans-serif}
+.pt .tl-y em{font-style:normal;font-size:11px;font-weight:600}
+.pt .tl-y.tpay{background:#fff1f1;border:1px solid #ffd0d0}.pt .tl-y.tpay b{color:#d64545}
+.pt .tl-y.buy{background:linear-gradient(135deg,#33b1ff,#0a6ac9);color:#fff;box-shadow:0 10px 22px -12px rgba(0,150,255,.9)}.pt .tl-y.buy small,.pt .tl-y.buy em{color:#dff1ff}
+.pt .tl-y.zero{background:#ecfbf3;border:1px solid #c5efd9}.pt .tl-y.zero b{color:#0f9d58}.pt .tl-y.zero em{color:#0f9d58}
+.pt .tl-n{margin-top:12px;font-size:14px;color:var(--t)}
+.rv-on .pt .tl.rv .tl-y{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:var(--d)}
+.rv-on .pt .tl.rv.in .tl-y{opacity:1;transform:none}
+.rv-on .pt .tl.rv{opacity:1;transform:none}
+.pt a.vsa-save{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;text-align:left;transition:transform .25s var(--ease),box-shadow .25s}
+.pt a.vsa-save:hover{transform:translateY(-2px);box-shadow:0 18px 36px -20px rgba(11,27,51,.7)}
+.pt a.vsa-save b{color:#3cf0a0}
+.pt .vsa-go{flex:none;background:var(--b);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;font-size:15px}
+.pt .vsa-go i{font-style:normal;display:inline-block;transition:transform .25s}
+.pt a.vsa-save:hover .vsa-go i{transform:translateX(4px)}
+@media(max-width:760px){.pt .tl{padding:18px 14px}.pt .tl-r{grid-template-columns:1fr auto;gap:10px}.pt .tl-ys{grid-column:1/-1;grid-row:2;gap:5px}.pt .tl-y{padding:8px 2px;border-radius:10px}.pt .tl-y b{font-size:12.5px}.pt .tl-y small,.pt .tl-y em{font-size:10px}.pt .tl-t b{font-size:19px}.pt .vsa-go{width:100%;text-align:center}}
+.pt .calc-in small{text-align:left;font-size:13px}
+.pt .vsa-t,.pt .tl,.pt a.vsa-save{max-width:900px}
