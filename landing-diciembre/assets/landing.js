@@ -389,6 +389,15 @@
     render();
   })();
 
+  /* ---------- Beneficios: abrir al tocar (pantallas sin mouse) ---------- */
+  $$('.bn').forEach(function (b) {
+    b.setAttribute('tabindex', '0');
+    function t() { if (hover) return; var on = !b.classList.contains('open'); $$('.bn').forEach(function (x) { x.classList.remove('open'); }); b.classList.toggle('open', on); }
+    b.addEventListener('click', t);
+    b.addEventListener('focus', function () { if (hover) b.classList.add('open'); });
+    b.addEventListener('blur', function () { b.classList.remove('open'); });
+  });
+
   /* ---------- Entrada suave al hacer scroll ---------- */
   (function () {
     var els = $$('.rv'); if (!els.length || reduce || !('IntersectionObserver' in window)) return;
