@@ -703,3 +703,4 @@ body{margin:0;background:#fff}
 .pt .mq li:hover{transform:scale(1.12);z-index:2;border-color:#9fd0ff;box-shadow:0 20px 36px -18px rgba(0,100,200,.5)}
 .pt .logos h2.lg-t{margin-bottom:0}
 .pt .md-big b{white-space:nowrap}
+.pt .md-big.alt b{font-size:clamp(22px,2.4vw,28px);white-space:normal;line-height:1.1;max-width:9em}
