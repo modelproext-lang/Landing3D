@@ -207,8 +207,8 @@ window.PT_CONFIG = {
         <form class="calc-in" onsubmit="return false" novalidate>
           <div class="calc-f"><span class="calc-l" id="cc-al">¿Qué ZWCAD quieres comparar?</span>
             <div class="c2-ac" role="radiogroup" aria-labelledby="cc-al">
-              <button type="button" role="radio" aria-checked="false" data-ac="std"><b>ZWCAD Standard</b><small>Si usas <em>AutoCAD LT®</em></small></button>
-              <button type="button" role="radio" aria-checked="true" class="on" data-ac="pro"><b>ZWCAD Professional</b><small>Si usas <em>AutoCAD®</em></small></button>
+              <button type="button" role="radio" aria-checked="false" data-ac="std"><b>ZWCAD Standard</b><small>vs <em>AutoCAD LT®</em></small></button>
+              <button type="button" role="radio" aria-checked="true" class="on" data-ac="pro"><b>ZWCAD Professional</b><small>vs <em>AutoCAD®</em></small></button>
             </div>
           </div>
           <label class="calc-f" for="cc-cur"><span class="calc-l" data-cc="curl">¿Cuánto pagas al año por AutoCAD®? <small>Precio de lista precargado; cámbialo si pagas otro monto. MXN sin IVA.</small></span>
@@ -227,7 +227,7 @@ window.PT_CONFIG = {
             <span class="c2-per" role="radiogroup" aria-label="Periodo" data-g="y"><button type="button" role="radio" aria-checked="false" data-v="1">1 año</button><button type="button" role="radio" aria-checked="true" class="on" data-v="3">3 años</button><button type="button" role="radio" aria-checked="false" data-v="5">5 años</button></span>
           </div>
           <div class="c2-kpis">
-            <div class="c2-kpi sv"><small>Ahorro acumulado</small><b><span data-cc="save">$0</span> <i class="c2-mxn">MXN</i></b><span data-cc="pct">0% menos</span></div>
+            <div class="c2-kpi sv"><small data-cc="svl">Ahorro acumulado</small><b><span data-cc="save">$0</span> <i class="c2-mxn" data-cc="svc">MXN</i></b><span data-cc="pct">0% menos</span></div>
             <div class="c2-cmp">
               <div class="c2-kpi ac"><small data-cc="acname">AutoCAD®</small><b><span data-cc="sub">$0</span> <i class="c2-mxn">MXN</i></b><span class="c2-kn" data-cc="acy">Suscripción, 3 años</span></div>
               <span class="c2-vsc" aria-hidden="true">VS</span>
@@ -241,7 +241,7 @@ window.PT_CONFIG = {
           <p class="calc-msg" data-cc="msg"></p>
           <div class="c2-sp" data-cc="sp" hidden>
             <span class="c2-sp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.6-.8z"/></svg></span>
-            <div><b>¡Tenemos opciones especiales para ti!</b><p>Uno de nuestros asesores puede ayudarte a conocer nuestros planes especiales y encontrar la mejor opción para tu presupuesto.</p>
+            <div><b data-cc="spt">¡Tenemos opciones especiales para ti!</b><p data-cc="spd">Uno de nuestros asesores puede ayudarte a conocer nuestros planes especiales y encontrar la mejor opción para tu presupuesto.</p>
             <button type="button" class="btn c2-sp-go">Conoce nuestros planes especiales <span aria-hidden="true">→</span></button></div>
           </div>
           <p class="calc-how" data-cc="how"></p>

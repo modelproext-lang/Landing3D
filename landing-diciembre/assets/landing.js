@@ -400,10 +400,14 @@
       var r = calc(); last = r;
       var zname = r.P.name.replace(' 2026', '') + ' · ' + MODE_LABEL[st.t];
       var lt = st.ac === 'std';
-      c.classList.toggle('lt-mode', lt);
-      o('k').textContent = lt ? '¿Usas AutoCAD LT?' : '¿Cuánto puedes ahorrar en ' + yrs(st.y) + '?';
-      o('save').textContent = r.save >= 0 ? money(r.save) : '−' + money(-r.save);
-      o('pct').textContent = r.save >= 0 ? r.pct + '% menos que tu suscripción' : 'Aún no hay ahorro en este periodo';
+      var rec = r.save < 0;
+      o('k').textContent = '¿Cuánto puedes ahorrar en ' + yrs(st.y) + '?';
+      o('svl').textContent = rec ? 'Recuperas tu inversión' : 'Ahorro acumulado';
+      o('save').textContent = rec ? (r.pay ? 'Alrededor del año ' + r.pay : 'A largo plazo') : money(r.save);
+      o('svc').hidden = rec;
+      o('pct').textContent = rec ? 'Después, todo es ahorro: la licencia es tuya.' : r.pct + '% menos que tu suscripción';
+      o('spt').textContent = lt ? '¿Quieres ahorrar desde el primer año?' : '¡Tenemos opciones especiales para ti!';
+      o('spd').textContent = lt ? 'Contacta a nuestros especialistas: tenemos planes especiales para ti.' : 'Uno de nuestros asesores puede ayudarte a conocer nuestros planes especiales y encontrar la mejor opción para tu presupuesto.';
       o('sub').textContent = money(r.sub);
       o('zw').textContent = money(r.zw);
       o('acname').textContent = AC[st.ac].name;
@@ -412,11 +416,11 @@
       o('curl').textContent = '¿Cuánto pagas al año por ' + AC[st.ac].name + '?';
       o('lgac').textContent = AC[st.ac].name;
       o('lgzw').textContent = r.P.name.replace(' 2026', '');
-      out.classList.toggle('neg', r.save < 0);
+      out.classList.remove('neg');
       var msg;
       if (r.save >= 0 && r.pay === 1) msg = 'Pagas menos desde el primer año, y la licencia sigue siendo tuya.';
       else if (r.save >= 0) msg = 'Tu licencia se paga sola en el año ' + r.pay + '. Desde ahí, todo es ahorro.';
-      else if (r.pay) msg = 'Con estos montos, la licencia perpetua se paga sola en el año ' + r.pay + '.';
+      else if (r.pay) msg = 'Tu licencia se paga sola alrededor del año ' + r.pay + '. Desde ahí, todo es ahorro.';
       else msg = 'Con estos montos la suscripción cuesta menos en este periodo.';
       o('msg').textContent = msg;
       o('sp').hidden = !(lt || st.cur < LT_REF);
@@ -436,6 +440,7 @@
     $$('.c2-ac button', c).forEach(function (b) {
       b.addEventListener('click', function () {
         st.ac = b.getAttribute('data-ac'); st.cur = AC[st.ac].price; cur.value = st.cur.toLocaleString('en-US');
+        if (st.ac === 'std' && st.y < 3) { st.y = 3; seg('y', '3'); }
         $$('.c2-ac button', c).forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
         render();
       });

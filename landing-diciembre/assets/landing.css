@@ -903,9 +903,6 @@ body{margin:0;background:#fff}
 .pt .notes li{padding-left:11px}.pt .notes li:before{width:4px;height:4px;top:.6em}
 
 /* Calculadora: Standard (usuarios LT) solo muestra opciones especiales */
-.pt .lt-mode .c2-per,.pt .lt-mode .c2-kpis,.pt .lt-mode .c2-ch,.pt .lt-mode [data-cc="msg"],.pt .lt-mode [data-cc="how"],.pt .lt-mode .calc-go,.pt .lt-mode label[for="cc-cur"]{display:none}
-.pt .lt-mode .calc-out{justify-content:center}
-.pt .lt-mode .c2-sp{margin-top:8px}
 /* Comparativa: selector tipo switch y fix de columna LT (choque con .lt) */
 .pt .vr-pick{display:flex;width:fit-content;max-width:100%;gap:4px;margin:26px auto 0;padding:5px;border-radius:999px;background:#e8f1fb;border:1px solid #d5e5f7}
 .pt .vr-pick button{padding:11px 22px;border:0;border-radius:999px;background:transparent;box-shadow:none;text-align:center;transform:none}
@@ -995,3 +992,4 @@ body{margin:0;background:#fff}
 html.vlb-open{overflow:hidden}
 html.vlb-open .pnav{display:none}
 @media(max-width:600px){.pt .vlb{padding:12px}.pt .vlb-t h3{font-size:16px}}
+.pt .c2-mxn[hidden]{display:none}
