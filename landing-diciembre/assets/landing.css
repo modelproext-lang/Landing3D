@@ -680,3 +680,4 @@ body{margin:0;background:#fff}
 @media(max-width:760px){.pt .tl{padding:18px 14px}.pt .tl-r{grid-template-columns:1fr auto;gap:10px}.pt .tl-ys{grid-column:1/-1;grid-row:2;gap:5px}.pt .tl-y{padding:8px 2px;border-radius:10px}.pt .tl-y b{font-size:12.5px}.pt .tl-y small,.pt .tl-y em{font-size:10px}.pt .tl-t b{font-size:19px}.pt .vsa-go{width:100%;text-align:center}}
 .pt .calc-in small{text-align:left;font-size:13px}
 .pt .vsa-t,.pt .tl,.pt a.vsa-save{max-width:900px}
+.pt .hero .lead{font-size:15.5px;max-width:520px;margin-bottom:18px}@media(max-width:560px){.pt .hero .lead{font-size:14.5px}}
