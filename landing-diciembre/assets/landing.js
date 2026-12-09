@@ -371,13 +371,7 @@
     cats.forEach(function (c) {
       var s = $('summary', c);
       s.addEventListener('click', function (e) { e.preventDefault(); if (c.open) c.open = false; else openOnly(c); });
-      if (hover) {
-        c.addEventListener('mouseenter', function () { clearTimeout(hv); hv = setTimeout(function () { if (!c.open) openOnly(c); }, 140); });
-        c.addEventListener('mouseleave', function () { clearTimeout(hv); });
-      }
     });
-    var list = $('.vr-list', vr);
-    if (hover && list) list.addEventListener('mouseleave', function () { clearTimeout(hv); hv = setTimeout(function () { cats.forEach(function (x) { x.open = false; }); }, 500); });
     go.addEventListener('click', function () {
       var k = vr.getAttribute('data-pair') === 'lt' ? 'std' : 'pro';
       select(k);
