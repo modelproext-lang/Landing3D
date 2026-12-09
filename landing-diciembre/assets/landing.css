@@ -369,3 +369,13 @@ body{margin:0;background:#fff}
 .pt .snow i{position:absolute;top:0;color:#fff;opacity:.55;font-style:normal;font-size:13px;line-height:1;animation:ptSnow 7s linear infinite}
 @keyframes ptSnow{from{transform:translateY(-24px)}to{transform:translateY(140px)}}
 @media(prefers-reduced-motion:reduce){.pt .snow i{animation:none;top:30%}}
+
+/* logos en movimiento, como en protechmexico.com */
+.pt .mq{display:flex;overflow:hidden}
+.pt .mq ul{display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:64px;padding:0 64px 0 0;list-style:none;animation:ptMq 38s linear infinite}
+.pt .mq:hover ul{animation-play-state:paused}
+.pt .mq img{height:46px;max-width:170px;transition:filter .3s,opacity .3s}
+.pt .mq img:hover{filter:none;opacity:1}
+@keyframes ptMq{to{transform:translateX(-100%)}}
+@media(max-width:600px){.pt .mq ul{gap:40px;padding-right:40px;animation-duration:28s}.pt .mq img{height:36px}}
+@media(prefers-reduced-motion:reduce){.pt .mq ul{animation:none}}
