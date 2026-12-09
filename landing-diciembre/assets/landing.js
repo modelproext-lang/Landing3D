@@ -326,8 +326,8 @@
       });
     }
     var VK = {
-      full: { cov: 79, tot: 79, ex: 14, t1: 'Funciones de AutoCAD® cubiertas', d1: 'Todo lo que haces en AutoCAD® lo haces en ZWCAD Professional.', d2: 'Funciones que AutoCAD® no incluye.' },
-      lt: { cov: 56, tot: 58, ex: 21, t1: 'Funciones de AutoCAD LT® cubiertas', d1: 'Smart Match y GIS vienen en ZWCAD Professional.', d2: 'Funciones que AutoCAD LT® no incluye.' }
+      full: { cov: 81, tot: 81, ex: 14, t1: 'Funciones de AutoCAD® cubiertas', d1: 'Todo lo que haces en AutoCAD® lo haces en ZWCAD Professional.', d2: 'Funciones que AutoCAD® no incluye.' },
+      lt: { cov: 58, tot: 60, ex: 21, t1: 'Funciones de AutoCAD LT® cubiertas', d1: 'Smart Match y GIS vienen en ZWCAD Professional.', d2: 'Funciones que AutoCAD LT® no incluye.' }
     };
     function kpis(p) {
       var d = VK[p], sum = $('.vr-sum', vr);
