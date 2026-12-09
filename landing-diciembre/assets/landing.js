@@ -1,17 +1,19 @@
 (function () {
   var WA = '524426044489';
+  /* Vigencia real de la campaña (hora del centro de México). El contador no se reinicia. */
+  var START = new Date('2026-12-14T00:00:00-06:00');
   var DEADLINE = new Date('2026-12-18T23:59:59-06:00');
 
   /* Precios MXN + IVA. ym = valor del mantenimiento anual incluido. */
   var PLANS = {
-    std: { name: 'ZWCAD Standard',     ind: { list: 17980, ym: 3600 }, red: { list: 18980, ym: 3800 } },
-    pro: { name: 'ZWCAD Professional', ind: { list: 23980, ym: 4800 }, red: { list: 24980, ym: 5000 } },
-    mfg: { name: 'ZWCAD MFG',          ind: { list: 27980, ym: 5600 }, red: { list: 28980, ym: 5800 } }
+    std: { name: 'ZWCAD 2026 Standard',     ind: { list: 17980, ym: 3600 }, red: { list: 18980, ym: 3800 } },
+    pro: { name: 'ZWCAD 2026 Professional', ind: { list: 23980, ym: 4800 }, red: { list: 24980, ym: 5000 } },
+    mfg: { name: 'ZWCAD MFG 2026',          ind: { list: 27980, ym: 5600 }, red: { list: 28980, ym: 5800 } }
   };
-  var MODE_LABEL = { ind: 'Individual', red: 'Red (flotante)' };
-  var MODE_WA = { ind: 'licencia individual', red: 'licencia de red' };
-  var MODE_NOTE = { ind: 'Una licencia instalada en un equipo.', red: 'Instalada en un servidor y compartida por tu equipo. $1,000 MXN más por licencia.' };
-  var ANNUAL = { pro: { ind: 10800, red: 11240 }, mfg: { ind: 12600, red: 13040 } };
+  var MODE_LABEL = { ind: 'Standalone', red: 'Network' };
+  var MODE_WA = { ind: 'Standalone', red: 'Network' };
+  var MODE_NOTE = { ind: 'Standalone: una licencia instalada en un equipo.', red: 'Network: instalada en un servidor y compartida por tu equipo.' };
+  var pay = '';
   var mode = 'ind';
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -22,7 +24,7 @@
   /* ---------- WhatsApp: mensaje prellenado ---------- */
   function waHref(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
   $$('a.wa').forEach(function (a) {
-    a.href = waHref(a.getAttribute('data-msg') || 'Hola ProTech, quiero la Oferta de Fin de Año de ZWCAD.');
+    a.href = waHref(a.getAttribute('data-msg') || 'Hola ProTech, quiero la licencia perpetua ZWCAD con 15% de descuento.');
     a.addEventListener('click', function () { track('whatsapp', { edicion: form.edicion.value || '' }); });
   });
   $$('[data-track]').forEach(function (a) {
@@ -40,48 +42,43 @@
       $('[data-f="save"]', card).textContent = money(save);
     });
     $('[data-mode-note]').textContent = MODE_NOTE[mode];
-    $$('[data-annual]').forEach(function (b) { b.textContent = money(ANNUAL[b.getAttribute('data-annual')][mode]); });
   }
   $$('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
       mode = b.getAttribute('data-mode');
       $$('.tabs button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
       render();
-      if (form.edicion.value) select(form.edicion.value);
+      if (sel) showSel();
     });
   });
 
   /* ---------- Elegir edición: llena el formulario y el WhatsApp ---------- */
   var form = $('#lead-form');
-  function select(k) {
-    var p = PLANS[k];
-    form.edicion.value = p.name;
-    form.modalidad.value = MODE_LABEL[mode];
-    var txt = p.name + ' · ' + MODE_LABEL[mode] + ' · ' + money(p[mode].list * 0.85) + ' + IVA';
-    $('[data-sel-text]').textContent = txt;
+  var sel = null;
+  function showSel() {
+    var parts = [];
+    if (sel) { var p = PLANS[sel]; parts.push(p.name + ' · ' + MODE_LABEL[mode]); form.edicion.value = p.name; }
+    if (pay) parts.push(pay);
+    form.modalidad.value = (sel ? MODE_LABEL[mode] : '') + (sel && pay ? ' · ' : '') + pay;
+    if (!parts.length) return;
+    $('[data-sel-text]').textContent = parts.join(' · ');
     $('[data-sel]').hidden = false;
-    $$('a.wa').forEach(function (a) {
-      a.href = waHref('Hola ProTech, quiero la Oferta de Fin de Año de ' + p.name + ', ' + MODE_WA[mode] + '.');
-    });
+    var msg = 'Hola ProTech, quiero cotizar ' + (sel ? PLANS[sel].name + ' ' + MODE_WA[mode] : 'una licencia perpetua ZWCAD') + (pay ? ', pago: ' + pay.toLowerCase() : '') + '.';
+    $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
   }
+  function select(k) { sel = k; showSel(); }
+  $$('.pick-pay').forEach(function (a) {
+    a.addEventListener('click', function () {
+      pay = a.getAttribute('data-pay'); showSel();
+      track('plan', { modalidad_pago: pay });
+      setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
+    });
+  });
   $$('.plan .pick').forEach(function (a) {
     a.addEventListener('click', function () {
       var k = a.closest('[data-plan]').getAttribute('data-plan');
       select(k);
       track('plan', { edicion: PLANS[k].name, modalidad: MODE_LABEL[mode] });
-      setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
-    });
-  });
-
-  /* Plan especial Standard */
-  $$('.pick-plan').forEach(function (a) {
-    a.addEventListener('click', function () {
-      form.edicion.value = 'Plan especial ZWCAD Standard ($5,000 año 1)';
-      form.modalidad.value = 'Plan especial 3 años';
-      $('[data-sel-text]').textContent = 'Plan especial ZWCAD Standard · $5,000 + IVA el primer año';
-      $('[data-sel]').hidden = false;
-      $$('a.wa').forEach(function (w) { w.href = waHref('Hola ProTech, me interesa el plan especial de ZWCAD Standard desde $5,000.'); });
-      track('plan', { edicion: 'Plan especial Standard' });
       setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
     });
   });
@@ -127,20 +124,22 @@
       });
   });
 
-  /* ---------- Cuenta regresiva ---------- */
-  var cd = $('[data-cd-text]');
+  /* ---------- Cuenta regresiva (sincronizada con la vigencia real) ---------- */
+  var cdTop = $('[data-cd-text]'), cdLab = $('[data-cd-label]'), cdN = $('[data-cd-n]');
   function tick() {
-    var ms = DEADLINE - Date.now();
-    var txt;
-    if (ms <= 0) { txt = 'Las promociones de Fin de Año terminaron'; document.documentElement.classList.add('ended'); }
-    else {
-      var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
-      txt = d >= 1 ? 'Promociones hasta el 18 de dic · quedan ' + d + (d === 1 ? ' día' : ' días') + ' ' + h + ' h'
-                   : 'Último día de las promociones';
+    var now = Date.now(), top, lab, ms = 0;
+    if (now < START) { top = 'Promoción del 14 al 18 de diciembre'; lab = 'La promoción inicia el lunes 14 de diciembre · faltan'; ms = START - now; }
+    else if (now <= DEADLINE) { ms = DEADLINE - now; top = 'Solo hasta el 18 de diciembre'; lab = ms < 864e5 ? 'Último día de la promoción · termina en' : 'La promoción termina en'; }
+    else { top = 'La promoción terminó el 18 de diciembre'; lab = 'La promoción terminó el 18 de diciembre de 2026'; document.documentElement.classList.add('ended'); }
+    cdTop.textContent = top;
+    if (cdLab) cdLab.textContent = lab;
+    if (cdN) {
+      cdN.hidden = !(ms > 0);
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+      $('[data-d]').textContent = d; $('[data-h]').textContent = h; $('[data-m]').textContent = m;
     }
-    cd.textContent = txt;
   }
-  tick(); setInterval(tick, 60000);
+  tick(); setInterval(tick, 30000);
 
   /* ---------- Banner: red de puntos que reacciona al mouse ---------- */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
