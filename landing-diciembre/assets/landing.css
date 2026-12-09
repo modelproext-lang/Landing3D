@@ -945,3 +945,7 @@ body{margin:0;background:#fff}
 @media(max-width:760px){.pt .vr-sum{grid-template-columns:1fr 1fr;gap:10px}.pt .vr-kpi{padding:16px 14px}.pt .vr-kpi .vk-n{font-size:38px}.pt .vr-kpi strong{font-size:14px}.pt .vr-kpi>span{font-size:12px}.pt .vr-more summary{font-size:13.5px;padding:11px 16px;text-align:left}}
 @media(prefers-reduced-motion:reduce){.pt .vr-sum.sw *{animation:none!important}.pt .vm-i{animation:none!important}}
 .pt .vr-kpi .vk-n span{font:inherit;color:inherit;letter-spacing:inherit}
+/* Comparativa: palomitas en verde (excepción aprobada por Fabian) */
+.pt .vr-c.y i,.pt .vr-legend i.y{background:#e3f7ea}
+.pt .vr-c.y i:after,.pt .vr-legend i.y:after{border-color:#1f9d55}
+.pt .vr-mg li:before{color:#1f9d55}
