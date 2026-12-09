@@ -954,3 +954,8 @@ body{margin:0;background:#fff}
 .pt .tabs button{padding:11px 22px;border:0;border-radius:999px;background:transparent;color:#6b7a90;font:700 15px Geist,Inter,sans-serif;box-shadow:none;transition:background .2s,color .2s,box-shadow .2s}
 .pt .tabs button:hover{background:rgba(255,255,255,.55)}
 .pt .tabs button.on{background:#fff;color:var(--n);box-shadow:0 6px 16px -8px rgba(11,27,51,.35)}
+/* Banner AutoCAD vs ZWCAD: solo la frase */
+.pt .vb{display:block;padding:30px 36px;text-align:center}
+.pt .vb-txt{max-width:none}
+.pt .vb h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0}
+@media(max-width:760px){.pt .vb{padding:24px 20px}}
