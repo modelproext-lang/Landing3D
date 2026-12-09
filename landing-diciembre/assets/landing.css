@@ -701,3 +701,4 @@ body{margin:0;background:#fff}
 .pt .mq img,.pt .mq img:hover{filter:none;opacity:1}
 .pt .mq li{position:relative;z-index:0}
 .pt .mq li:hover{transform:scale(1.12);z-index:2;border-color:#9fd0ff;box-shadow:0 20px 36px -18px rgba(0,100,200,.5)}
+.pt .logos h2.lg-t{margin-bottom:0}
