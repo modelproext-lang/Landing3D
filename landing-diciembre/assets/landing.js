@@ -258,6 +258,16 @@
     });
   });
 
+  /* Botón: usuario LT que quiere la perpetua Standard */
+  $$('[data-lead-std]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      form.interes.value = 'Usuario AutoCAD LT · licencia perpetua Standard';
+      pay = 'Contado con 15% de descuento'; select('std');
+      track('plan', { interes: 'autocad_lt_perpetua' });
+      goForm('Tengo AutoCAD LT · ZWCAD Standard perpetua de contado con 15%');
+    });
+  });
+
   /* ---------- Comparativa de versiones ---------- */
   (function () {
     var vr = $('.vr'); if (!vr) return;
