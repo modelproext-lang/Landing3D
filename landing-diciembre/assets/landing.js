@@ -213,5 +213,26 @@
     });
   });
 
+  /* ---------- Menú flotante: aparece después del banner y marca la sección activa ---------- */
+  (function () {
+    var nav = $('.pnav'); if (!nav) return;
+    var links = $$('.pnav-l a', nav), secs = links.map(function (a) { return $(a.getAttribute('href')); }),
+        hero = $('.hero'), formSec = $('#cotiza'), cur = -1;
+    function upd() {
+      var show = hero.getBoundingClientRect().bottom < 80;
+      var fr = formSec.getBoundingClientRect(), inForm = fr.top < innerHeight * .6 && fr.bottom > innerHeight * .3;
+      nav.classList.toggle('show', show);
+      document.documentElement.classList.toggle('form-on', inForm);
+      var y = innerHeight * .35, k = -1;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) k = i; });
+      if (k !== cur) {
+        cur = k;
+        links.forEach(function (a, i) { a.classList.toggle('on', i === k); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        if (k >= 0) { var l = links[k], box = l.parentNode; box.scrollTo({ left: l.offsetLeft - box.clientWidth / 2 + l.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+      }
+    }
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  })();
+
   render();
 })();

@@ -149,7 +149,7 @@ window.PT_CONFIG = {
 </section>
 
 <!-- BENEFICIOS DEL LICENCIAMIENTO PERPETUO -->
-<section class="bnf">
+<section class="bnf" id="beneficios">
   <div class="w">
     <div class="c">
       <span class="eb">Licenciamiento perpetuo</span>
@@ -349,7 +349,7 @@ window.PT_CONFIG = {
 </section>
 
 <!-- FAQ -->
-<section class="faqsec">
+<section class="faqsec" id="faq">
   <div class="w c">
     <span class="eb">Preguntas frecuentes</span>
     <h2>Antes de comprar</h2>
@@ -439,11 +439,15 @@ window.PT_CONFIG = {
   <div class="w ft-bot"><span>© 2026 ProTech México.</span><span><a href="https://protechmexico.com/privacy-policy/" target="_blank" rel="noopener">Aviso de privacidad</a> · <a href="https://protechmexico.com/" target="_blank" rel="noopener">protechmexico.com</a></span></div>
 </footer>
 
-<!-- Barra fija en celular -->
-<div class="mbar">
-  <a class="btn btn-wa wa" data-msg="Hola ProTech, quiero la licencia perpetua ZWCAD con 15% de descuento." href="https://wa.me/524426044489" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
-  <a class="btn btn-p" href="#cotizar">Cotizar</a>
-</div>
+<!-- Menú flotante de secciones (como en la página ZWCAD del sitio) -->
+<nav class="pnav" aria-label="Secciones de la promoción"><div class="pnav-in">
+  <a class="pnav-b" href="#modalidades"><img src="img/logo-zwcad.webp" alt="" width="34" height="34"><span>ZWCAD −15%</span></a>
+  <div class="pnav-l">
+    <a href="#modalidades">Promoción</a><a href="#beneficios">Beneficios</a><a href="#precios">Productos</a><a href="#bim-ia">Funciones</a><a href="#migracion">Migración</a><a href="#faq">FAQs</a>
+  </div>
+  <a class="pnav-wa wa" data-msg="Hola ProTech, quiero información de la licencia perpetua ZWCAD con 15% de descuento." href="https://wa.me/524426044489" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg></a>
+  <a class="btn btn-p pnav-cta" href="#cotizar"><span class="pnav-lg">Solicita tu </span>cotización</a>
+</div></nav>
 
 </div>
 
