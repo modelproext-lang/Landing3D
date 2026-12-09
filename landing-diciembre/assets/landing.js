@@ -112,7 +112,6 @@
     err.hidden = true;
     var bad = [];
     if (form.nombre.value.trim().length < 3) bad.push('nombre');
-    if (form.empresa.value.trim().length < 2) bad.push('empresa');
     if (!telOk(telDigits(form.whatsapp.value))) bad.push('whatsapp');
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.correo.value.trim())) bad.push('correo');
     if (!form.querySelector('[name=licencias]:checked')) bad.push('licencias');

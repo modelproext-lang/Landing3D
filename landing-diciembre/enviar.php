@@ -51,7 +51,7 @@ $L = [
 $digits = preg_replace('/\D/', '', $L['whatsapp']);
 if (strlen($digits) === 12 && strpos($digits, '52') === 0) $digits = substr($digits, 2);
 $telOk = preg_match('/^[2-9]\d{9}$/', $digits) && !preg_match('/^(\d)\1{9}$/', $digits) && $digits !== '1234567890';
-if (mb_strlen($L['nombre']) < 3 || mb_strlen($L['empresa']) < 2 || !$telOk
+if (mb_strlen($L['nombre']) < 3 || !$telOk
     || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL) || !in_array($L['licencias'], ['1', '2-5', '6+'], true)) {
     http_response_code(422); out(false, 'invalid');
 }
@@ -105,7 +105,7 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     if (!$uid) throw new Exception('odoo: autenticación');
 
     $esLT = stripos($L['interes'], 'AutoCAD LT') !== false;
-    $titulo = ($esLT ? '[Usuario AutoCAD LT] ' : '') . $L['empresa'] . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
+    $titulo = ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
     $nota = '<p><b>Landing Oferta de Fin de Año ZWCAD 2026</b></p><ul>'
           . '<li>Edición: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
           . '<li>Modalidad: ' . htmlspecialchars($L['modalidad'] ?: 'No eligió') . '</li>'
@@ -123,7 +123,7 @@ function crear_en_odoo($c, $L, $phone, $utm) {
         'name'         => $titulo,
         'type'         => $c['lead_type'] ?? 'opportunity',
         'contact_name' => $L['nombre'],
-        'partner_name' => $L['empresa'],
+        'partner_name' => $L['empresa'] !== '' ? $L['empresa'] : false,
         'email_from'   => $L['correo'],
         'phone'        => $phone,
         'description'  => $nota,
@@ -152,7 +152,7 @@ function correo_respaldo($c, $L, $utm, $motivo) {
     foreach ($L as $k => $v) $body .= ucfirst($k) . ': ' . ($v ?: '-') . "\n";
     foreach ($utm as $k => $v) $body .= "$k: $v\n";
     $h = "From: Ofertas ProTech <$from>\r\nReply-To: {$L['correo']}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-    return @mail($to, '=?UTF-8?B?' . base64_encode('Lead landing ZWCAD (respaldo) - ' . $L['empresa']) . '?=', $body, $h, '-f' . $from);
+    return @mail($to, '=?UTF-8?B?' . base64_encode('Lead landing ZWCAD (respaldo) - ' . ($L['empresa'] ?: $L['nombre'])) . '?=', $body, $h, '-f' . $from);
 }
 
 $listo = !empty($CFG['url']) && !empty($CFG['db']) && !empty($CFG['login']) && !empty($CFG['api_key']);

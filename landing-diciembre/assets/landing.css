@@ -971,3 +971,4 @@ body{margin:0;background:#fff}
 .pt .cf-ts[hidden]{display:none}
 .pt .fcard .fl{display:inline}
 .pt form small.fh{text-align:left}
+.pt .fcard .opt{font-weight:400;color:var(--m);font-size:.92em}
