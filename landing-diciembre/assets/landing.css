@@ -1048,3 +1048,4 @@ html.vlb-open .pnav{display:none}
 .pt .ft-bot a{color:#c3d0e2;text-decoration:none}
 .pt .ft-bot i{font-style:normal;margin:0 8px;opacity:.5}
 @media(max-width:700px){.pt .ft-ct{flex-direction:column;gap:12px}.pt .ft-bot{flex-direction:column}}
+.pt .save span{font-size:12px;opacity:.8;font-weight:500}
