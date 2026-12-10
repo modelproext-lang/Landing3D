@@ -22,10 +22,10 @@
   var track = function (ev, d) { if (window.ptTrack) window.ptTrack(ev, d); };
 
   /* ---------- WhatsApp: mensaje prellenado ---------- */
-  var WA_LINK = 'https://wa.me/message/2SI33CRD52MWP1';
-  function waHref() { return WA_LINK; } /* enlace oficial de WhatsApp Business (no admite texto prellenado) */
+  var WA_NUM = '524426044489'; /* WhatsApp ProTech +52 442 604 4489 */
+  function waHref(msg) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg || 'Hola ProTech, me interesa una cotización de ZWCAD con la promoción de diciembre.'); }
   $$('a.wa').forEach(function (a) {
-    a.href = waHref(a.getAttribute('data-msg') || 'Hola ProTech, quiero la licencia perpetua ZWCAD con 15% de descuento.');
+    a.href = waHref(a.getAttribute('data-msg') || 'Hola ProTech, me interesa una cotización de ZWCAD con la promoción de diciembre.');
     a.addEventListener('click', function () { track('whatsapp', { edicion: form.edicion.value || '' }); });
   });
   $$('[data-track]').forEach(function (a) {
