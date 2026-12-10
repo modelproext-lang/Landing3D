@@ -23,9 +23,9 @@
 
   /* ---------- WhatsApp: mensaje prellenado ---------- */
   var WA_NUM = '524426044489'; /* WhatsApp ProTech +52 442 604 4489 */
-  function waHref(msg) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg || 'Hola ProTech, me interesa una cotización de ZWCAD con la promoción de diciembre.'); }
+  function waHref(msg) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg || 'Hola, vi la promoción de diciembre de ZWCAD y quiero una cotización.'); }
   $$('a.wa').forEach(function (a) {
-    a.href = waHref(a.getAttribute('data-msg') || 'Hola ProTech, me interesa una cotización de ZWCAD con la promoción de diciembre.');
+    a.href = waHref(a.getAttribute('data-msg') || 'Hola, vi la promoción de diciembre de ZWCAD y quiero una cotización.');
     a.addEventListener('click', function () { track('whatsapp', { edicion: form.edicion.value || '' }); });
   });
   $$('[data-track]').forEach(function (a) {
@@ -64,7 +64,10 @@
     if (!parts.length) return;
     $('[data-sel-text]').textContent = parts.join(' · ');
     $('[data-sel]').hidden = false;
-    var msg = 'Hola ProTech, quiero cotizar ' + (sel ? PLANS[sel].name + ' ' + MODE_WA[mode] : 'una licencia perpetua ZWCAD') + (pay ? ', pago: ' + pay.toLowerCase() : '') + '.';
+    var ed = sel ? { std: 'Standard', pro: 'Professional', mfg: 'MFG' }[sel] : '';
+    var msg = /meses/i.test(pay)
+      ? 'Hola, quiero ZWCAD' + (ed ? ' ' + ed : '') + ' a meses sin intereses. ¿Qué opciones tengo?'
+      : (ed ? 'Hola, me interesa ZWCAD ' + ed + ' con el 15% de descuento. ¿Me cotizan?' : 'Hola, me interesa ZWCAD con el 15% de descuento. ¿Me cotizan?');
     $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
   }
   function select(k) { sel = k; showSel(); }
@@ -139,7 +142,7 @@
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Solicitar cotización';
         if (window.turnstile && tsKey) window.turnstile.reset();
-        showErr('No pudimos enviar tus datos. Escríbenos por <a href="' + waHref('Hola ProTech, quiero la Oferta de Fin de Año de ZWCAD.') + '" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.');
+        showErr('No pudimos enviar tus datos. Escríbenos por <a href="' + waHref('Hola, vi la promoción de diciembre de ZWCAD y quiero una cotización.') + '" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.');
       });
   });
 
@@ -296,7 +299,7 @@
       form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
       if (!form.edicion.value) form.edicion.value = 'ZWCAD 2026 Standard';
       origin('Bloque ¿Usas AutoCAD LT?');
-      var msg = 'Hola ProTech, tengo AutoCAD LT y quiero una propuesta personalizada de ZWCAD.';
+      var msg = 'Hola, uso AutoCAD LT y quiero conocer el plan especial para cambiarme a ZWCAD.';
       $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
       track('plan', { interes: 'autocad_lt' });
       goForm('Tengo AutoCAD LT y quiero una propuesta personalizada');
@@ -484,7 +487,7 @@
       else if (st.ac === 'std' && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
       setLic(st.n);
       origin(ev === 'calculadora' ? 'Calculadora de ahorro' : 'Calculadora · planes especiales');
-      var msg = 'Hola ProTech, calculé mi ahorro con ZWCAD: uso ' + AC[st.ac].name.replace('®', '') + ', ' + lic(st.n) + ', pago ' + money(st.cur) + ' al año por licencia. ' + (interes ? 'Quiero conocer sus planes especiales.' : 'Quiero una propuesta personalizada.');
+      var msg = 'Hola, calculé mi ahorro con ZWCAD: uso ' + AC[st.ac].name.replace('®', '') + ', ' + lic(st.n) + ', pago ' + money(st.cur) + ' al año por licencia. ' + (interes ? 'Quiero conocer sus planes especiales.' : 'Quiero una propuesta personalizada.');
       $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
       track('plan', { origen: ev, edicion: r.P.name, licencias: st.n, ahorro: Math.round(r.save) });
       goForm(label);
