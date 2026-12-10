@@ -3,3 +3,10 @@
   Require all denied
 </FilesMatch>
 Options -Indexes
+
+# HTML y PHP siempre frescos (los cambios se ven al instante); CSS/JS llevan ?v= en index.html
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
