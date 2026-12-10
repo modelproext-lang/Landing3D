@@ -487,7 +487,7 @@
       else if (st.ac === 'std' && !form.interes.value) form.interes.value = 'Usuario AutoCAD LT · propuesta personalizada';
       setLic(st.n);
       origin(ev === 'calculadora' ? 'Calculadora de ahorro' : 'Calculadora · planes especiales');
-      var msg = 'Hola, calculé mi ahorro con ZWCAD: uso ' + AC[st.ac].name.replace('®', '') + ', ' + lic(st.n) + ', pago ' + money(st.cur) + ' al año por licencia. ' + (interes ? 'Quiero conocer sus planes especiales.' : 'Quiero una propuesta personalizada.');
+      var msg = interes ? 'Hola, quiero conocer sus planes especiales.' : 'Hola, quiero una propuesta personalizada.';
       $$('a.wa').forEach(function (a) { a.href = waHref(msg); });
       track('plan', { origen: ev, edicion: r.P.name, licencias: st.n, ahorro: Math.round(r.save) });
       goForm(label);
