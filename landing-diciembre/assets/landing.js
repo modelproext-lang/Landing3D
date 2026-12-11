@@ -42,7 +42,7 @@
       var h = msi
         ? '<div class="pc-pay"><small>Precio de lista</small><div class="pc-row"><b class="pc-big">' + money(p.list) + '</b><span class="pc-iva">MXN + IVA</span></div></div>'
         : '<div class="pc-pay"><small>Precio de contado</small><div class="pc-row"><s>' + money(p.list) + '</s><span class="pc-chip">−15%</span></div><div class="pc-row"><b class="pc-big">' + money(lic) + '</b><span class="pc-iva">MXN + IVA</span></div></div>';
-      h += '<div class="pc-lines"><div class="pc-ln"><span class="k">Licencia perpetua</span><span class="v">' + (msi ? '<b>' + money(p.list) + '</b>' : '<s>' + money(p.list) + '</s><b>' + money(lic) + '</b>') + '</span>'
+      h += '<div class="pc-lines"><div class="pc-ln"><span class="k">Licencia perpetua</span><span class="v"></span>'
         + (msi ? '<span class="sv pc-no">Sin el 15%: no se acumula con MSI</span>' : '<span class="sv">Ahorras ' + money(sLic) + ' <span class="pc-chip">15%</span></span>') + '</div>'
         + '<div class="pc-ln"><span class="k">1 año de mantenimiento<small>con actualización a la próxima versión</small></span><span class="v"><s class="r">' + money(p.ym) + '</s></span>'
         + '<span class="sv">Incluido sin costo: ahorras ' + money(p.ym) + ' <span class="pc-chip">100%</span></span></div></div>';
