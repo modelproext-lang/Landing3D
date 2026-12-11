@@ -44,7 +44,7 @@
       $('[data-f="price"]', card).textContent = money(price);
       $('[data-f="ym"]', card).textContent = money(p.ym);
       $('[data-f="savep"]', card).innerHTML = msi
-        ? 'Hasta <b>6 MSI</b> (3 o 6 meses) · incluye mantenimiento <span>(valor ' + money(p.ym) + ')</span>'
+        ? 'A <b>3 o 6 meses sin intereses</b>, sin pagar de más'
         : 'Beneficio total de contado: <b data-f="save">' + money(save) + '</b> <span>(15% + mantenimiento)</span>';
       var btn = $('.pick', card); if (btn) btn.textContent = 'Cotizar ' + { std: 'Standard', pro: 'Professional', mfg: 'MFG' }[k] + (msi ? ' a meses' : '');
     });
