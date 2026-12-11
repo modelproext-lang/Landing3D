@@ -12,6 +12,8 @@ header('X-Robots-Tag: noindex');
 
 $cfgFile = is_file(__DIR__ . '/../odoo-config.php') ? __DIR__ . '/../odoo-config.php' : __DIR__ . '/config.php';
 $CFG = is_file($cfgFile) ? (require $cfgFile) : [];
+// Hoja de cálculo: sheets_url y sheets_token pueden ir en config-hoja.php (también solo en el servidor)
+if (is_file(__DIR__ . '/config-hoja.php')) $CFG = array_merge($CFG, (array) (require __DIR__ . '/config-hoja.php'));
 
 function out($ok, $err = '') {
     $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false;
