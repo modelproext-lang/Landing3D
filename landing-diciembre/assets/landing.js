@@ -152,19 +152,19 @@
       });
   });
 
-  /* ---------- Estado sugerido por IP (la persona lo puede cambiar) ---------- */
+  /* ---------- Estado: se preselecciona solo si el anuncio lo trae (utm_content = conjunto con el estado) ---------- */
   (function () {
     var s = form.estado; if (!s) return;
-    var touched = false; s.addEventListener('change', function () { touched = true; s.removeAttribute('aria-invalid'); });
-    function norm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^(state of|estado de)\s+/, '').trim(); }
-    var ALIAS = { 'mexico city': 'CMX', 'ciudad de mexico': 'CMX', 'cdmx': 'CMX', 'distrito federal': 'CMX', 'federal district': 'CMX', 'mexico': 'MEX',
-      'coahuila de zaragoza': 'COA', 'michoacan de ocampo': 'MIC', 'veracruz de ignacio de la llave': 'VER', 'veracruz-llave': 'VER' };
-    fetch('https://get.geojs.io/v1/ip/geo.json').then(function (r) { return r.json(); }).then(function (g) {
-      if (!g || g.country_code !== 'MX' || touched || s.value) return;
-      var n = norm(g.region), code = ALIAS[n];
-      if (!code) [].some.call(s.options, function (o) { if (o.value && norm(o.text) === n) { code = o.value; return true; } });
-      if (code) { s.value = code; form.estado_ip.value = s.options[s.selectedIndex].text; }
-    }).catch(function () {});
+    s.addEventListener('change', function () { s.removeAttribute('aria-invalid'); });
+    function norm(t) { return ' ' + String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+    var adset = norm(form.utm_content && form.utm_content.value); if (adset === '  ') return;
+    var keys = [['cdmx', 'CMX'], ['df', 'CMX'], ['edomex', 'MEX'], ['edo mex', 'MEX'], ['estado de mexico', 'MEX'], ['nl', 'NLE'], ['slp', 'SLP'], ['bcs', 'BCS'], ['qroo', 'ROO'], ['qro', 'QUE'], ['gdl', 'JAL'], ['mty', 'NLE']];
+    [].forEach.call(s.options, function (o) { if (o.value) keys.push([norm(o.text).trim(), o.value]); });
+    keys.sort(function (x, y) { return y[0].length - x[0].length; });   // "baja california sur" antes que "baja california"
+    var hit = null;
+    keys.some(function (k) { if (adset.indexOf(' ' + k[0] + ' ') > -1) { hit = k[1]; return true; } });
+    if (!hit && adset === ' mexico ') hit = 'MEX';
+    if (hit) { s.value = hit; form.estado_ip.value = s.options[s.selectedIndex].text; }
   })();
 
   /* ---------- Cuenta regresiva (sincronizada con la vigencia real) ---------- */

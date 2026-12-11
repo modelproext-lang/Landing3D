@@ -135,7 +135,7 @@ function crear_en_odoo($c, $L, $phone, $utm) {
           . '<li>Modalidad: ' . htmlspecialchars($L['modalidad'] ?: 'No eligió') . '</li>'
           . '<li>Licencias: ' . htmlspecialchars($L['licencias'] ?: 'No indicó') . '</li>'
           . '<li>Estado: ' . htmlspecialchars($L['estado_nombre'] ?: 'No indicó')
-          . ($L['estado_ip'] !== '' ? ($L['estado_ip'] === $L['estado_nombre'] ? ' (sugerido por su IP y confirmado)' : ' (su IP sugería ' . htmlspecialchars($L['estado_ip']) . ')') : '') . '</li>'
+          . ($L['estado_ip'] !== '' ? ($L['estado_ip'] === $L['estado_nombre'] ? ' (preseleccionado por el anuncio)' : ' (el anuncio era de ' . htmlspecialchars($L['estado_ip']) . ')') : '') . '</li>'
           . ($L['interes'] !== '' ? '<li><b>Interés: ' . htmlspecialchars($L['interes']) . '</b></li>' : '')
           . '<li>Botón de origen: ' . htmlspecialchars($L['origen'] ?: 'Directo al formulario') . '</li>'
           . ($L['calculo'] !== '' ? '<li>Calculadora de ahorro: ' . htmlspecialchars($L['calculo']) . '</li>' : '')
