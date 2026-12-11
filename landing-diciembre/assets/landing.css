@@ -1222,3 +1222,28 @@ html.vlb-open .pnav{display:none}
 @keyframes ptSealFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes ptSealSpin{0%,80%,100%{transform:rotateY(0)}90%{transform:rotateY(360deg)}}
 @media(prefers-reduced-motion:reduce){.pt .trm-seal,.pt .trm-seal img,.pt .trm-seal:before,.pt .trm-seal:after{animation:none}}
+
+/* Términos: resumen siempre visible */
+.pt .terms-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pt .terms-sum span{display:inline-flex;align-items:center;gap:6px;background:#eef6ff;color:var(--n);border-radius:100px;padding:5px 12px;font-size:13px;font-weight:600}
+.pt .terms-sum svg{width:15px;height:15px;fill:none;stroke:var(--g1);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Footer B: franja de cierre + columnas */
+.pt .ft-cta{background:linear-gradient(120deg,#0a2a5c,#0a6ac9 60%,#0096ff);color:#fff}
+.pt .ft-cta-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+.pt .ft-cta h2{font-size:24px;line-height:1.2;color:#fff;background:none;-webkit-text-fill-color:#fff;margin:0}
+.pt .ft-cta p{color:#d6ecff;font-size:15px;margin:4px 0 0}
+.pt .ft-cta-b{display:flex;gap:10px;flex-wrap:wrap}
+.pt .ft-cta .btn{display:inline-flex;align-items:center;gap:8px}
+.pt .ft-cta .btn svg{width:18px;height:18px}
+.pt .btn.ft-call{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.pt .btn.ft-call:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.pt .ft-cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.pt .ft-h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5cc8ff;margin:0 0 10px;font-weight:700;background:none;-webkit-text-fill-color:#5cc8ff}
+.pt .ft-l{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pt .ft-l a,.pt .ft-l span{display:inline-flex;align-items:center;gap:10px;color:#e6edf7;font-weight:500;text-decoration:none}
+.pt .ft-l svg{width:18px;height:18px;flex:none;color:#5cc8ff}
+.pt .ft-l a.wa svg{color:#25d366}
+.pt .ft-l a:hover{color:#5cc8ff}
+@media(max-width:760px){.pt .ft-cols{grid-template-columns:minmax(0,1fr);gap:20px}.pt .ft-cta-in{padding-top:24px;padding-bottom:24px}.pt .ft-cta h2{font-size:21px}.pt .ft-cta-b{width:100%}.pt .ft-cta-b .btn{flex:1;justify-content:center}}
+.pt section.ft-cta{padding:0}
+@media(max-width:560px){.pt .ft-cta-b{flex-direction:column}.pt .ft-cta-b .btn{width:100%}}
