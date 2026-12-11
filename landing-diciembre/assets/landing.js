@@ -563,6 +563,17 @@
   })();
 
   /* ---------- Beneficios: abrir al tocar (pantallas sin mouse) ---------- */
+  /* Versión corta: la calculadora se abre con un botón */
+  $$('[data-calc-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var body = $('#calc-body'), open = body.hidden;
+      body.hidden = !open; $$('[data-calc-extra]').forEach(function (x) { x.hidden = !open; });
+      b.setAttribute('aria-expanded', open); b.classList.toggle('open', open);
+      b.firstChild.textContent = open ? 'Ocultar calculadora' : 'Calcula tu ahorro';
+      if (open) { window.dispatchEvent(new Event('resize')); track('calc_open'); }
+    });
+  });
+
   /* Versión corta: en escritorio, "Qué incluye" de cada versión se ve abierto */
   if (matchMedia('(min-width: 761px)').matches) $$('.plan-inc').forEach(function (d) { d.open = true; });
 

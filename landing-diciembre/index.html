@@ -124,11 +124,11 @@ window.PT_CONFIG = {
       <p class="tabs-note" data-mode-note>Una licencia instalada en un equipo.</p>
     </div>
 
-    <div class="pay" role="radiogroup" aria-label="Forma de pago">
-      <button type="button" role="radio" aria-checked="true" class="pay-o hot on pick-pay" data-paym="contado" data-pay="Contado con 15% de descuento"><span class="pay-k">Opción 1 · Recomendada</span><b>15% de descuento</b><span>Pago de contado</span></button>
-      <button type="button" role="radio" aria-checked="false" class="pay-o pick-pay" data-paym="msi" data-pay="Meses sin intereses"><span class="pay-k">Opción 2</span><b>Hasta 6 MSI</b><span>3 o 6 meses a precio de lista, con Mercado Pago o PayPal</span></button>
+    <div class="pay2" role="radiogroup" aria-label="Forma de pago">
+      <button type="button" role="radio" aria-checked="true" class="on pick-pay" data-paym="contado" data-pay="Contado con 15% de descuento">Contado <b>−15%</b></button>
+      <button type="button" role="radio" aria-checked="false" class="pick-pay" data-paym="msi" data-pay="Meses sin intereses"><b>3 o 6 MSI</b><span class="pl"> a precio de lista</span></button>
     </div>
-    <p class="pay-n">Elige cómo quieres pagar y abajo verás el precio de cada versión. En las dos, el precio ya incluye <b>1 año de mantenimiento sin costo extra</b>, con la actualización a la próxima versión. No son acumulables.</p>
+    <p class="pay-n">Ambas incluyen <b>1 año de mantenimiento sin costo extra</b>. MSI a precio de lista con Mercado Pago o PayPal. No acumulables.</p>
 
     <div class="plans">
       <article class="plan" data-plan="std">
@@ -212,6 +212,8 @@ window.PT_CONFIG = {
         <h3>Calcula cuánto ahorras con tus propios números</h3>
         <p>Compara lo que pagas hoy por AutoCAD® con una licencia perpetua ZWCAD a precio de promoción.</p>
       </div>
+      <div class="calc-open"><button type="button" class="btn btn-p" data-calc-open aria-expanded="false" aria-controls="calc-body">Calcula tu ahorro<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div id="calc-body" hidden>
       <div class="calc-g">
         <form class="calc-in" onsubmit="return false" novalidate>
           <div class="calc-f"><span class="calc-l" id="cc-al">¿Qué ZWCAD quieres comparar?</span>
@@ -257,8 +259,9 @@ window.PT_CONFIG = {
           <button type="button" class="btn btn-p calc-go">Quiero una propuesta personalizada</button>
         </div>
       </div>
+      </div>
     </div>
-    <details class="notes-d"><summary>Condiciones comerciales y aviso legal</summary>
+    <details class="notes-d" data-calc-extra hidden><summary>Condiciones comerciales y aviso legal</summary>
     <div class="notes">
       <div>
         <h3>Condiciones comerciales</h3>

@@ -1153,3 +1153,19 @@ html.vlb-open .pnav{display:none}
 .pt .pay-o:after{content:"";position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;border:2px solid #c5d3e4;background:#fff}
 .pt .pay-o.on:after{border-color:var(--b);background:radial-gradient(circle,var(--b) 0 4px,#fff 5px)}
 .pt .pay-o:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+/* Selector de pago compacto (pastilla) */
+.pt .pay2{display:flex;max-width:520px;margin:20px auto 0;padding:4px;border-radius:100px;background:#e8f0fa;border:1px solid var(--line)}
+.pt .pay2 button{flex:1;font:inherit;font-size:15px;color:var(--t);background:none;border:0;border-radius:100px;padding:10px 12px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.pt .pay2 button b{color:var(--n)}
+.pt .pay2 button.on{background:#fff;color:var(--n);box-shadow:0 4px 14px -6px rgba(11,27,51,.3)}
+.pt .pay2 button.on b{color:var(--g1)}
+.pt .pay2 button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.pt .pay2+.pay-n{margin:8px auto 22px}
+@media(max-width:560px){.pt .pay2 button{font-size:13.5px;padding:9px 6px}}
+/* Calculadora plegada */
+.pt .calc-open{text-align:center;margin-top:18px}
+.pt .calc-open .btn{display:inline-flex;align-items:center;gap:8px}
+.pt .calc-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.pt .calc-open .btn.open svg{transform:rotate(180deg)}
+.pt #calc-body{margin-top:22px}
+@media(max-width:560px){.pt .pay2 .pl{display:none}}
