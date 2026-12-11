@@ -44,7 +44,7 @@
         : '<div class="pc-pay"><small>Precio de contado</small><div class="pc-row"><s>' + money(p.list) + '</s><span class="pc-chip">−15%</span></div><div class="pc-row"><b class="pc-big">' + money(lic) + '</b><span class="pc-iva">MXN + IVA</span></div></div>';
       h += '<div class="pc-lines"><div class="pc-ln"><span class="k">Licencia perpetua</span><span class="v"></span>'
         + (msi ? '<span class="sv pc-no">Sin el 15%: no se acumula con MSI</span>' : '<span class="sv">Ahorras ' + money(sLic) + ' <span class="pc-chip">15%</span></span>') + '</div>'
-        + '<div class="pc-ln"><span class="k">1 año de mantenimiento<small>con actualización a la próxima versión</small></span><span class="v"><s class="r">' + money(p.ym) + '</s></span>'
+        + '<div class="pc-ln"><span class="k">1 año de mantenimiento<small>Soporte técnico, reset de licencia y actualización a la próxima versión</small></span><span class="v"><s class="r">' + money(p.ym) + '</s></span>'
         + '<span class="sv">Incluido sin costo: ahorras ' + money(p.ym) + ' <span class="pc-chip">100%</span></span></div></div>';
       h += '<div class="pc-tot"><span class="pc-ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><span class="pc-tl">Ahorras en total</span><b>' + money(tot) + '</b><small>'
         + (msi ? 'Mantenimiento incluido ' + money(p.ym) : 'Licencia ' + money(sLic) + ' + mantenimiento ' + money(p.ym)) + '</small></div></div>';
