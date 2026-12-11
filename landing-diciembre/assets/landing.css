@@ -1247,3 +1247,10 @@ html.vlb-open .pnav{display:none}
 @media(max-width:760px){.pt .ft-cols{grid-template-columns:minmax(0,1fr);gap:20px}.pt .ft-cta-in{padding-top:24px;padding-bottom:24px}.pt .ft-cta h2{font-size:21px}.pt .ft-cta-b{width:100%}.pt .ft-cta-b .btn{flex:1;justify-content:center}}
 .pt section.ft-cta{padding:0}
 @media(max-width:560px){.pt .ft-cta-b{flex-direction:column}.pt .ft-cta-b .btn{width:100%}}
+
+/* Términos siempre visibles, letra pequeña */
+.pt .terms h2{font-size:15px;margin:0 0 10px}
+.pt .terms .terms-l{gap:4px;max-width:none}
+.pt .terms .terms-l li{font-size:12.5px;line-height:1.5;color:var(--m);padding-left:14px}
+.pt .terms .terms-l li::before{width:5px;height:5px;top:.6em;background:#9fb4cf}
+.pt .terms .terms-l b{color:var(--t)}
