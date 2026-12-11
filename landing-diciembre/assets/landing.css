@@ -1053,12 +1053,25 @@ html.vlb-open .pnav{display:none}
 @media(max-width:700px){.pt .ft-ct{flex-direction:column;gap:12px}.pt .ft-bot{flex-direction:column}}
 .pt .save span{font-size:12px;opacity:.8;font-weight:500}
 
-/* Paso 2: calificación */
-.pt .paso2{display:grid;gap:14px}
+/* Paso 2: cotización personalizada (una columna, compacto, listas desplegables) */
+.pt .paso2{display:grid;gap:20px}
 .pt .paso2[hidden]{display:none}
 .pt .paso2:focus{outline:none}
-.pt .paso2-ok{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--b);background:#eaf5ff;border-radius:999px;padding:6px 14px;justify-self:start;margin:0}
+.pt .paso2 .fcard-h{margin:0}
+.pt .paso2-ok{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--g1);background:#eaf5ff;border-radius:999px;padding:6px 14px;justify-self:start;margin:0 0 -8px}
 .pt .paso2-ok span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--b);color:#fff;font-size:12px}
-.pt .paso2 .chips{padding:0;margin:0}
-.pt .paso2-skip{background:none;border:0;font:inherit;font-size:14px;color:var(--m);text-decoration:underline;cursor:pointer;justify-self:center;padding:4px}
+.pt .p2-d{font-size:15px;line-height:1.5;color:var(--t);margin:-12px 0 0}
+.pt .p2-t,.pt .p2-s{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--m);margin:-10px 0 0}
+.pt .p2-t svg,.pt .p2-s svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt .p2-s{justify-content:center;margin-top:-12px}
+.pt .p2-q{display:grid;gap:6px;margin:0}
+.pt .p2-l{font-size:14px;font-weight:600;color:var(--n)}
+.pt .paso2 select{font:inherit;font-size:15px;height:48px;padding:0 40px 0 14px;border:1px solid #d5deea;border-radius:8px;width:100%;color:var(--n);-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230096ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;transition:border-color .15s,box-shadow .15s}
+.pt .paso2 select:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(0,150,255,.15)}
+.pt .paso2 select.has-v{border-color:var(--b)}
+.pt .paso2 select:invalid,.pt .paso2 select.no-v{color:var(--m)}
+.pt .p2-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pt .p2-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pt .paso2-skip{background:none;border:0;font:inherit;font-size:13px;color:var(--m);text-decoration:underline;cursor:pointer;justify-self:center;padding:2px;margin-top:-12px}
 .pt .paso2-skip:hover{color:var(--n)}
+@media (max-width:560px){.pt .paso2{gap:18px}.pt .paso2 .fcard-h{font-size:21px}.pt .paso2 select{font-size:16px;padding:0 34px 0 12px;background-position:right 12px center;text-overflow:ellipsis}}

@@ -240,16 +240,17 @@ function calificar($c) {
     $ref = preg_replace('/[^a-z0-9]/', '', f('ref', 20));
     if ($ref === '' || !hash_equals(firma($c, $ref), f('sig', 80))) { http_response_code(403); out(false, 'sig'); }
     $OP = [
-        'cad'    => ['autocad' => 'AutoCAD', 'lt' => 'AutoCAD LT', 'otro' => 'Otro CAD', 'nada' => 'Nada aún'],
-        'decide' => ['yo' => 'Nadie más, yo decido', 'socio' => 'Mi socio o director', 'compras' => 'Compras o administración', 'nose' => 'Todavía no lo sé'],
-        'cuando' => ['ya' => 'Lo antes posible', 'enero' => 'En enero', 'meses' => 'En los próximos meses', 'explorando' => 'Solo estoy explorando'],
-        'compra' => ['contado' => 'De contado con 15% de descuento', 'msi' => 'A meses sin intereses', 'asesoria' => 'Quiero que me asesoren'],
+        'cad'    => ['autocad' => 'AutoCAD', 'lt' => 'AutoCAD LT', 'otro' => 'Otro software CAD', 'nada' => 'Ninguno por el momento'],
+        'decide' => ['yo' => 'Yo tomo la decisión', 'socio' => 'Mi socio o director', 'compras' => 'Compras o administración', 'varios' => 'Participamos varias personas', 'nose' => 'Aún no está definido'],
+        'cuando' => ['ya' => 'Lo antes posible', '30dias' => 'Dentro de 30 días', '3meses' => 'En los próximos 3 meses', 'evaluando' => 'Solo estoy evaluando opciones'],
+        'compra' => ['contado' => 'De contado con 15% de descuento', 'msi' => 'A meses sin intereses', 'opciones' => 'Me gustaría conocer las opciones'],
     ];
     $R = []; foreach ($OP as $k => $ops) { $v = f($k, 20); $R[$k] = isset($ops[$v]) ? $v : ''; }
     if (!array_filter($R)) out(true);   // no contestó nada: el lead queda como está
     // Prioridad (estrellas de Odoo): 3 = caliente
-    if (in_array($R['decide'], ['yo', 'socio'], true) && $R['cuando'] === 'ya' && in_array($R['compra'], ['contado', 'msi'], true)) $pri = 3;
-    elseif (in_array($R['cuando'], ['ya', 'enero'], true)) $pri = 2;
+    $urgente = in_array($R['cuando'], ['ya', '30dias'], true);
+    if (in_array($R['decide'], ['yo', 'socio'], true) && $urgente && in_array($R['compra'], ['contado', 'msi'], true)) $pri = 3;
+    elseif ($urgente) $pri = 2;
     else $pri = 1;
     $txt = function ($k) use ($OP, $R) { return $R[$k] !== '' ? $OP[$k][$R[$k]] : 'Sin respuesta'; };
 
@@ -260,10 +261,10 @@ function calificar($c) {
             $uid = odoo_call($c['url'], 'common', 'authenticate', [$c['db'], $c['login'], $c['api_key'], (object)[]]);
             $cur = odoo_kw($c, $uid, 'crm.lead', 'read', [[$id]], ['fields' => ['description']]);
             $nota = '<p><b>Calificación (paso 2) · ' . str_repeat('★', $pri) . str_repeat('☆', 3 - $pri) . '</b></p><ul>'
-                  . '<li>Usa hoy: ' . htmlspecialchars($txt('cad')) . '</li>'
-                  . '<li>Quién más decide: ' . htmlspecialchars($txt('decide')) . '</li>'
+                  . '<li>Software actual: ' . htmlspecialchars($txt('cad')) . '</li>'
+                  . '<li>Decisión de compra: ' . htmlspecialchars($txt('decide')) . '</li>'
                   . '<li>Cuándo quiere empezar: ' . htmlspecialchars($txt('cuando')) . '</li>'
-                  . '<li>Cómo quiere adquirir: ' . htmlspecialchars($txt('compra')) . '</li></ul>';
+                  . '<li>Opción de compra: ' . htmlspecialchars($txt('compra')) . '</li></ul>';
             $vals = ['priority' => (string)$pri, 'description' => ($cur[0]['description'] ?? '') . $nota];
             if ($R['cad'] === 'lt') { $t = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT'); if ($t) $vals['tag_ids'] = [[4, $t]]; }
             odoo_kw($c, $uid, 'crm.lead', 'write', [[$id], $vals]);

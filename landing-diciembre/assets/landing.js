@@ -160,11 +160,14 @@
     p2.dataset.id = res.id || 0; p2.dataset.ref = res.ref; p2.dataset.sig = res.sig || '';
     var m = form.modalidad.value || '';   // si ya eligió modalidad, la dejamos marcada
     var pre = /meses/i.test(m) ? 'msi' : (/contado/i.test(m) ? 'contado' : '');
-    if (pre) { var r = p2.querySelector('[name=compra][value=' + pre + ']'); if (r) r.checked = true; }
+    if (pre) p2.compra.value = pre;
+    [].forEach.call(p2.querySelectorAll('select'), mark);
     p2.hidden = false; p2.focus();
     p2.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function mark(sl) { sl.classList.toggle('has-v', !!sl.value); sl.classList.toggle('no-v', !sl.value); }
   if (p2) {
+    [].forEach.call(p2.querySelectorAll('select'), function (sl) { mark(sl); sl.addEventListener('change', function () { mark(sl); }); });
     $('[data-skip]', p2).addEventListener('click', function () { track('paso2', { accion: 'omitir' }); showOk(); });
     p2.addEventListener('submit', function (e) {
       e.preventDefault();
