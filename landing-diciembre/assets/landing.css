@@ -1055,6 +1055,7 @@ html.vlb-open .pnav{display:none}
 
 /* Paso 2: calificación */
 .pt .paso2{display:grid;gap:14px}
+.pt .paso2[hidden]{display:none}
 .pt .paso2:focus{outline:none}
 .pt .paso2-ok{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--b);background:#eaf5ff;border-radius:999px;padding:6px 14px;justify-self:start;margin:0}
 .pt .paso2-ok span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--b);color:#fff;font-size:12px}

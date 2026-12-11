@@ -23,6 +23,11 @@ function out($ok, $err = '', $extra = []) {
         exit;
     }
     echo json_encode($ok ? ['ok' => true] + $extra : ['ok' => false, 'error' => $err]);
+    // La copia a la hoja se hace DESPUÉS de responder, para que la persona no espere a Google
+    if (!empty($GLOBALS['PT_DESPUES'])) {
+        if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+        foreach ($GLOBALS['PT_DESPUES'] as $fn) { try { $fn(); } catch (Throwable $e) {} }
+    }
     exit;
 }
 
@@ -196,6 +201,9 @@ function enviar_a_hoja($c, $L, $utm, $odoo, $ref = '') {
 }
 function hoja_post($c, $row) {
     if (empty($c['sheets_url'])) return;
+    $GLOBALS['PT_DESPUES'][] = function () use ($c, $row) { hoja_enviar($c, $row); };
+}
+function hoja_enviar($c, $row) {
     $ch = curl_init($c['sheets_url']);
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($row), CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5]);
