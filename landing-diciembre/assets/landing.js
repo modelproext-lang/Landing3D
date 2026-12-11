@@ -552,6 +552,9 @@
   })();
 
   /* ---------- Beneficios: abrir al tocar (pantallas sin mouse) ---------- */
+  /* Versión corta: en escritorio, "Qué incluye" de cada versión se ve abierto */
+  if (matchMedia('(min-width: 761px)').matches) $$('.plan-inc').forEach(function (d) { d.open = true; });
+
   $$('.bn').forEach(function (b) {
     b.setAttribute('tabindex', '0');
     function t() { if (hover) return; var on = !b.classList.contains('open'); $$('.bn').forEach(function (x) { x.classList.remove('open'); }); b.classList.toggle('open', on); }
