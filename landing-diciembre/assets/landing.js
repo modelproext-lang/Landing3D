@@ -425,13 +425,14 @@
         track('select_item', { comparativa: p });
       });
     });
-    only.addEventListener('click', function () {
-      only.checked = !only.checked;
-      vr.classList.toggle('only', only.checked);
-      only.setAttribute('aria-pressed', String(!only.checked));
-      $('[data-only-t]', only).textContent = only.checked ? 'Ver todas las funciones' : 'Ver solo diferencias';
-      empties();
-      track('select_item', { comparativa_vista: only.checked ? 'diferencias' : 'todo' });
+    $$('[data-only-v]', only).forEach(function (b) {
+      b.addEventListener('click', function () {
+        only.checked = b.getAttribute('data-only-v') === 'dif';
+        vr.classList.toggle('only', only.checked);
+        $$('[data-only-v]', only).forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+        empties();
+        track('select_item', { comparativa_vista: only.checked ? 'diferencias' : 'todo' });
+      });
     });
     /* Acordeón: se abre al pasar el mouse y se cierra al pasar a otra categoría */
     var cats = $$('.vr-cat', vr), hv = null;

@@ -1205,3 +1205,10 @@ html.vlb-open .pnav{display:none}
 .pt .pc-nudge{font-size:12.5px;color:var(--m);margin:0;text-align:left}
 .pt .pc-nudge button{font:inherit;color:var(--g1);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 @media(max-width:420px){.pt .pc-big{font-size:30px}.pt .pc-tot b{font-size:28px}}
+
+/* Comparativa: selector diferencias / todas */
+.pt .vr-view{display:inline-flex;padding:3px;border-radius:100px;background:#e8f0fa;border:1px solid var(--line)}
+.pt .vr-view button{font:inherit;font-size:13.5px;font-weight:600;color:var(--m);background:none;border:0;border-radius:100px;padding:7px 14px;cursor:pointer}
+.pt .vr-view button.on{background:#fff;color:var(--g1);box-shadow:0 4px 12px -6px rgba(11,27,51,.3)}
+.pt .vr-view button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+@media(max-width:560px){.pt .vr-view{width:100%}.pt .vr-view button{flex:1;padding:8px 6px;font-size:12.5px}}
