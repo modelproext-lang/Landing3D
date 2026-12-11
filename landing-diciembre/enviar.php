@@ -124,7 +124,7 @@ function crear_en_odoo($c, $L, $phone, $utm) {
 
     $vals = [
         'name'         => $titulo,
-        'type'         => $c['lead_type'] ?? 'opportunity',
+        'type'         => 'lead', // siempre entra como Lead/Iniciativa: ProTech lo revisa y lo convierte a mano
         'contact_name' => $L['nombre'],
         'partner_name' => $L['empresa'] !== '' ? $L['empresa'] : false,
         'email_from'   => $L['correo'],

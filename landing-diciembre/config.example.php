@@ -13,7 +13,6 @@ return [
     'api_key'  => '',                              // clave API
 
     // Opcionales
-    'lead_type' => 'opportunity',                  // 'lead' si usas Iniciativas en tu CRM
     'team_id'   => 0,                              // ID del equipo de ventas (0 = el predeterminado)
     'user_id'   => 0,                              // ID del vendedor asignado (0 = sin asignar)
     'tag'       => 'Landing Fin de Año 2026',      // etiqueta que se agrega a la oportunidad
