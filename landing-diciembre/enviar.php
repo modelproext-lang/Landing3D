@@ -97,8 +97,17 @@ function odoo_kw($c, $uid, $model, $method, $args, $kw = []) {
 }
 /** Busca un registro por nombre y lo crea si no existe (utm.source, utm.medium, utm.campaign, crm.tag). */
 function odoo_ref($c, $uid, $model, $name) {
-    $ids = odoo_kw($c, $uid, $model, 'search', [[['name', '=', $name]]], ['limit' => 1]);
-    return $ids ? $ids[0] : odoo_kw($c, $uid, $model, 'create', [['name' => $name]]);
+    try {
+        // =ilike: "facebook" encuentra "Facebook" y no se duplican fuentes ni campañas
+        $ids = odoo_kw($c, $uid, $model, 'search', [[['name', '=ilike', $name]]], ['limit' => 1]);
+        if ($ids) return $ids[0];
+        // utm.campaign guarda el nombre en "title" (Odoo 16+); los demás modelos en "name"
+        $vals = $model === 'utm.campaign' ? ['name' => $name, 'title' => $name] : ['name' => $name];
+        return odoo_kw($c, $uid, $model, 'create', [$vals]);
+    } catch (Exception $e) {
+        error_log('[landing-zwcad] ' . $model . ': ' . $e->getMessage());
+        return false;   // si falla una etiqueta o campaña, el lead se crea igual
+    }
 }
 
 function crear_en_odoo($c, $L, $phone, $utm) {
@@ -142,12 +151,13 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     $vals['campaign_id'] = odoo_ref($c, $uid, 'utm.campaign', $camp);
     $vals['source_id']   = odoo_ref($c, $uid, 'utm.source', $utm['utm_source'] ?? 'ofertas.protechmexico.com');
     if (!empty($utm['utm_medium'])) $vals['medium_id'] = odoo_ref($c, $uid, 'utm.medium', $utm['utm_medium']);
+    foreach (['campaign_id', 'source_id', 'medium_id'] as $k) if (isset($vals[$k]) && !$vals[$k]) unset($vals[$k]);
     $tags = [odoo_ref($c, $uid, 'crm.tag', 'ZWCAD')];
     if (!empty($c['tag'])) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag']);
     if ($esLT) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT');
     if ($L['calculo'] !== '') $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Calculadora de ahorro');
     if ($esPE) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_pe'] ?? 'Plan especial');
-    $vals['tag_ids'] = [[6, 0, array_values(array_unique($tags))]];
+    $vals['tag_ids'] = [[6, 0, array_values(array_unique(array_filter($tags)))]];
 
     return odoo_kw($c, $uid, 'crm.lead', 'create', [$vals]);
 }
