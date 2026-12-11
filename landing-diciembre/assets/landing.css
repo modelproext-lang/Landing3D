@@ -1169,3 +1169,39 @@ html.vlb-open .pnav{display:none}
 .pt .calc-open .btn.open svg{transform:rotate(180deg)}
 .pt #calc-body{margin-top:22px}
 @media(max-width:560px){.pt .pay2 .pl{display:none}}
+/* Tarjetas de precio con desglose (propuesta aprobada 11-dic) */
+.pt .pc{display:grid;gap:12px}
+.pt .pc-pay{display:grid;gap:2px}
+.pt .pc-pay small{font-size:12.5px;color:var(--m)}
+.pt .pc-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pt .pc-pay s{color:var(--m);font-size:16px;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.pt .pc-big{font-size:34px;font-weight:800;color:var(--n);letter-spacing:-.02em;line-height:1.1}
+.pt .pc-iva{font-size:13px;color:var(--m)}
+.pt .pc-chip{display:inline-block;background:#eaf5ff;color:var(--g1);border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px;margin-left:4px}
+.pt .pc-lines{border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left}
+.pt .pc-ln{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;font-size:13.5px}
+.pt .pc-ln+.pc-ln{border-top:1px solid var(--line)}
+.pt .pc-ln .k{color:var(--n);font-weight:600}
+.pt .pc-ln .k small{display:block;font-weight:400;font-size:12px;color:var(--m)}
+.pt .pc-ln .v{text-align:right;white-space:nowrap}
+.pt .pc-ln .v s{color:var(--m);margin-right:6px;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.pt .pc-ln .v s.r{color:#c62f34;font-weight:600;margin-right:0}
+.pt .pc-ln .v b{color:var(--n)}
+.pt .pc-ln .sv{grid-column:1/-1;font-size:12.5px;color:var(--g1);font-weight:600}
+.pt .pc-ln .sv.pc-no{color:var(--m);font-weight:500}
+.pt .pc-tot{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#0a2a5c,#0a6ac9 55%,#0096ff);color:#fff;border-radius:14px;padding:16px;box-shadow:0 14px 30px -16px rgba(0,150,255,.8);text-align:left}
+.pt .pc-tot .pc-ti{flex:none;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.pt .pc-tot svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pt .pc-tot div{display:grid;line-height:1.15}
+.pt .pc-tot .pc-tl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bfe3ff}
+.pt .pc-tot b{font-size:32px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.pt .pc-tot small{font-size:12px;color:#d6ecff;margin-top:2px}
+.pt .pc-msi{border:1.5px solid #bfe0ff;background:#f4faff;border-radius:12px;padding:12px 14px;display:grid;gap:6px;text-align:left}
+.pt .pc-msi p{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g1);margin:0}
+.pt .pc-msi .mr{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.pt .pc-msi .mr b{color:var(--n);font-size:16px;white-space:nowrap}
+.pt .pc-msi .mr.t{border-top:1px dashed #bfe0ff;padding-top:6px;color:var(--m)}
+.pt .pc-msi .mr.t b{font-size:14px}
+.pt .pc-nudge{font-size:12.5px;color:var(--m);margin:0;text-align:left}
+.pt .pc-nudge button{font:inherit;color:var(--g1);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+@media(max-width:420px){.pt .pc-big{font-size:30px}.pt .pc-tot b{font-size:28px}}

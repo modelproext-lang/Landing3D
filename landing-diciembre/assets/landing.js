@@ -37,20 +37,26 @@
   function render() {
     Object.keys(PLANS).forEach(function (k) {
       var p = PLANS[k][mode], card = $('[data-plan="' + k + '"]');
-      var msi = payMode === 'msi';
-      var price = msi ? p.list : p.list * 0.85, save = p.list * 0.15 + p.ym;
-      $('[data-f="list"]', card).textContent = money(p.list);
-      $('.plan-list', card).hidden = msi;
-      $('[data-f="price"]', card).textContent = money(price);
-      $('[data-f="ym"]', card).textContent = money(p.ym);
-      $('[data-f="savep"]', card).innerHTML = msi
-        ? 'A <b>3 o 6 meses sin intereses</b>, sin pagar de más'
-        : 'Beneficio total de contado: <b data-f="save">' + money(save) + '</b> <span>(15% + mantenimiento)</span>';
+      var msi = payMode === 'msi', sLic = p.list * 0.15, lic = msi ? p.list : p.list - sLic, tot = (msi ? 0 : sLic) + p.ym;
+      var m2 = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+      var h = msi
+        ? '<div class="pc-pay"><small>Precio de lista</small><div class="pc-row"><b class="pc-big">' + money(p.list) + '</b><span class="pc-iva">MXN + IVA</span></div></div>'
+        : '<div class="pc-pay"><small>Precio de contado</small><div class="pc-row"><s>' + money(p.list) + '</s><span class="pc-chip">−15%</span></div><div class="pc-row"><b class="pc-big">' + money(lic) + '</b><span class="pc-iva">MXN + IVA</span></div></div>';
+      h += '<div class="pc-lines"><div class="pc-ln"><span class="k">Licencia perpetua</span><span class="v">' + (msi ? '<b>' + money(p.list) + '</b>' : '<s>' + money(p.list) + '</s><b>' + money(lic) + '</b>') + '</span>'
+        + (msi ? '<span class="sv pc-no">Sin el 15%: no se acumula con MSI</span>' : '<span class="sv">Ahorras ' + money(sLic) + ' <span class="pc-chip">15%</span></span>') + '</div>'
+        + '<div class="pc-ln"><span class="k">1 año de mantenimiento<small>con actualización a la próxima versión</small></span><span class="v"><s class="r">' + money(p.ym) + '</s></span>'
+        + '<span class="sv">Incluido sin costo: ahorras ' + money(p.ym) + ' <span class="pc-chip">100%</span></span></div></div>';
+      h += '<div class="pc-tot"><span class="pc-ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><span class="pc-tl">Ahorras en total</span><b>' + money(tot) + '</b><small>'
+        + (msi ? 'Mantenimiento incluido ' + money(p.ym) : 'Licencia ' + money(sLic) + ' + mantenimiento ' + money(p.ym)) + '</small></div></div>';
+      if (msi) h += '<div class="pc-msi"><p>Meses sin intereses</p><div class="mr"><span>3 MSI de</span><b>' + m2(p.list / 3) + '</b></div><div class="mr"><span>6 MSI de</span><b>' + m2(p.list / 6) + '</b></div><div class="mr t"><span>Total de la compra</span><b>' + money(p.list) + ' + IVA</b></div></div>'
+        + '<p class="pc-nudge">De contado ahorrarías ' + money(sLic) + ' más. <button type="button" data-go-contado>Ver precio de contado</button></p>';
+      $('[data-pc]', card).innerHTML = h;
       var btn = $('.pick', card); if (btn) btn.textContent = 'Cotizar ' + { std: 'Standard', pro: 'Professional', mfg: 'MFG' }[k] + (msi ? ' a meses' : '');
     });
     $('[data-mode-note]').textContent = MODE_NOTE[mode];
     var pn = $('[data-plans-note]'); if (pn) pn.textContent = payMode === 'msi' ? 'Precios de lista, a meses sin intereses (sin el 15%).' : 'Precios de contado con 15% de descuento.';
   }
+  render();
   $$('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
       mode = b.getAttribute('data-mode');
@@ -79,6 +85,10 @@
   }
   function select(k) { sel = k; showSel(); }
   function origin(t) { if (form.origen) form.origen.value = t; }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('[data-go-contado]'); if (!g) return;
+    var c = $('.pick-pay[data-paym="contado"]'); if (c) c.click();
+  });
   /* Forma de pago: solo cambia los precios de las tarjetas, sin mover la página */
   $$('.pick-pay').forEach(function (a) {
     a.addEventListener('click', function () {
