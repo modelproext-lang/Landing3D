@@ -89,12 +89,17 @@
   });
 
   /* ---------- UTM y tiempo de llenado ---------- */
-  var q = new URLSearchParams(location.search);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) {
-    var v = q.get(k) || sessionStorage.getItem('pt_' + k) || '';
-    if (q.get(k)) sessionStorage.setItem('pt_' + k, v);
-    if (form[k]) form[k].value = v;
-  });
+  /* Se guardan 30 días: si el visitante llega por un anuncio y vuelve después, el lead sigue diciendo de qué anuncio vino.
+     Si llega por otro anuncio, se reemplazan todos (cuenta el último anuncio). */
+  var q = new URLSearchParams(location.search), UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('pt_utm') || '{}'); if (!saved.t || Date.now() - saved.t > 30 * 864e5) saved = {}; } catch (e) { saved = {}; }
+  if (UTM.some(function (k) { return q.get(k); })) {
+    saved = { t: Date.now() };
+    UTM.forEach(function (k) { if (q.get(k)) saved[k] = q.get(k).slice(0, 200); });
+    try { localStorage.setItem('pt_utm', JSON.stringify(saved)); } catch (e) {}
+  }
+  UTM.forEach(function (k) { if (form[k]) form[k].value = saved[k] || ''; });
   form.t0.value = String(Date.now());
 
   /* ---------- Envío del formulario ---------- */

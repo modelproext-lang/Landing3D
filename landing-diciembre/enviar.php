@@ -107,7 +107,9 @@ function crear_en_odoo($c, $L, $phone, $utm) {
 
     $esLT = stripos($L['interes'], 'AutoCAD LT') !== false;
     $esPE = stripos($L['interes'], 'planes especiales') !== false;
-    $titulo = ($esPE ? '[Plan especial] ' : '') . ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'ZWCAD') . ' (Landing Fin de Año)';
+    $anuncio = $utm['utm_content'] ?? '';   // en Meta: nombre del conjunto de anuncios (estado)
+    $titulo = ($esPE ? '[Plan especial] ' : '') . ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'ZWCAD')
+            . ($anuncio !== '' ? ' (Anuncio: ' . $anuncio . ')' : ' (Landing Fin de Año)');
     $nota = '<p><b>Landing Oferta de Fin de Año ZWCAD 2026</b></p><ul>'
           . '<li>Edición: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
           . '<li>Modalidad: ' . htmlspecialchars($L['modalidad'] ?: 'No eligió') . '</li>'
@@ -116,11 +118,12 @@ function crear_en_odoo($c, $L, $phone, $utm) {
           . '<li>Botón de origen: ' . htmlspecialchars($L['origen'] ?: 'Directo al formulario') . '</li>'
           . ($L['calculo'] !== '' ? '<li>Calculadora de ahorro: ' . htmlspecialchars($L['calculo']) . '</li>' : '')
           . '<li>WhatsApp: ' . htmlspecialchars($L['whatsapp']) . '</li></ul>';
-    if ($utm) {
-        $nota .= '<p>Origen:</p><ul>';
-        foreach ($utm as $k => $v) $nota .= '<li>' . $k . ': ' . htmlspecialchars($v) . '</li>';
-        $nota .= '</ul>';
-    }
+    $etq = ['utm_source' => 'Fuente', 'utm_medium' => 'Medio', 'utm_campaign' => 'Campaña', 'utm_content' => 'Conjunto de anuncios / estado',
+            'utm_term' => 'Anuncio', 'fbclid' => 'fbclid', 'gclid' => 'gclid'];
+    $nota .= '<p><b>Origen del lead</b></p><ul>';
+    if ($utm) foreach ($utm as $k => $v) $nota .= '<li>' . ($etq[$k] ?? $k) . ': ' . htmlspecialchars($v) . '</li>';
+    else $nota .= '<li>Visita directa (sin parámetros de anuncio)</li>';
+    $nota .= '</ul>';
 
     $vals = [
         'name'         => $titulo,
@@ -132,19 +135,19 @@ function crear_en_odoo($c, $L, $phone, $utm) {
         'description'  => $nota,
     ];
     if (!empty($c['team_id'])) $vals['team_id'] = (int)$c['team_id'];
-    if (!empty($c['user_id'])) $vals['user_id'] = (int)$c['user_id'];
+    $vals['user_id'] = !empty($c['user_id']) ? (int)$c['user_id'] : false;   // sin vendedor: ProTech lo asigna al revisar
 
     // Campaña, medio y fuente: se ven en los reportes de Odoo
     $camp = $utm['utm_campaign'] ?? ($c['campaign'] ?? 'Oferta Fin de Año ZWCAD 2026');
     $vals['campaign_id'] = odoo_ref($c, $uid, 'utm.campaign', $camp);
     $vals['source_id']   = odoo_ref($c, $uid, 'utm.source', $utm['utm_source'] ?? 'ofertas.protechmexico.com');
     if (!empty($utm['utm_medium'])) $vals['medium_id'] = odoo_ref($c, $uid, 'utm.medium', $utm['utm_medium']);
-    $tags = [];
+    $tags = [odoo_ref($c, $uid, 'crm.tag', 'ZWCAD')];
     if (!empty($c['tag'])) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag']);
     if ($esLT) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT');
     if ($L['calculo'] !== '') $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Calculadora de ahorro');
     if ($esPE) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_pe'] ?? 'Plan especial');
-    if ($tags) $vals['tag_ids'] = [[6, 0, $tags]];
+    $vals['tag_ids'] = [[6, 0, array_values(array_unique($tags))]];
 
     return odoo_kw($c, $uid, 'crm.lead', 'create', [$vals]);
 }
