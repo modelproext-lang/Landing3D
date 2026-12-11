@@ -14,6 +14,7 @@
   var MODE_WA = { ind: 'Standalone', red: 'Network' };
   var MODE_NOTE = { ind: 'Standalone: una licencia instalada en un equipo.', red: 'Network: instalada en un servidor y compartida por tu equipo.' };
   var pay = '';
+  var payMode = 'contado'; /* lo que muestran las tarjetas: contado (15%) o msi (precio de lista) */
   var mode = 'ind';
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -36,13 +37,19 @@
   function render() {
     Object.keys(PLANS).forEach(function (k) {
       var p = PLANS[k][mode], card = $('[data-plan="' + k + '"]');
-      var price = p.list * 0.85, save = p.list - price + p.ym;
+      var msi = payMode === 'msi';
+      var price = msi ? p.list : p.list * 0.85, save = p.list * 0.15 + p.ym;
       $('[data-f="list"]', card).textContent = money(p.list);
+      $('.plan-list', card).hidden = msi;
       $('[data-f="price"]', card).textContent = money(price);
       $('[data-f="ym"]', card).textContent = money(p.ym);
-      $('[data-f="save"]', card).textContent = money(save);
+      $('[data-f="savep"]', card).innerHTML = msi
+        ? 'Hasta <b>6 MSI</b> (3 o 6 meses) · incluye mantenimiento <span>(valor ' + money(p.ym) + ')</span>'
+        : 'Beneficio total de contado: <b data-f="save">' + money(save) + '</b> <span>(15% + mantenimiento)</span>';
+      var btn = $('.pick', card); if (btn) btn.textContent = 'Cotizar ' + { std: 'Standard', pro: 'Professional', mfg: 'MFG' }[k] + (msi ? ' a meses' : '');
     });
     $('[data-mode-note]').textContent = MODE_NOTE[mode];
+    var pn = $('[data-plans-note]'); if (pn) pn.textContent = payMode === 'msi' ? 'Precios de lista, a meses sin intereses (sin el 15%).' : 'Precios de contado con 15% de descuento.';
   }
   $$('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -72,17 +79,21 @@
   }
   function select(k) { sel = k; showSel(); }
   function origin(t) { if (form.origen) form.origen.value = t; }
+  /* Forma de pago: solo cambia los precios de las tarjetas, sin mover la página */
   $$('.pick-pay').forEach(function (a) {
     a.addEventListener('click', function () {
-      pay = a.getAttribute('data-pay'); showSel(); origin('Opciones de inversión · ' + pay);
-      track('plan', { modalidad_pago: pay });
-      setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
+      payMode = a.getAttribute('data-paym');
+      $$('.pick-pay').forEach(function (x) { var on = x === a; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+      render();
+      if (sel) { pay = a.getAttribute('data-pay'); showSel(); }
+      track('plan', { modalidad_pago: a.getAttribute('data-pay') });
     });
   });
   $$('.plan .pick').forEach(function (a) {
     a.addEventListener('click', function () {
       var k = a.closest('[data-plan]').getAttribute('data-plan');
-      select(k); origin('Precios · Cotizar ' + PLANS[k].name.replace(' 2026', ''));
+      var po = $('.pick-pay.on'); if (po) pay = po.getAttribute('data-pay');
+      select(k); origin('Precios · Cotizar ' + PLANS[k].name.replace(' 2026', '') + (pay ? ' · ' + pay : ''));
       track('plan', { edicion: PLANS[k].name, modalidad: MODE_LABEL[mode] });
       setTimeout(function () { var i = form.nombre; if (i && !i.value) i.focus({ preventScroll: true }); }, 450);
     });

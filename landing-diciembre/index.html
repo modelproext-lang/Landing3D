@@ -65,7 +65,7 @@ window.PT_CONFIG = {
         <div class="cd-n" data-cd-n hidden><span><b data-d>0</b>días</span><span><b data-h>0</b>horas</span><span><b data-m>0</b>min</span></div>
       </div>
       <div class="ctas">
-        <a class="btn btn-p btn-lg" href="#cotizar">Solicita tu cotización</a>
+        <a class="btn btn-p btn-lg" href="#precios">Ver precios de la promoción</a>
         <a class="btn btn-ghost btn-lg wa" data-msg="Hola, tengo dudas sobre qué versión de ZWCAD me conviene." href="https://wa.me/524426044489?text=Hola%2C%20vi%20la%20promoci%C3%B3n%20de%20diciembre%20de%20ZWCAD%20y%20quiero%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Habla con un asesor</a>
       </div>
     </div>
@@ -124,11 +124,11 @@ window.PT_CONFIG = {
       <p class="tabs-note" data-mode-note>Una licencia instalada en un equipo.</p>
     </div>
 
-    <div class="pay" role="group" aria-label="Forma de pago">
-      <a class="pay-o hot pick-pay" data-pay="Contado con 15% de descuento" href="#cotizar"><span class="pay-k">Opción 1 · Recomendada</span><b>15% de descuento</b><span>Pago de contado</span></a>
-      <a class="pay-o pick-pay" data-pay="Meses sin intereses" href="#cotizar"><span class="pay-k">Opción 2</span><b>Hasta 6 MSI</b><span>3 o 6 meses a precio de lista, con Mercado Pago o PayPal</span></a>
+    <div class="pay" role="radiogroup" aria-label="Forma de pago">
+      <button type="button" role="radio" aria-checked="true" class="pay-o hot on pick-pay" data-paym="contado" data-pay="Contado con 15% de descuento"><span class="pay-k">Opción 1 · Recomendada</span><b>15% de descuento</b><span>Pago de contado</span></button>
+      <button type="button" role="radio" aria-checked="false" class="pay-o pick-pay" data-paym="msi" data-pay="Meses sin intereses"><span class="pay-k">Opción 2</span><b>Hasta 6 MSI</b><span>3 o 6 meses a precio de lista, con Mercado Pago o PayPal</span></button>
     </div>
-    <p class="pay-n">Ambas incluyen <b>1 año de mantenimiento</b> con la actualización a la próxima versión. No son acumulables.</p>
+    <p class="pay-n">Elige cómo quieres pagar y abajo verás el precio de cada versión. Ambas incluyen <b>1 año de mantenimiento</b> con la actualización a la próxima versión. No son acumulables.</p>
 
     <div class="plans">
       <article class="plan" data-plan="std">
@@ -137,7 +137,7 @@ window.PT_CONFIG = {
         <div class="plan-list"><s data-f="list">$17,980</s><span class="off">−15%</span></div>
         <div class="plan-pr"><b data-f="price">$15,283</b><small>MXN + IVA</small></div>
         <p class="ym">✓ 1 año de mantenimiento gratis + actualización a la próxima versión <span>(valor <span data-f="ym">$3,600</span>)</span></p>
-        <p class="save">Beneficio total de contado: <b data-f="save">$6,297</b> <span>(15% + mantenimiento)</span></p>
+        <p class="save" data-f="savep">Beneficio total de contado: <b data-f="save">$6,297</b> <span>(15% + mantenimiento)</span></p>
         <details class="plan-inc"><summary>Qué incluye</summary>
           <ul>
             <li>Herramientas completas de dibujo 2D</li>
@@ -155,7 +155,7 @@ window.PT_CONFIG = {
         <div class="plan-list"><s data-f="list">$23,980</s><span class="off">−15%</span></div>
         <div class="plan-pr"><b data-f="price">$20,383</b><small>MXN + IVA</small></div>
         <p class="ym">✓ 1 año de mantenimiento gratis + actualización a la próxima versión <span>(valor <span data-f="ym">$4,800</span>)</span></p>
-        <p class="save">Beneficio total de contado: <b data-f="save">$8,397</b> <span>(15% + mantenimiento)</span></p>
+        <p class="save" data-f="savep">Beneficio total de contado: <b data-f="save">$8,397</b> <span>(15% + mantenimiento)</span></p>
         <details class="plan-inc"><summary>Qué incluye</summary>
           <ul>
             <li>Todo lo de Standard</li>
@@ -174,7 +174,7 @@ window.PT_CONFIG = {
         <div class="plan-list"><s data-f="list">$27,980</s><span class="off">−15%</span></div>
         <div class="plan-pr"><b data-f="price">$23,783</b><small>MXN + IVA</small></div>
         <p class="ym">✓ 1 año de mantenimiento gratis + actualización a la próxima versión <span>(valor <span data-f="ym">$5,600</span>)</span></p>
-        <p class="save">Beneficio total de contado: <b data-f="save">$9,797</b> <span>(15% + mantenimiento)</span></p>
+        <p class="save" data-f="savep">Beneficio total de contado: <b data-f="save">$9,797</b> <span>(15% + mantenimiento)</span></p>
         <details class="plan-inc"><summary>Qué incluye</summary>
           <ul>
             <li>Todo lo de Professional</li>
@@ -186,7 +186,7 @@ window.PT_CONFIG = {
         <a class="btn btn-o pick" href="#cotizar">Cotizar MFG</a>
       </article>
     </div>
-    <p class="plans-note">Precios de contado con 15% de descuento. ¿No sabes cuál versión necesitas? <a class="wa" data-msg="Hola, tengo dudas sobre qué versión de ZWCAD me conviene." href="https://wa.me/524426044489?text=Hola%2C%20vi%20la%20promoci%C3%B3n%20de%20diciembre%20de%20ZWCAD%20y%20quiero%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Pide asesoría</a> o <a href="#cotizar">solicita tu cotización</a>.</p>
+    <p class="plans-note"><span data-plans-note>Precios de contado con 15% de descuento.</span> ¿No sabes cuál versión necesitas? <a class="wa" data-msg="Hola, tengo dudas sobre qué versión de ZWCAD me conviene." href="https://wa.me/524426044489?text=Hola%2C%20vi%20la%20promoci%C3%B3n%20de%20diciembre%20de%20ZWCAD%20y%20quiero%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">Pide asesoría</a> o <a href="#cotizar">solicita tu cotización</a>.</p>
     <div class="lt lt-one" id="autocad-lt">
       <div class="lt-one-t">
         <span class="lt-badge">Usuarios de AutoCAD LT®</span>

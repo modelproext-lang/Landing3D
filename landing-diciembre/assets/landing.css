@@ -1144,3 +1144,12 @@ html.vlb-open .pnav{display:none}
 @media(max-width:760px){.pt .plan .ym{display:none}.pt .plan-d{font-size:13.5px}.pt .plans{gap:14px}.pt .plan-pr b{font-size:34px}}
 .pt .notes-d>summary{justify-content:center;font-weight:500}
 @media(max-width:640px){.pt .trm .tr-k p{display:none}.pt .trm .tr-k h3{margin-bottom:0}}
+/* Forma de pago como selector (no lleva al formulario) */
+.pt .pay-o{font:inherit;cursor:pointer;position:relative;appearance:none;-webkit-appearance:none}
+.pt .pay-o.hot:not(.on){border-color:var(--line);background:#fff}
+.pt .pay-o.hot:not(.on) b{color:var(--n)}
+.pt .pay-o.on{border-color:var(--b);background:linear-gradient(180deg,#eaf5ff,#fff);box-shadow:0 0 0 3px rgba(0,150,255,.15)}
+.pt .pay-o.on b{color:var(--g1)}
+.pt .pay-o:after{content:"";position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;border:2px solid #c5d3e4;background:#fff}
+.pt .pay-o.on:after{border-color:var(--b);background:radial-gradient(circle,var(--b) 0 4px,#fff 5px)}
+.pt .pay-o:focus-visible{outline:2px solid var(--b);outline-offset:2px}
