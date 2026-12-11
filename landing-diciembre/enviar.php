@@ -15,14 +15,14 @@ $CFG = is_file($cfgFile) ? (require $cfgFile) : [];
 // Hoja de cálculo: sheets_url y sheets_token pueden ir en config-hoja.php (también solo en el servidor)
 if (is_file(__DIR__ . '/config-hoja.php')) $CFG = array_merge($CFG, (array) (require __DIR__ . '/config-hoja.php'));
 
-function out($ok, $err = '') {
+function out($ok, $err = '', $extra = []) {
     $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false;
     if (!$wantsJson) { // envío sin JavaScript
         header('Content-Type: text/html; charset=utf-8');
         header('Location: ' . ($ok ? 'gracias.html' : 'index.html#cotizar'), true, 303);
         exit;
     }
-    echo json_encode($ok ? ['ok' => true] : ['ok' => false, 'error' => $err]);
+    echo json_encode($ok ? ['ok' => true] + $extra : ['ok' => false, 'error' => $err]);
     exit;
 }
 
@@ -33,6 +33,9 @@ function f($k, $max = 200) {
     $v = str_replace(["\r", "\n", "\0"], ' ', $v);
     return mb_substr(strip_tags($v), 0, $max);
 }
+
+// Paso 2 (calificación): actualiza el MISMO lead en Odoo y la misma fila de la hoja
+if (f('paso', 2) === '2') { calificar($CFG); }
 
 // Anti-spam: campo trampa y tiempo mínimo de llenado (3 s)
 if (f('website') !== '') out(true);
@@ -182,13 +185,17 @@ function crear_en_odoo($c, $L, $phone, $utm) {
 }
 
 /** Copia el registro en la hoja de cálculo (webhook de Google Apps Script). Si falla, no afecta al lead. */
-function enviar_a_hoja($c, $L, $utm, $odoo) {
+function enviar_a_hoja($c, $L, $utm, $odoo, $ref = '') {
     if (empty($c['sheets_url'])) return;
-    $row = ['token' => $c['sheets_token'] ?? '', 'fecha' => date('c'), 'nombre' => $L['nombre'], 'empresa' => $L['empresa'],
+    $row = ['token' => $c['sheets_token'] ?? '', 'ref' => $ref, 'fecha' => date('c'), 'nombre' => $L['nombre'], 'empresa' => $L['empresa'],
         'whatsapp' => $L['whatsapp'], 'correo' => $L['correo'], 'estado' => $L['estado_nombre'], 'estado_ip' => $L['estado_ip'],
         'licencias' => $L['licencias'], 'edicion' => $L['edicion'], 'modalidad' => $L['modalidad'], 'interes' => $L['interes'],
         'origen' => $L['origen'], 'calculo' => $L['calculo'], 'odoo' => $odoo];
     foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as $k) $row[$k] = $utm[$k] ?? '';
+    hoja_post($c, $row);
+}
+function hoja_post($c, $row) {
+    if (empty($c['sheets_url'])) return;
     $ch = curl_init($c['sheets_url']);
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($row), CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5]);
@@ -206,16 +213,57 @@ function correo_respaldo($c, $L, $utm, $motivo) {
     return @mail($to, '=?UTF-8?B?' . base64_encode('Lead landing ZWCAD (respaldo) - ' . ($L['empresa'] ?: $L['nombre'])) . '?=', $body, $h, '-f' . $from);
 }
 
+/* ---------------- Paso 2: calificación ---------------- */
+function firma($c, $id, $ref) { return hash_hmac('sha256', (int)$id . '|' . $ref, ($c['api_key'] ?? '') . ($c['sheets_token'] ?? '') . 'pt-paso2'); }
+function paso2_extra($c, $id, $ref) { return ['id' => (int)$id, 'ref' => $ref, 'sig' => firma($c, $id, $ref)]; }
+
+function calificar($c) {
+    $id = (int) f('id', 12); $ref = preg_replace('/[^a-z0-9]/', '', f('ref', 20));
+    if ($ref === '' || !hash_equals(firma($c, $id, $ref), f('sig', 80))) { http_response_code(403); out(false, 'sig'); }
+    $OP = [
+        'cad'    => ['autocad' => 'AutoCAD', 'lt' => 'AutoCAD LT', 'otro' => 'Otro CAD', 'nada' => 'Nada aún'],
+        'decide' => ['yo' => 'Nadie más, yo decido', 'socio' => 'Mi socio o director', 'compras' => 'Compras o administración', 'nose' => 'Todavía no lo sé'],
+        'cuando' => ['ya' => 'Lo antes posible', 'enero' => 'En enero', 'meses' => 'En los próximos meses', 'explorando' => 'Solo estoy explorando'],
+        'compra' => ['contado' => 'De contado con 15% de descuento', 'msi' => 'A meses sin intereses', 'asesoria' => 'Quiero que me asesoren'],
+    ];
+    $R = []; foreach ($OP as $k => $ops) { $v = f($k, 20); $R[$k] = isset($ops[$v]) ? $v : ''; }
+    if (!array_filter($R)) out(true);   // no contestó nada: el lead queda como está
+    // Prioridad (estrellas de Odoo): 3 = caliente
+    if (in_array($R['decide'], ['yo', 'socio'], true) && $R['cuando'] === 'ya' && in_array($R['compra'], ['contado', 'msi'], true)) $pri = 3;
+    elseif (in_array($R['cuando'], ['ya', 'enero'], true)) $pri = 2;
+    else $pri = 1;
+    $txt = function ($k) use ($OP, $R) { return $R[$k] !== '' ? $OP[$k][$R[$k]] : 'Sin respuesta'; };
+
+    if ($id > 0 && !empty($c['api_key'])) {
+        try {
+            $uid = odoo_call($c['url'], 'common', 'authenticate', [$c['db'], $c['login'], $c['api_key'], (object)[]]);
+            $cur = odoo_kw($c, $uid, 'crm.lead', 'read', [[$id]], ['fields' => ['description']]);
+            $nota = '<p><b>Calificación (paso 2) · ' . str_repeat('★', $pri) . str_repeat('☆', 3 - $pri) . '</b></p><ul>'
+                  . '<li>Usa hoy: ' . htmlspecialchars($txt('cad')) . '</li>'
+                  . '<li>Quién más decide: ' . htmlspecialchars($txt('decide')) . '</li>'
+                  . '<li>Cuándo quiere empezar: ' . htmlspecialchars($txt('cuando')) . '</li>'
+                  . '<li>Cómo quiere adquirir: ' . htmlspecialchars($txt('compra')) . '</li></ul>';
+            $vals = ['priority' => (string)$pri, 'description' => ($cur[0]['description'] ?? '') . $nota];
+            if ($R['cad'] === 'lt') { $t = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT'); if ($t) $vals['tag_ids'] = [[4, $t]]; }
+            odoo_kw($c, $uid, 'crm.lead', 'write', [[$id], $vals]);
+        } catch (Exception $e) { error_log('[landing-zwcad] paso2: ' . $e->getMessage()); }
+    }
+    hoja_post($c, ['token' => $c['sheets_token'] ?? '', 'accion' => 'calificar', 'ref' => $ref, 'cad' => $txt('cad'),
+        'decide' => $txt('decide'), 'cuando' => $txt('cuando'), 'compra' => $txt('compra'), 'prioridad' => str_repeat('★', $pri)]);
+    out(true);
+}
+
+$ref = 'r' . bin2hex(random_bytes(6));   // con letra al inicio para que la hoja no lo convierta en número
 $listo = !empty($CFG['url']) && !empty($CFG['db']) && !empty($CFG['login']) && !empty($CFG['api_key']);
 if ($listo) {
-    try { $id = crear_en_odoo($CFG, $L, $phone, $utm); enviar_a_hoja($CFG, $L, $utm, 'Lead ' . $id); out(true); }
+    try { $id = crear_en_odoo($CFG, $L, $phone, $utm); enviar_a_hoja($CFG, $L, $utm, 'Lead ' . $id, $ref); out(true, '', paso2_extra($CFG, $id, $ref)); }
     catch (Exception $e) {
         error_log('[landing-zwcad] ' . $e->getMessage());
-        enviar_a_hoja($CFG, $L, $utm, 'NO entró a Odoo');
-        if (correo_respaldo($CFG, $L, $utm, 'error de Odoo')) out(true);
+        enviar_a_hoja($CFG, $L, $utm, 'NO entró a Odoo', $ref);
+        if (correo_respaldo($CFG, $L, $utm, 'error de Odoo')) out(true, '', paso2_extra($CFG, 0, $ref));
         http_response_code(502); out(false, 'odoo');
     }
 }
-enviar_a_hoja($CFG, $L, $utm, 'Odoo sin configurar');
-if (correo_respaldo($CFG, $L, $utm, 'Odoo sin configurar')) out(true);
+enviar_a_hoja($CFG, $L, $utm, 'Odoo sin configurar', $ref);
+if (correo_respaldo($CFG, $L, $utm, 'Odoo sin configurar')) out(true, '', paso2_extra($CFG, 0, $ref));
 http_response_code(503); out(false, 'not_configured');

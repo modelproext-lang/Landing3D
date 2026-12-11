@@ -143,7 +143,7 @@
         if (!res.ok) throw new Error(res.error || 'send');
         track('lead', { edicion: form.edicion.value || 'sin definir', licencias: (form.querySelector('[name=licencias]:checked') || {}).value || '' });
         form.hidden = true;
-        var ok = $('[data-fok]'); ok.hidden = false; ok.focus();
+        showPaso2(res);
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Solicitar cotización';
@@ -151,6 +151,29 @@
         showErr('No pudimos enviar tus datos. Escríbenos por <a href="' + waHref('Hola, vi la promoción de diciembre de ZWCAD y quiero una cotización.') + '" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.');
       });
   });
+
+  /* ---------- Paso 2: calificación (actualiza el mismo lead) ---------- */
+  var p2 = $('[data-paso2]');
+  function showOk() { if (p2) p2.hidden = true; var ok = $('[data-fok]'); ok.hidden = false; ok.focus(); }
+  function showPaso2(res) {
+    if (!p2 || !res.ref) return showOk();
+    p2.dataset.id = res.id || 0; p2.dataset.ref = res.ref; p2.dataset.sig = res.sig || '';
+    var m = form.modalidad.value || '';   // si ya eligió modalidad, la dejamos marcada
+    var pre = /meses/i.test(m) ? 'msi' : (/contado/i.test(m) ? 'contado' : '');
+    if (pre) { var r = p2.querySelector('[name=compra][value=' + pre + ']'); if (r) r.checked = true; }
+    p2.hidden = false; p2.focus();
+    p2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (p2) {
+    $('[data-skip]', p2).addEventListener('click', function () { track('paso2', { accion: 'omitir' }); showOk(); });
+    p2.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(p2); fd.append('paso', '2'); fd.append('id', p2.dataset.id); fd.append('ref', p2.dataset.ref); fd.append('sig', p2.dataset.sig);
+      var b = $('button[type="submit"]', p2); b.disabled = true; b.textContent = 'Enviando…';
+      track('paso2', { accion: 'enviar' });
+      fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).catch(function () {}).then(showOk);
+    });
+  }
 
   /* ---------- Estado: se preselecciona solo si el anuncio lo trae (utm_content = conjunto con el estado) ---------- */
   (function () {

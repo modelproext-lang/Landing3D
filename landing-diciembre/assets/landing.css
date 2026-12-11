@@ -1052,3 +1052,12 @@ html.vlb-open .pnav{display:none}
 .pt .ft-bot i{font-style:normal;margin:0 8px;opacity:.5}
 @media(max-width:700px){.pt .ft-ct{flex-direction:column;gap:12px}.pt .ft-bot{flex-direction:column}}
 .pt .save span{font-size:12px;opacity:.8;font-weight:500}
+
+/* Paso 2: calificación */
+.pt .paso2{display:grid;gap:14px}
+.pt .paso2:focus{outline:none}
+.pt .paso2-ok{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--b);background:#eaf5ff;border-radius:999px;padding:6px 14px;justify-self:start;margin:0}
+.pt .paso2-ok span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--b);color:#fff;font-size:12px}
+.pt .paso2 .chips{padding:0;margin:0}
+.pt .paso2-skip{background:none;border:0;font:inherit;font-size:14px;color:var(--m);text-decoration:underline;cursor:pointer;justify-self:center;padding:4px}
+.pt .paso2-skip:hover{color:var(--n)}
