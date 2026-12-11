@@ -144,6 +144,8 @@ function crear_en_odoo($c, $L, $phone, $utm) {
         'description'  => $nota,
     ];
     if (!empty($c['team_id'])) $vals['team_id'] = (int)$c['team_id'];
+    // País México: al convertir el lead, la empresa y el contacto que crea Odoo quedan con país (como las oportunidades ganadas)
+    try { $mx = odoo_kw($c, $uid, 'res.country', 'search', [[['code', '=', 'MX']]], ['limit' => 1]); if ($mx) $vals['country_id'] = $mx[0]; } catch (Exception $e) {}
     $vals['user_id'] = !empty($c['user_id']) ? (int)$c['user_id'] : false;   // sin vendedor: ProTech lo asigna al revisar
 
     // Campaña, medio y fuente: se ven en los reportes de Odoo
