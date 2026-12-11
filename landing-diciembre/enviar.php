@@ -20,14 +20,18 @@ function out($ok, $err = '', $extra = []) {
     if (!$wantsJson) { // envío sin JavaScript
         header('Content-Type: text/html; charset=utf-8');
         header('Location: ' . ($ok ? 'gracias.html' : 'index.html#cotizar'), true, 303);
-        exit;
+        $body = '';
+    } else {
+        $body = json_encode($ok ? ['ok' => true] + $extra : ['ok' => false, 'error' => $err]);
     }
-    echo json_encode($ok ? ['ok' => true] + $extra : ['ok' => false, 'error' => $err]);
-    // La copia a la hoja se hace DESPUÉS de responder, para que la persona no espere a Google
-    if (!empty($GLOBALS['PT_DESPUES'])) {
-        if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
-        foreach ($GLOBALS['PT_DESPUES'] as $fn) { try { $fn(); } catch (Throwable $e) {} }
-    }
+    if (empty($GLOBALS['PT_DESPUES'])) { echo $body; exit; }
+    // Respondemos YA y el trabajo lento (Odoo y la hoja) sigue en segundo plano: la persona no espera
+    ignore_user_abort(true); set_time_limit(120);
+    header('Connection: close'); header('Content-Length: ' . strlen($body));
+    echo $body;
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    else { while (ob_get_level() > 0) ob_end_flush(); flush(); }
+    foreach ($GLOBALS['PT_DESPUES'] as $fn) { try { $fn(); } catch (Throwable $e) { error_log('[landing-zwcad] despues: ' . $e->getMessage()); } }
     exit;
 }
 
@@ -201,7 +205,7 @@ function enviar_a_hoja($c, $L, $utm, $odoo, $ref = '') {
 }
 function hoja_post($c, $row) {
     if (empty($c['sheets_url'])) return;
-    $GLOBALS['PT_DESPUES'][] = function () use ($c, $row) { hoja_enviar($c, $row); };
+    hoja_enviar($c, $row);   // ya corre en segundo plano (después de responder)
 }
 function hoja_enviar($c, $row) {
     $ch = curl_init($c['sheets_url']);
@@ -222,12 +226,19 @@ function correo_respaldo($c, $L, $utm, $motivo) {
 }
 
 /* ---------------- Paso 2: calificación ---------------- */
-function firma($c, $id, $ref) { return hash_hmac('sha256', (int)$id . '|' . $ref, ($c['api_key'] ?? '') . ($c['sheets_token'] ?? '') . 'pt-paso2'); }
-function paso2_extra($c, $id, $ref) { return ['id' => (int)$id, 'ref' => $ref, 'sig' => firma($c, $id, $ref)]; }
+function firma($c, $ref) { return hash_hmac('sha256', $ref, ($c['api_key'] ?? '') . ($c['sheets_token'] ?? '') . 'pt-paso2'); }
+// ref -> id del lead en Odoo (se guarda fuera de public_html, en la carpeta temporal del servidor)
+function ref_file($ref) { $d = sys_get_temp_dir() . '/pt-landing-refs'; if (!is_dir($d)) @mkdir($d, 0700, true); return $d . '/' . $ref . '.id'; }
+function ref_guardar($ref, $id) { @file_put_contents(ref_file($ref), (string)(int)$id); }
+function ref_esperar($ref, $seg = 40) {   // el paso 2 puede llegar antes de que Odoo termine de crear el lead
+    $f = ref_file($ref); $fin = microtime(true) + $seg;
+    do { clearstatcache(true, $f); if (is_file($f)) return (int) file_get_contents($f); usleep(500000); } while (microtime(true) < $fin);
+    return 0;
+}
 
 function calificar($c) {
-    $id = (int) f('id', 12); $ref = preg_replace('/[^a-z0-9]/', '', f('ref', 20));
-    if ($ref === '' || !hash_equals(firma($c, $id, $ref), f('sig', 80))) { http_response_code(403); out(false, 'sig'); }
+    $ref = preg_replace('/[^a-z0-9]/', '', f('ref', 20));
+    if ($ref === '' || !hash_equals(firma($c, $ref), f('sig', 80))) { http_response_code(403); out(false, 'sig'); }
     $OP = [
         'cad'    => ['autocad' => 'AutoCAD', 'lt' => 'AutoCAD LT', 'otro' => 'Otro CAD', 'nada' => 'Nada aún'],
         'decide' => ['yo' => 'Nadie más, yo decido', 'socio' => 'Mi socio o director', 'compras' => 'Compras o administración', 'nose' => 'Todavía no lo sé'],
@@ -242,6 +253,8 @@ function calificar($c) {
     else $pri = 1;
     $txt = function ($k) use ($OP, $R) { return $R[$k] !== '' ? $OP[$k][$R[$k]] : 'Sin respuesta'; };
 
+    $GLOBALS['PT_DESPUES'][] = function () use ($c, $ref, $R, $pri, $txt) {
+    $id = ref_esperar($ref);
     if ($id > 0 && !empty($c['api_key'])) {
         try {
             $uid = odoo_call($c['url'], 'common', 'authenticate', [$c['db'], $c['login'], $c['api_key'], (object)[]]);
@@ -258,20 +271,21 @@ function calificar($c) {
     }
     hoja_post($c, ['token' => $c['sheets_token'] ?? '', 'accion' => 'calificar', 'ref' => $ref, 'cad' => $txt('cad'),
         'decide' => $txt('decide'), 'cuando' => $txt('cuando'), 'compra' => $txt('compra'), 'prioridad' => str_repeat('★', $pri)]);
+    };
     out(true);
 }
 
 $ref = 'r' . bin2hex(random_bytes(6));   // con letra al inicio para que la hoja no lo convierta en número
-$listo = !empty($CFG['url']) && !empty($CFG['db']) && !empty($CFG['login']) && !empty($CFG['api_key']);
-if ($listo) {
-    try { $id = crear_en_odoo($CFG, $L, $phone, $utm); enviar_a_hoja($CFG, $L, $utm, 'Lead ' . $id, $ref); out(true, '', paso2_extra($CFG, $id, $ref)); }
-    catch (Exception $e) {
-        error_log('[landing-zwcad] ' . $e->getMessage());
-        enviar_a_hoja($CFG, $L, $utm, 'NO entró a Odoo', $ref);
-        if (correo_respaldo($CFG, $L, $utm, 'error de Odoo')) out(true, '', paso2_extra($CFG, 0, $ref));
-        http_response_code(502); out(false, 'odoo');
+// Respondemos de inmediato (la persona pasa al paso 2) y creamos el lead en segundo plano
+$GLOBALS['PT_DESPUES'][] = function () use ($CFG, $L, $phone, $utm, $ref) {
+    $listo = !empty($CFG['url']) && !empty($CFG['db']) && !empty($CFG['login']) && !empty($CFG['api_key']);
+    $id = 0; $estado = 'Odoo sin configurar';
+    if ($listo) {
+        try { $id = crear_en_odoo($CFG, $L, $phone, $utm); $estado = 'Lead ' . $id; }
+        catch (Exception $e) { error_log('[landing-zwcad] ' . $e->getMessage()); $estado = 'NO entró a Odoo'; }
     }
-}
-enviar_a_hoja($CFG, $L, $utm, 'Odoo sin configurar', $ref);
-if (correo_respaldo($CFG, $L, $utm, 'Odoo sin configurar')) out(true, '', paso2_extra($CFG, 0, $ref));
-http_response_code(503); out(false, 'not_configured');
+    ref_guardar($ref, $id);
+    if (!$id) correo_respaldo($CFG, $L, $utm, $estado);
+    enviar_a_hoja($CFG, $L, $utm, $estado, $ref);
+};
+out(true, '', ['ref' => $ref, 'sig' => firma($CFG, $ref)]);
