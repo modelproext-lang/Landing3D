@@ -24,6 +24,10 @@ return [
     // La Site Key va en index.html (data-sitekey del div data-ts). La Secret Key va SOLO aquí.
     'turnstile_secret' => '',
 
+    // Hoja de cálculo: URL del webhook de Google Apps Script (termina en /exec) y la clave que pusiste en el script
+    'sheets_url'   => '',
+    'sheets_token' => '',
+
     // Respaldo: si Odoo falla, el lead llega por correo para capturarlo a mano
     'fallback_email' => 'contacto@protechmexico.com',
     'from_email'     => 'ofertas@protechmexico.com', // debe ser un buzón real del dominio en SiteGround

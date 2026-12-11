@@ -69,7 +69,10 @@ body{margin:0;background:#fff}
 .pt label{font-size:14px;font-weight:600;color:var(--n);display:grid;gap:5px}
 .pt input[type=text],.pt input[type=tel],.pt input[type=email]{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cdd8e6;border-radius:10px;width:100%;background:#fff;color:var(--n)}
 .pt input:focus{outline:2px solid var(--b);border-color:transparent}
-.pt input[aria-invalid=true]{border-color:#d64545;background:#fff6f6}
+.pt input[aria-invalid=true],.pt select[aria-invalid=true]{border-color:#d64545;background:#fff6f6}
+.pt .fcard select{font:inherit;font-size:16px;padding:12px 40px 12px 14px;border:1px solid #cdd8e6;border-radius:10px;width:100%;color:var(--n);-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230096ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.pt .fcard select:focus{outline:2px solid var(--b);border-color:transparent}
+.pt .fcard select:invalid{color:var(--m)}
 .pt .chips{border:0;display:flex;flex-wrap:wrap;gap:8px}
 .pt .chips legend{font-size:14px;font-weight:600;color:var(--n);margin-bottom:6px;width:100%}
 .pt .chips legend span{font-weight:400;color:var(--m)}

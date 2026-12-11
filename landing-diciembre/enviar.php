@@ -48,7 +48,16 @@ $L = [
     'interes'   => f('interes', 120),
     'calculo'   => f('calculo', 600),
     'origen'    => f('origen', 120),
+    'estado'    => strtoupper(f('estado', 3)),
+    'estado_ip' => f('estado_ip', 60),
 ];
+$ESTADOS = ['AGU' => 'Aguascalientes', 'BCN' => 'Baja California', 'BCS' => 'Baja California Sur', 'CAM' => 'Campeche', 'CHP' => 'Chiapas',
+    'CHH' => 'Chihuahua', 'CMX' => 'Ciudad de México', 'COA' => 'Coahuila', 'COL' => 'Colima', 'DUR' => 'Durango', 'MEX' => 'Estado de México',
+    'GUA' => 'Guanajuato', 'GRO' => 'Guerrero', 'HID' => 'Hidalgo', 'JAL' => 'Jalisco', 'MIC' => 'Michoacán', 'MOR' => 'Morelos', 'NAY' => 'Nayarit',
+    'NLE' => 'Nuevo León', 'OAX' => 'Oaxaca', 'PUE' => 'Puebla', 'QUE' => 'Querétaro', 'ROO' => 'Quintana Roo', 'SLP' => 'San Luis Potosí',
+    'SIN' => 'Sinaloa', 'SON' => 'Sonora', 'TAB' => 'Tabasco', 'TAM' => 'Tamaulipas', 'TLA' => 'Tlaxcala', 'VER' => 'Veracruz', 'YUC' => 'Yucatán', 'ZAC' => 'Zacatecas'];
+$L['estado_nombre'] = $ESTADOS[$L['estado']] ?? '';
+if ($L['estado_nombre'] === '') $L['estado'] = '';
 $digits = preg_replace('/\D/', '', $L['whatsapp']);
 if (strlen($digits) === 12 && strpos($digits, '52') === 0) $digits = substr($digits, 2);
 $telOk = preg_match('/^[2-9]\d{9}$/', $digits) && !preg_match('/^(\d)\1{9}$/', $digits) && $digits !== '1234567890';
@@ -123,6 +132,8 @@ function crear_en_odoo($c, $L, $phone, $utm) {
           . '<li>Edición: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
           . '<li>Modalidad: ' . htmlspecialchars($L['modalidad'] ?: 'No eligió') . '</li>'
           . '<li>Licencias: ' . htmlspecialchars($L['licencias'] ?: 'No indicó') . '</li>'
+          . '<li>Estado: ' . htmlspecialchars($L['estado_nombre'] ?: 'No indicó')
+          . ($L['estado_ip'] !== '' ? ($L['estado_ip'] === $L['estado_nombre'] ? ' (sugerido por su IP y confirmado)' : ' (su IP sugería ' . htmlspecialchars($L['estado_ip']) . ')') : '') . '</li>'
           . ($L['interes'] !== '' ? '<li><b>Interés: ' . htmlspecialchars($L['interes']) . '</b></li>' : '')
           . '<li>Botón de origen: ' . htmlspecialchars($L['origen'] ?: 'Directo al formulario') . '</li>'
           . ($L['calculo'] !== '' ? '<li>Calculadora de ahorro: ' . htmlspecialchars($L['calculo']) . '</li>' : '')
@@ -146,6 +157,10 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     if (!empty($c['team_id'])) $vals['team_id'] = (int)$c['team_id'];
     // País México: al convertir el lead, la empresa y el contacto que crea Odoo quedan con país (como las oportunidades ganadas)
     try { $mx = odoo_kw($c, $uid, 'res.country', 'search', [[['code', '=', 'MX']]], ['limit' => 1]); if ($mx) $vals['country_id'] = $mx[0]; } catch (Exception $e) {}
+    // Estado (campo nativo de Odoo): se agrupa por él en reportes y pasa al contacto al convertir
+    if ($L['estado'] !== '' && !empty($vals['country_id'])) {
+        try { $st = odoo_kw($c, $uid, 'res.country.state', 'search', [[['country_id', '=', $vals['country_id']], ['code', '=', $L['estado']]]], ['limit' => 1]); if ($st) $vals['state_id'] = $st[0]; } catch (Exception $e) {}
+    }
     $vals['user_id'] = !empty($c['user_id']) ? (int)$c['user_id'] : false;   // sin vendedor: ProTech lo asigna al revisar
 
     // Campaña, medio y fuente: se ven en los reportes de Odoo
@@ -164,6 +179,21 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     return odoo_kw($c, $uid, 'crm.lead', 'create', [$vals]);
 }
 
+/** Copia el registro en la hoja de cálculo (webhook de Google Apps Script). Si falla, no afecta al lead. */
+function enviar_a_hoja($c, $L, $utm, $odoo) {
+    if (empty($c['sheets_url'])) return;
+    $row = ['token' => $c['sheets_token'] ?? '', 'fecha' => date('c'), 'nombre' => $L['nombre'], 'empresa' => $L['empresa'],
+        'whatsapp' => $L['whatsapp'], 'correo' => $L['correo'], 'estado' => $L['estado_nombre'], 'estado_ip' => $L['estado_ip'],
+        'licencias' => $L['licencias'], 'edicion' => $L['edicion'], 'modalidad' => $L['modalidad'], 'interes' => $L['interes'],
+        'origen' => $L['origen'], 'calculo' => $L['calculo'], 'odoo' => $odoo];
+    foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as $k) $row[$k] = $utm[$k] ?? '';
+    $ch = curl_init($c['sheets_url']);
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($row), CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5]);
+    if (curl_exec($ch) === false) error_log('[landing-zwcad] hoja: ' . curl_error($ch));
+    curl_close($ch);
+}
+
 function correo_respaldo($c, $L, $utm, $motivo) {
     $to = $c['fallback_email'] ?? ''; $from = $c['from_email'] ?? '';
     if ($to === '' || $from === '') return false;
@@ -176,12 +206,14 @@ function correo_respaldo($c, $L, $utm, $motivo) {
 
 $listo = !empty($CFG['url']) && !empty($CFG['db']) && !empty($CFG['login']) && !empty($CFG['api_key']);
 if ($listo) {
-    try { crear_en_odoo($CFG, $L, $phone, $utm); out(true); }
+    try { $id = crear_en_odoo($CFG, $L, $phone, $utm); enviar_a_hoja($CFG, $L, $utm, 'Lead ' . $id); out(true); }
     catch (Exception $e) {
         error_log('[landing-zwcad] ' . $e->getMessage());
+        enviar_a_hoja($CFG, $L, $utm, 'NO entró a Odoo');
         if (correo_respaldo($CFG, $L, $utm, 'error de Odoo')) out(true);
         http_response_code(502); out(false, 'odoo');
     }
 }
+enviar_a_hoja($CFG, $L, $utm, 'Odoo sin configurar');
 if (correo_respaldo($CFG, $L, $utm, 'Odoo sin configurar')) out(true);
 http_response_code(503); out(false, 'not_configured');

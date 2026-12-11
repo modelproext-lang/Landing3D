@@ -116,7 +116,7 @@
     window.ptTs = function () { window.turnstile.render(ts, { sitekey: tsKey, language: 'es', theme: 'light' }); };
     var sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ptTs&render=explicit'; sc.async = true; sc.defer = true; document.head.appendChild(sc);
   } else if (ts) ts.hidden = true;
-  var MSG = { nombre: 'Escribe tu nombre.', empresa: 'Escribe el nombre de tu empresa.', whatsapp: 'Escribe un WhatsApp válido de 10 dígitos.', correo: 'Escribe un correo válido.', licencias: 'Elige cuántas licencias necesitas.', captcha: 'Confirma que no eres un robot.' };
+  var MSG = { nombre: 'Escribe tu nombre.', empresa: 'Escribe el nombre de tu empresa.', whatsapp: 'Escribe un WhatsApp válido de 10 dígitos.', correo: 'Escribe un correo válido.', licencias: 'Elige cuántas licencias necesitas.', estado: 'Elige tu estado.', captcha: 'Confirma que no eres un robot.' };
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.hidden = true;
@@ -124,9 +124,10 @@
     if (form.nombre.value.trim().length < 3) bad.push('nombre');
     if (!telOk(telDigits(form.whatsapp.value))) bad.push('whatsapp');
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.correo.value.trim())) bad.push('correo');
+    if (!form.estado.value) bad.push('estado');
     if (!form.querySelector('[name=licencias]:checked')) bad.push('licencias');
     if (tsKey && !(form['cf-turnstile-response'] && form['cf-turnstile-response'].value)) bad.push('captcha');
-    $$('input', form).forEach(function (i) { i.removeAttribute('aria-invalid'); });
+    $$('input,select', form).forEach(function (i) { i.removeAttribute('aria-invalid'); });
     $('.chips', form).classList.toggle('bad', bad.indexOf('licencias') > -1);
     if (bad.length) {
       bad.forEach(function (n) { if (form[n] && form[n].setAttribute) form[n].setAttribute('aria-invalid', 'true'); });
@@ -150,6 +151,21 @@
         showErr('No pudimos enviar tus datos. Escríbenos por <a href="' + waHref('Hola, vi la promoción de diciembre de ZWCAD y quiero una cotización.') + '" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.');
       });
   });
+
+  /* ---------- Estado sugerido por IP (la persona lo puede cambiar) ---------- */
+  (function () {
+    var s = form.estado; if (!s) return;
+    var touched = false; s.addEventListener('change', function () { touched = true; s.removeAttribute('aria-invalid'); });
+    function norm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^(state of|estado de)\s+/, '').trim(); }
+    var ALIAS = { 'mexico city': 'CMX', 'ciudad de mexico': 'CMX', 'cdmx': 'CMX', 'distrito federal': 'CMX', 'federal district': 'CMX', 'mexico': 'MEX',
+      'coahuila de zaragoza': 'COA', 'michoacan de ocampo': 'MIC', 'veracruz de ignacio de la llave': 'VER', 'veracruz-llave': 'VER' };
+    fetch('https://get.geojs.io/v1/ip/geo.json').then(function (r) { return r.json(); }).then(function (g) {
+      if (!g || g.country_code !== 'MX' || touched || s.value) return;
+      var n = norm(g.region), code = ALIAS[n];
+      if (!code) [].some.call(s.options, function (o) { if (o.value && norm(o.text) === n) { code = o.value; return true; } });
+      if (code) { s.value = code; form.estado_ip.value = s.options[s.selectedIndex].text; }
+    }).catch(function () {});
+  })();
 
   /* ---------- Cuenta regresiva (sincronizada con la vigencia real) ---------- */
   var cdTop = $('[data-cd-text]'), cdLab = $('[data-cd-label]'), cdN = $('[data-cd-n]');
