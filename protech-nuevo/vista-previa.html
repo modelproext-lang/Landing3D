@@ -1423,8 +1423,6 @@
 .pt .p2-s{justify-content:center;margin-top:-10px}
 .pt .paso2 select.has-v{border-color:var(--b)}
 .pt .p2-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-left:6px}
-.pt .paso2-skip{background:none;border:0;font:inherit;font-size:13px;color:var(--m);text-decoration:underline;cursor:pointer;justify-self:center;padding:2px;margin-top:-10px}
-.pt .paso2-skip:hover{color:var(--n)}
 .pt .fok{text-align:center;display:grid;gap:12px;justify-items:center;padding:12px 0}
 .pt .fok-i{width:56px;height:56px;border-radius:50%;background:#e6f4ff;color:var(--b);font-size:28px;font-weight:800;display:grid;place-items:center}
 .pt .fok p{color:var(--m);margin:0}
@@ -1579,14 +1577,6 @@
 .pt .dlx-nlm{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;padding:18px 24px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .pt .dlx-nlm b{display:block;color:var(--n)}
 .pt .dlx-nlm small{color:var(--m);font-size:14px}
-.pt .dlx-sup{margin:18px 0 0;font-size:14px;color:var(--m);text-align:center}
-.pt .dlx-sup a{color:var(--b);font-weight:700}
-.pt .dls{padding-top:clamp(24px,3vw,40px)}
-.pt .dls-l{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.pt .dls-l li{position:relative;padding:24px;border-radius:18px;background:var(--l);border:1px solid var(--line)}
-.pt .dls-n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-weight:700;margin-bottom:14px}
-.pt .dls-l b{display:block;color:var(--n);font-size:17px;margin-bottom:6px}
-.pt .dls-l p{margin:0;font-size:14.5px;color:var(--t)}
 .pt .dlq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .pt .dlq-g .lead{margin-bottom:20px}
 .pt .dlq-f details{background:#fff}
@@ -1618,8 +1608,30 @@
 .pt .dlm-next b{color:var(--n)}
 .pt .dlm-help{font-size:14px;font-weight:600;color:var(--b)}
 .pt .dlm-help:hover{text-decoration:underline}
-@media(max-width:860px){.pt .dlx-g,.pt .dls-l,.pt .dlq-g{grid-template-columns:1fr}}
+@media(max-width:860px){.pt .dlx-g,.pt .dlq-g,.pt .sup-g{grid-template-columns:1fr}}
 @media(max-width:560px){.pt .dlx-nlm .btn{width:100%}.pt .dlcta .ctas,.pt .dlcta .btn{width:100%;justify-content:center}}
+
+/* formularios: teléfono en el modal de descargas y selects obligatorios del paso 2 */
+.pt .dlm .tel{display:flex;align-items:stretch}
+.pt .dlm .tel em{font-style:normal;display:flex;align-items:center;padding:0 12px;border:1px solid #cdd8e6;border-right:0;border-radius:10px 0 0 10px;background:#f3f7fc;color:var(--n);font-weight:600;font-size:15px}
+.pt .dlm .tel input{border-radius:0 10px 10px 0;flex:1;min-width:0}
+.pt .dlm [aria-invalid=true],.pt .fcard textarea[aria-invalid=true],.pt .paso2 select[aria-invalid]{border-color:#d64545;background-color:#fff6f6}
+/* soporte técnico en descargas */
+.pt .sup{padding-top:clamp(40px,5vw,64px)}
+.pt .sup-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pt .sup-t h2 span{color:var(--b)}
+.pt .sup-h{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:18px 20px;border-radius:16px;background:var(--l);border:1px solid var(--line)}
+.pt .sup-h svg{width:26px;height:26px;flex:none;color:var(--b);margin-top:2px}
+.pt .sup-h b{display:block;color:var(--n);font-size:15px}
+.pt .sup-h p{margin:2px 0 0;color:var(--t);font-size:15px;line-height:1.5}
+.pt .sup-h p span{font-size:13px;color:var(--m)}
+.pt .sup-alt{margin:16px 0 0;font-size:14.5px;color:var(--m)}
+.pt .sup-alt a{color:var(--b);font-weight:700}
+.pt .sup-f{display:grid;gap:14px}
+.pt .sup-f label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--n)}
+.pt .sup-f textarea{font-weight:400}
+.pt .sup-h2{text-align:left;margin-top:6px;width:100%}
+.pt .sup-fol{font-weight:700;color:var(--n)!important}
 /* ===== cotizador ===== */
 .pt .cz{text-align:left;margin-top:36px}
 .pt .cz-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -2348,8 +2360,8 @@
   <form class="lead-f" data-lead action="" method="post" novalidate>
     <h3 class="fcard-h">Solicita tu cotización</h3>
     <p class="fcard-p">Déjanos tus datos y un asesor de ProTech te contacta con tu cotización.</p>
-    <label><span class="fl">Nombre <i class="rq">*</i></span><input name="nombre" type="text" autocomplete="name" required minlength="3" maxlength="80"></label>
-    <label><span class="fl">Empresa <span class="opt">(opcional)</span></span><input name="empresa" type="text" autocomplete="organization" maxlength="120"></label>
+    <label><span class="fl">Nombre y apellido <i class="rq">*</i></span><input name="nombre" type="text" autocomplete="name" required minlength="3" maxlength="80"></label>
+    <label><span class="fl">Empresa <i class="rq">*</i></span><input name="empresa" type="text" autocomplete="organization" required minlength="2" maxlength="120"></label>
     <div class="lead-2">
       <label><span class="fl">WhatsApp <i class="rq">*</i></span><span class="tel"><em>+52</em><input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="12" placeholder="442 123 4567"></span></label>
       <label><span class="fl">Correo <i class="rq">*</i></span><input name="correo" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@empresa.com"></label>
@@ -2378,13 +2390,13 @@
     <h3 class="fcard-h">Personalicemos tu cotización</h3>
     <p class="p2-d">Cuéntanos un poco sobre lo que necesitas para ofrecerte la opción que mejor se adapte a tu trabajo y presupuesto.</p>
     <p class="p2-t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Te tomará menos de un minuto.</p>
-    <label class="p2-q"><span class="p2-l">¿Qué software utilizas actualmente?</span><select name="cad"><option value="">Selecciona una opción</option><option value="autocad">AutoCAD</option><option value="lt">AutoCAD LT</option><option value="cad3d">SOLIDWORKS, Inventor u otro CAD 3D</option><option value="otro">Otro software CAD</option><option value="nada">Ninguno por el momento</option></select></label>
-    <label class="p2-q"><span class="p2-l">¿Quién participa en la decisión de compra?</span><select name="decide"><option value="">Selecciona una opción</option><option value="yo">Yo tomo la decisión</option><option value="socio">Mi socio o director</option><option value="compras">Compras o administración</option><option value="varios">Participamos varias personas</option><option value="nose">Aún no está definido</option></select></label>
-    <label class="p2-q"><span class="p2-l">¿Cuándo te gustaría comenzar a utilizarlo?</span><select name="cuando"><option value="">Selecciona una opción</option><option value="ya">Lo antes posible</option><option value="30dias">Dentro de 30 días</option><option value="3meses">En los próximos 3 meses</option><option value="evaluando">Solo estoy evaluando opciones</option></select></label>
-    <label class="p2-q"><span class="p2-l">¿Qué opción de compra prefieres?</span><select name="compra"><option value="">Selecciona una opción</option><option value="contado">De contado</option><option value="msi">A meses sin intereses</option><option value="opciones">Me gustaría conocer las opciones</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Qué software utilizas actualmente?</span><select name="cad" required><option value="">Selecciona una opción</option><option value="autocad">AutoCAD</option><option value="lt">AutoCAD LT</option><option value="cad3d">SOLIDWORKS, Inventor u otro CAD 3D</option><option value="otro">Otro software CAD</option><option value="nada">Ninguno por el momento</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Quién participa en la decisión de compra?</span><select name="decide" required><option value="">Selecciona una opción</option><option value="yo">Yo tomo la decisión</option><option value="socio">Mi socio o director</option><option value="compras">Compras o administración</option><option value="varios">Participamos varias personas</option><option value="nose">Aún no está definido</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Cuándo te gustaría comenzar a utilizarlo?</span><select name="cuando" required><option value="">Selecciona una opción</option><option value="ya">Lo antes posible</option><option value="30dias">Dentro de 30 días</option><option value="3meses">En los próximos 3 meses</option><option value="evaluando">Solo estoy evaluando opciones</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Qué opción de compra prefieres?</span><select name="compra" required><option value="">Selecciona una opción</option><option value="contado">De contado</option><option value="msi">A meses sin intereses</option><option value="opciones">Me gustaría conocer las opciones</option></select></label>
     <button class="btn btn-p p2-btn" type="submit">Recibir mi cotización</button>
     <p class="p2-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Sin compromiso de compra</p>
-    <button class="paso2-skip" type="button" data-skip>Omitir este paso</button>
+    <p class="ferr" data-ferr2 role="alert" hidden></p>
   </form>
   <div class="fok" data-fok hidden tabindex="-1">
     <div class="fok-i" aria-hidden="true">✓</div>
@@ -2901,7 +2913,7 @@
   <p style="margin-top:26px;font-size:14px;color:var(--m)">¿Licencias de red, educativas o para más de 5 usuarios? <a class="wa" data-msg="Hola ProTech, necesito una cotización especial (red / educativa / volumen)." href="#" style="color:var(--b);font-weight:700">Pide una cotización especial →</a></p>
 </div></section>
 </div>
-<div data-page="descargas" data-title="Descargar ZWCAD y ZW3D | Prueba gratis 30 días | ProTech" hidden><section class="dlh"><div class="w">
+<div data-page="descargas" data-title="Descargar ZWCAD y ZW3D | Prueba gratis 30 días | ProTech" hidden><section class="dlh" data-no-band><div class="w">
   <div class="crumbs"><a href="#inicio">Inicio</a> / Soporte / Centro de descargas</div>
   <span class="eb">Centro de descargas</span>
   <h1>Descarga ZWCAD y ZW3D</h1>
@@ -2926,12 +2938,47 @@
       <small class="dlc-req">Windows 10/11 o Windows 7 · 64 bits</small>
     </article></div>
   <div class="dlx-nlm" data-aos="fade-up"><div><b>Network License Manager</b><small>Administrador para licencias de red (flotantes) de ZWCAD y ZW3D.</small></div><button type="button" class="btn btn-o" data-dl-open data-k="nlm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar</button></div>
-  <p class="dlx-sup">¿Ya eres cliente y necesitas ayuda con tu licencia? <a href="#soporte">Ve a soporte técnico →</a></p>
 </div></section>
 
-<section class="dls"><div class="w">
-  <div class="c"><span class="eb">Cómo empezar</span><h2>Tu prueba en 3 pasos</h2></div>
-  <ol class="dls-l"><li data-aos="fade-up" style="--d:0.00s"><span class="dls-n">1</span><b>Descarga</b><p>Elige tu producto y deja tus datos. La descarga inicia al momento.</p></li><li data-aos="fade-up" style="--d:0.08s"><span class="dls-n">2</span><b>Instala</b><p>Ejecuta el instalador y sigue el asistente. Toma unos minutos.</p></li><li data-aos="fade-up" style="--d:0.16s"><span class="dls-n">3</span><b>Prueba 30 días</b><p>Abre el programa y activa tu prueba gratis con todas las funciones.</p></li></ol>
+
+<section class="sup" id="soporte-tecnico"><div class="w sup-g">
+  <div class="sup-t" data-aos="fade-up">
+    <span class="eb">Ya soy cliente</span>
+    <h2>¿Necesitas <span>soporte técnico?</span></h2>
+    <p class="lead">Cuéntanos qué pasa con tu licencia o instalación y un técnico de ProTech te contacta.</p>
+    <div class="sup-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horario de atención</b><p data-horario>Lunes a viernes de 9:00 a 18:00 h<br><span>Hora del centro de México</span></p></div></div>
+    <p class="sup-alt">¿Es urgente? Llámanos al <a href="tel:+524429494873">442 949 4873</a>.</p>
+  </div>
+  <div class="fcard sup-c" data-aos="fade-up">
+    <form class="lead-f sup-f" data-sup action="" method="post" novalidate>
+      <h3 class="fcard-h">Solicitud de soporte</h3>
+      <div class="lead-2">
+        <label><span class="fl">Nombre y apellido <i class="rq">*</i></span><input name="nombre" type="text" autocomplete="name" required maxlength="80"></label>
+        <label><span class="fl">Empresa <i class="rq">*</i></span><input name="empresa" type="text" autocomplete="organization" required maxlength="120"></label>
+      </div>
+      <div class="lead-2">
+        <label><span class="fl">Correo <i class="rq">*</i></span><input name="correo" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@empresa.com"></label>
+        <label><span class="fl">Teléfono o WhatsApp <i class="rq">*</i></span><span class="tel"><em>+52</em><input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="12" placeholder="442 123 4567"></span></label>
+      </div>
+      <div class="lead-2">
+        <label><span class="fl">Producto <i class="rq">*</i></span><select name="producto" required><option value="">Selecciona…</option><option>ZWCAD</option><option>ZW3D</option><option>Network License Manager</option><option>Otro</option></select></label>
+        <label><span class="fl">Tipo de solicitud <i class="rq">*</i></span><select name="tipo_sol" required><option value="">Selecciona…</option><option>Activación o licencia</option><option>Instalación</option><option>Error o falla del programa</option><option>Cambio de equipo o reinstalación</option><option>Licencia de red</option><option>Otro</option></select></label>
+      </div>
+      <label><span class="fl">Describe el problema <i class="rq">*</i></span><textarea name="mensaje" required minlength="15" maxlength="2000" rows="4" placeholder="Qué intentabas hacer, qué mensaje aparece y en qué versión de Windows."></textarea></label>
+      <input type="hidden" name="t0" value="">
+      <div class="hp" aria-hidden="true"><label>No llenar<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-p" type="submit">Enviar solicitud</button>
+      <p class="ferr" data-ferr role="alert" hidden></p>
+      <small>Al enviar aceptas nuestro <a href="#privacidad">aviso de privacidad</a>.</small>
+    </form>
+    <div class="fok" data-sup-ok hidden tabindex="-1">
+      <div class="fok-i" aria-hidden="true">✓</div>
+      <h3 class="fcard-h">Tu solicitud fue enviada</h3>
+      <p>Nuestros técnicos se pondrán en contacto contigo.</p>
+      <p class="sup-fol" data-sup-fol hidden></p>
+      <div class="sup-h sup-h2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horario de atención</b><p>Lunes a viernes de 9:00 a 18:00 h<br><span>Hora del centro de México</span></p></div></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="alt dlq"><div class="w dlq-g">
@@ -2952,13 +2999,13 @@
       <span class="dlm-k" data-dlm-p></span>
       <h2 id="dlm-t">Confirma tu descarga</h2>
       <p class="dlm-s">Déjanos tus datos y tu descarga inicia al momento. Te ayudamos si algo falla al instalar.</p>
-      <label>Nombre<input name="nombre" type="text" autocomplete="name" required maxlength="80"></label>
+      <label>Nombre y apellido<input name="nombre" type="text" autocomplete="name" required maxlength="80"></label>
       <label>Correo de trabajo<input name="correo" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@empresa.com"></label>
       <div class="lead-2">
         <label>WhatsApp<span class="tel"><em>+52</em><input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="12" placeholder="442 123 4567"></span></label>
-        <label>Estado<select name="estado" autocomplete="address-level1"><option value="">Selecciona…</option><option value="AGU">Aguascalientes</option><option value="BCN">Baja California</option><option value="BCS">Baja California Sur</option><option value="CAM">Campeche</option><option value="CHP">Chiapas</option><option value="CHH">Chihuahua</option><option value="CMX">Ciudad de México</option><option value="COA">Coahuila</option><option value="COL">Colima</option><option value="DUR">Durango</option><option value="MEX">Estado de México</option><option value="GUA">Guanajuato</option><option value="GRO">Guerrero</option><option value="HID">Hidalgo</option><option value="JAL">Jalisco</option><option value="MIC">Michoacán</option><option value="MOR">Morelos</option><option value="NAY">Nayarit</option><option value="NLE">Nuevo León</option><option value="OAX">Oaxaca</option><option value="PUE">Puebla</option><option value="QUE">Querétaro</option><option value="ROO">Quintana Roo</option><option value="SLP">San Luis Potosí</option><option value="SIN">Sinaloa</option><option value="SON">Sonora</option><option value="TAB">Tabasco</option><option value="TAM">Tamaulipas</option><option value="TLA">Tlaxcala</option><option value="VER">Veracruz</option><option value="YUC">Yucatán</option><option value="ZAC">Zacatecas</option></select></label>
+        <label>Estado<select name="estado" required autocomplete="address-level1"><option value="">Selecciona…</option><option value="AGU">Aguascalientes</option><option value="BCN">Baja California</option><option value="BCS">Baja California Sur</option><option value="CAM">Campeche</option><option value="CHP">Chiapas</option><option value="CHH">Chihuahua</option><option value="CMX">Ciudad de México</option><option value="COA">Coahuila</option><option value="COL">Colima</option><option value="DUR">Durango</option><option value="MEX">Estado de México</option><option value="GUA">Guanajuato</option><option value="GRO">Guerrero</option><option value="HID">Hidalgo</option><option value="JAL">Jalisco</option><option value="MIC">Michoacán</option><option value="MOR">Morelos</option><option value="NAY">Nayarit</option><option value="NLE">Nuevo León</option><option value="OAX">Oaxaca</option><option value="PUE">Puebla</option><option value="QUE">Querétaro</option><option value="ROO">Quintana Roo</option><option value="SLP">San Luis Potosí</option><option value="SIN">Sinaloa</option><option value="SON">Sonora</option><option value="TAB">Tabasco</option><option value="TAM">Tamaulipas</option><option value="TLA">Tlaxcala</option><option value="VER">Veracruz</option><option value="YUC">Yucatán</option><option value="ZAC">Zacatecas</option></select></label>
       </div>
-      <label>Empresa <span class="opt">(opcional)</span><input name="empresa" type="text" autocomplete="organization" maxlength="120"></label>
+      <label>Empresa<input name="empresa" type="text" autocomplete="organization" required maxlength="120"></label>
       <input type="hidden" name="tipo" value="descarga"><input type="hidden" name="producto" value=""><input type="hidden" name="origen" value="">
       <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="fbclid"><input type="hidden" name="gclid"><input type="hidden" name="t0" value="">
       <div class="hp" aria-hidden="true"><label>No llenar<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -3202,8 +3249,8 @@
   <form class="lead-f" data-lead action="" method="post" novalidate>
     <h3 class="fcard-h">Solicita tu cotización</h3>
     <p class="fcard-p">Déjanos tus datos y un asesor de ProTech te contacta con tu cotización.</p>
-    <label><span class="fl">Nombre <i class="rq">*</i></span><input name="nombre" type="text" autocomplete="name" required minlength="3" maxlength="80"></label>
-    <label><span class="fl">Empresa <span class="opt">(opcional)</span></span><input name="empresa" type="text" autocomplete="organization" maxlength="120"></label>
+    <label><span class="fl">Nombre y apellido <i class="rq">*</i></span><input name="nombre" type="text" autocomplete="name" required minlength="3" maxlength="80"></label>
+    <label><span class="fl">Empresa <i class="rq">*</i></span><input name="empresa" type="text" autocomplete="organization" required minlength="2" maxlength="120"></label>
     <div class="lead-2">
       <label><span class="fl">WhatsApp <i class="rq">*</i></span><span class="tel"><em>+52</em><input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="12" placeholder="442 123 4567"></span></label>
       <label><span class="fl">Correo <i class="rq">*</i></span><input name="correo" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@empresa.com"></label>
@@ -3232,13 +3279,13 @@
     <h3 class="fcard-h">Personalicemos tu cotización</h3>
     <p class="p2-d">Cuéntanos un poco sobre lo que necesitas para ofrecerte la opción que mejor se adapte a tu trabajo y presupuesto.</p>
     <p class="p2-t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Te tomará menos de un minuto.</p>
-    <label class="p2-q"><span class="p2-l">¿Qué software utilizas actualmente?</span><select name="cad"><option value="">Selecciona una opción</option><option value="autocad">AutoCAD</option><option value="lt">AutoCAD LT</option><option value="cad3d">SOLIDWORKS, Inventor u otro CAD 3D</option><option value="otro">Otro software CAD</option><option value="nada">Ninguno por el momento</option></select></label>
-    <label class="p2-q"><span class="p2-l">¿Quién participa en la decisión de compra?</span><select name="decide"><option value="">Selecciona una opción</option><option value="yo">Yo tomo la decisión</option><option value="socio">Mi socio o director</option><option value="compras">Compras o administración</option><option value="varios">Participamos varias personas</option><option value="nose">Aún no está definido</option></select></label>
-    <label class="p2-q"><span class="p2-l">¿Cuándo te gustaría comenzar a utilizarlo?</span><select name="cuando"><option value="">Selecciona una opción</option><option value="ya">Lo antes posible</option><option value="30dias">Dentro de 30 días</option><option value="3meses">En los próximos 3 meses</option><option value="evaluando">Solo estoy evaluando opciones</option></select></label>
-    <label class="p2-q"><span class="p2-l">¿Qué opción de compra prefieres?</span><select name="compra"><option value="">Selecciona una opción</option><option value="contado">De contado</option><option value="msi">A meses sin intereses</option><option value="opciones">Me gustaría conocer las opciones</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Qué software utilizas actualmente?</span><select name="cad" required><option value="">Selecciona una opción</option><option value="autocad">AutoCAD</option><option value="lt">AutoCAD LT</option><option value="cad3d">SOLIDWORKS, Inventor u otro CAD 3D</option><option value="otro">Otro software CAD</option><option value="nada">Ninguno por el momento</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Quién participa en la decisión de compra?</span><select name="decide" required><option value="">Selecciona una opción</option><option value="yo">Yo tomo la decisión</option><option value="socio">Mi socio o director</option><option value="compras">Compras o administración</option><option value="varios">Participamos varias personas</option><option value="nose">Aún no está definido</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Cuándo te gustaría comenzar a utilizarlo?</span><select name="cuando" required><option value="">Selecciona una opción</option><option value="ya">Lo antes posible</option><option value="30dias">Dentro de 30 días</option><option value="3meses">En los próximos 3 meses</option><option value="evaluando">Solo estoy evaluando opciones</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Qué opción de compra prefieres?</span><select name="compra" required><option value="">Selecciona una opción</option><option value="contado">De contado</option><option value="msi">A meses sin intereses</option><option value="opciones">Me gustaría conocer las opciones</option></select></label>
     <button class="btn btn-p p2-btn" type="submit">Recibir mi cotización</button>
     <p class="p2-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Sin compromiso de compra</p>
-    <button class="paso2-skip" type="button" data-skip>Omitir este paso</button>
+    <p class="ferr" data-ferr2 role="alert" hidden></p>
   </form>
   <div class="fok" data-fok hidden tabindex="-1">
     <div class="fok-i" aria-hidden="true">✓</div>
@@ -3322,6 +3369,22 @@
   function link(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);}
   function track(ev,p){try{if(window.gtag)gtag('event',ev,p||{});if(window.fbq)fbq('track',ev==='generate_lead'?'Lead':'Contact');}catch(e){}}
   var root=document;
+  // validación común de formularios: evita datos basura (teléfonos falsos, nombres de prueba, correos temporales)
+  function telDig(v){var d=String(v).replace(/\D/g,'');if(d.length===13&&d.indexOf('521')===0)d=d.slice(3);else if(d.length===12&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
+  function telFmt(d){return d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;}
+  function telOk(d){
+    if(!/^[2-9]\d{9}$/.test(d))return false;
+    if(/(\d)\1{5}/.test(d))return false;
+    if(/^(\d\d)\1{4}$/.test(d)||/^(\d{5})\1$/.test(d)||new Set(d.split('')).size<4)return false;
+    var up='01234567890123',dn='98765432109876';for(var i=0;i<=3;i++){var c=d.substr(i,7);if(up.indexOf(c)>-1||dn.indexOf(c)>-1)return false;}
+    return true;}
+  var JUNK=/^(test|prueba|asdf|qwer|xxx|aaa|abc|na|no|nada|ninguno|hola|demo)/i;
+  function nameOk(v){v=v.trim();var w=v.split(/\s+/).filter(function(x){return x.replace(/[^a-záéíóúüñ]/gi,'').length>=2;});
+    return /^[a-záéíóúüñ.'\- ]{5,}$/i.test(v)&&w.length>=2&&!/(.)\1\1/i.test(v)&&!JUNK.test(v);}
+  var TMP=/@(mailinator|yopmail|guerrillamail|sharklasers|10minutemail|tempmail|temp-mail|trashmail|getnada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|emailondeck|example|test)\./i;
+  function mailOk(v){v=v.trim();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)&&!TMP.test(v)&&!/^(test|prueba|asdf|qwer|xxx|aaa|abc|correo|email|mail)@/i.test(v);}
+  function txtOk(v,n){v=v.trim();return v.length>=n&&/[a-záéíóúüñ]{2,}/i.test(v)&&!/(.)\1{3}/.test(v);}
+  var ERR={nombre:'Escribe tu nombre y apellido reales.',empresa:'Escribe el nombre de tu empresa.',whatsapp:'Revisa tu número: escribe tus 10 dígitos reales de celular o teléfono.',correo:'Escribe un correo válido (no temporales).',estado:'Elige tu estado.',producto:'Elige el producto.',tipo_sol:'Elige el tipo de solicitud.',mensaje:'Describe el problema (mínimo 15 caracteres).'};
   root.querySelectorAll('.wa').forEach(function(a){
     a.href=link(a.getAttribute('data-msg')||'Hola ProTech');a.target='_blank';a.rel='noopener';
     a.addEventListener('click',function(){track('whatsapp_click',{label:a.getAttribute('data-msg')});});
@@ -3618,17 +3681,14 @@
     var q=new URLSearchParams(location.search),UTM=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'],saved={};
     try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');if(!saved.t||Date.now()-saved.t>30*864e5)saved={};}catch(e){saved={};}
     if(UTM.some(function(k){return q.get(k);})){saved={t:Date.now()};UTM.forEach(function(k){if(q.get(k))saved[k]=q.get(k).slice(0,200);});try{localStorage.setItem('pt_utm',JSON.stringify(saved));}catch(e){}}
-    function telDigits(v){var d=String(v).replace(/\D/g,'');if(d.length>10&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
-    function telFmt(d){return d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;}
-    function telOk(d){return /^[2-9]\d{9}$/.test(d)&&!/^(\d)\1{9}$/.test(d)&&d!=='1234567890'&&!/^(\d{2})\1{4}$/.test(d);}
-    var MSG={nombre:'Escribe tu nombre.',whatsapp:'Escribe un WhatsApp válido de 10 dígitos.',correo:'Escribe un correo válido.',producto:'Elige qué te interesa.',estado:'Elige tu estado.',licencias:'Elige cuántas licencias necesitas.',captcha:'Confirma que no eres un robot.'};
+    var MSG={nombre:ERR.nombre,empresa:ERR.empresa,whatsapp:ERR.whatsapp,correo:ERR.correo,producto:'Elige qué te interesa.',estado:'Elige tu estado.',licencias:'Elige cuántas licencias necesitas.',captcha:'Confirma que no eres un robot.'};
     var tsLoaded=false;
     forms.forEach(function(form){
       var wrap=form.closest('[data-lead-wrap]'),p2=wrap.querySelector('[data-paso2]'),ok=wrap.querySelector('[data-fok]'),err=form.querySelector('[data-ferr]');
       var demo=!form.getAttribute('action');
       UTM.forEach(function(k){if(form[k])form[k].value=saved[k]||'';});
       form.t0.value=String(Date.now());
-      form.whatsapp.addEventListener('input',function(){form.whatsapp.value=telFmt(telDigits(form.whatsapp.value));});
+      form.whatsapp.addEventListener('input',function(){form.whatsapp.value=telFmt(telDig(form.whatsapp.value));});
       var ts=form.querySelector('[data-ts]'),tsKey=ts&&ts.getAttribute('data-sitekey');
       if(tsKey){var draw=function(){window.turnstile.render(ts,{sitekey:tsKey,language:'es',theme:'light'});};
         if(window.turnstile)draw();else{(window.ptTsQ=window.ptTsQ||[]).push(draw);if(!tsLoaded){tsLoaded=true;window.ptTs=function(){window.ptTsQ.forEach(function(f){f();});};var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ptTs&render=explicit';sc.async=true;document.head.appendChild(sc);}}}
@@ -3643,9 +3703,10 @@
       [].forEach.call(form.querySelectorAll('input,select'),function(i){i.addEventListener('change',function(){i.removeAttribute('aria-invalid');if(i.name==='licencias')form.querySelector('.chips').classList.remove('bad');});});
       form.addEventListener('submit',function(e){
         e.preventDefault();err.hidden=true;var bad=[];
-        if(form.nombre.value.trim().length<3)bad.push('nombre');
-        if(!telOk(telDigits(form.whatsapp.value)))bad.push('whatsapp');
-        if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.correo.value.trim()))bad.push('correo');
+        if(!nameOk(form.nombre.value))bad.push('nombre');
+        if(!txtOk(form.empresa.value,2))bad.push('empresa');
+        if(!telOk(telDig(form.whatsapp.value)))bad.push('whatsapp');
+        if(!mailOk(form.correo.value))bad.push('correo');
         if(!form.producto.value)bad.push('producto');
         if(!form.estado.value)bad.push('estado');
         if(!form.querySelector('[name=licencias]:checked'))bad.push('licencias');
@@ -3670,9 +3731,9 @@
           err.innerHTML='No pudimos enviar tus datos. Escríbenos por <a href="'+link('Hola ProTech, quiero una cotización.')+'" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.';err.hidden=false;
         });
       });
-      p2.querySelector('[data-skip]').addEventListener('click',function(){track('paso2',{accion:'omitir'});showOk();});
       p2.addEventListener('submit',function(e){
-        e.preventDefault();var fd=new FormData(p2);fd.append('paso','2');fd.append('ref',p2.dataset.ref||'');fd.append('sig',p2.dataset.sig||'');
+        e.preventDefault();var e2=p2.querySelector('[data-ferr2]'),miss=[].filter.call(p2.querySelectorAll('select'),function(s){s.toggleAttribute('aria-invalid',!s.value);return !s.value;});
+        if(miss.length){miss[0].focus();e2.textContent='Responde las 4 preguntas para preparar tu cotización.';e2.hidden=false;return;}e2.hidden=true;var fd=new FormData(p2);fd.append('paso','2');fd.append('ref',p2.dataset.ref||'');fd.append('sig',p2.dataset.sig||'');
         var b=p2.querySelector('button[type="submit"]');b.disabled=true;b.textContent='Enviando…';
         track('paso2',{accion:'enviar'});post(fd).catch(function(){}).then(showOk);
       });
@@ -3697,7 +3758,7 @@
   // franja de asesoría del pie: se oculta donde ya hay formulario de cotización; mide la industria elegida
   (function(){var band=root.querySelector('.band-cta');if(!band)return;
     band.querySelectorAll('[data-ind]').forEach(function(a){a.addEventListener('click',function(){track('cta_industria',{industria:a.getAttribute('data-ind')});});});
-    function upd(){var on=[].some.call(root.querySelectorAll('[data-lead-wrap]'),function(w){return w.offsetParent!==null;});band.classList.toggle('bc-off',on);}
+    function upd(){var on=[].some.call(root.querySelectorAll('[data-lead-wrap],[data-no-band]'),function(w){return w.offsetParent!==null;});band.classList.toggle('bc-off',on);}
     setTimeout(upd,0);addEventListener('load',upd);addEventListener('hashchange',function(){setTimeout(upd,30);});})();
   // centro de descargas: datos antes de descargar (se recuerdan en este navegador) -> lead en Odoo -> enlace
   (function(){
@@ -3707,8 +3768,7 @@
     sec.querySelectorAll('.dlc-seg button').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});});});
     var q=new URLSearchParams(location.search),saved={};try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');}catch(e){}
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(f[k])f[k].value=q.get(k)||saved[k]||'';});
-    function telD(v){var d=String(v).replace(/\D/g,'');if(d.length>10&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
-    f.whatsapp.addEventListener('input',function(){var d=telD(f.whatsapp.value);f.whatsapp.value=d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;});
+    f.whatsapp.addEventListener('input',function(){f.whatsapp.value=telFmt(telDig(f.whatsapp.value));});
     function known(){try{return !!localStorage.getItem(KEY);}catch(e){return false;}}
     function showOk(){var url=(cfg.links||{})[cur]||'',name=(cfg.names||{})[cur]||'';
       f.hidden=true;ok.hidden=false;m.querySelector('[data-dlm-p2]').textContent=name;
@@ -3727,9 +3787,11 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
     f.addEventListener('submit',function(e){
       e.preventDefault();err.hidden=true;var bad=[];
-      if(f.nombre.value.trim().length<3)bad.push(['nombre','Escribe tu nombre.']);
-      if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.correo.value.trim()))bad.push(['correo','Escribe un correo válido.']);
-      var d=telD(f.whatsapp.value);if(!/^[2-9]\d{9}$/.test(d)||/^(\d)\1{9}$/.test(d))bad.push(['whatsapp','Escribe un WhatsApp válido de 10 dígitos.']);
+      if(!nameOk(f.nombre.value))bad.push(['nombre',ERR.nombre]);
+      if(!mailOk(f.correo.value))bad.push(['correo',ERR.correo]);
+      if(!telOk(telDig(f.whatsapp.value)))bad.push(['whatsapp',ERR.whatsapp]);
+      if(!f.estado.value)bad.push(['estado',ERR.estado]);
+      if(!txtOk(f.empresa.value,2))bad.push(['empresa',ERR.empresa]);
       f.querySelectorAll('input,select').forEach(function(i){i.removeAttribute('aria-invalid');});
       if(bad.length){bad.forEach(function(b){f[b[0]].setAttribute('aria-invalid','true');});f[bad[0][0]].focus();err.innerHTML=bad.map(function(b){return b[1];}).join('<br>');err.hidden=false;return;}
       var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Preparando tu descarga…';
@@ -3739,6 +3801,30 @@
        .then(function(){btn.disabled=false;btn.textContent='Descargar ahora';});
     });
   })();
+  // soporte técnico (clientes): soporte.php -> correo a soporte@protechmexico.com
+  root.querySelectorAll('form[data-sup]').forEach(function(f){
+    var card=f.parentNode,ok=card.querySelector('[data-sup-ok]'),err=f.querySelector('[data-ferr]'),demo=!f.getAttribute('action');
+    f.t0.value=String(Date.now());
+    f.whatsapp.addEventListener('input',function(){f.whatsapp.value=telFmt(telDig(f.whatsapp.value));});
+    f.querySelectorAll('input,select,textarea').forEach(function(i){i.addEventListener('change',function(){i.removeAttribute('aria-invalid');});});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();err.hidden=true;var bad=[];
+      if(!nameOk(f.nombre.value))bad.push('nombre');
+      if(!txtOk(f.empresa.value,2))bad.push('empresa');
+      if(!mailOk(f.correo.value))bad.push('correo');
+      if(!telOk(telDig(f.whatsapp.value)))bad.push('whatsapp');
+      if(!f.producto.value)bad.push('producto');
+      if(!f.tipo_sol.value)bad.push('tipo_sol');
+      if(!txtOk(f.mensaje.value,15))bad.push('mensaje');
+      if(bad.length){bad.forEach(function(n){f[n].setAttribute('aria-invalid','true');});f[bad[0]].focus();err.innerHTML=bad.map(function(n){return ERR[n];}).join('<br>');err.hidden=false;return;}
+      var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+      var p=demo?new Promise(function(r){setTimeout(function(){r({ok:true,folio:'PT-DEMO'});},500);}):fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false};});});
+      p.then(function(res){if(!res.ok)throw 0;track('soporte_solicitud',{producto:f.producto.value,tipo:f.tipo_sol.value});
+        var fo=ok.querySelector('[data-sup-fol]');if(res.folio){fo.textContent='Folio: '+res.folio;fo.hidden=false;}
+        f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});var t=card.getBoundingClientRect().top;if(t<70||t>innerHeight*.6)card.scrollIntoView({behavior:'smooth',block:'start'});})
+       .catch(function(){btn.disabled=false;btn.textContent='Enviar solicitud';err.innerHTML='No pudimos enviar tu solicitud. Llámanos al <a href="tel:+524429494873">442 949 4873</a> o escribe a <a href="mailto:soporte@protechmexico.com">soporte@protechmexico.com</a>.';err.hidden=false;});
+    });
+  });
   // ===== cotizador de licencias =====
   function money(n){return '$'+Math.round(n).toLocaleString('es-MX');}
   document.querySelectorAll('.pt .cz').forEach(function(cz){

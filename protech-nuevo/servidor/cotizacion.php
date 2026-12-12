@@ -76,11 +76,11 @@ $ESTADOS = ['AGU' => 'Aguascalientes', 'BCN' => 'Baja California', 'BCS' => 'Baj
     'SIN' => 'Sinaloa', 'SON' => 'Sonora', 'TAB' => 'Tabasco', 'TAM' => 'Tamaulipas', 'TLA' => 'Tlaxcala', 'VER' => 'Veracruz', 'YUC' => 'Yucatán', 'ZAC' => 'Zacatecas'];
 $L['estado_nombre'] = $ESTADOS[$L['estado']] ?? '';
 if ($L['estado_nombre'] === '') $L['estado'] = '';
-$digits = preg_replace('/\D/', '', $L['whatsapp']);
-if (strlen($digits) === 12 && strpos($digits, '52') === 0) $digits = substr($digits, 2);
-$telOk = preg_match('/^[2-9]\d{9}$/', $digits) && !preg_match('/^(\d)\1{9}$/', $digits) && $digits !== '1234567890';
-if (mb_strlen($L['nombre']) < 3 || !$telOk
-    || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL)
+require __DIR__ . '/validar.php';
+$digits = pt_tel_digitos($L['whatsapp']);
+$telOk = pt_tel_ok($digits);
+if (!pt_nombre_ok($L['nombre']) || !$telOk || !pt_correo_ok($L['correo'])
+    || mb_strlen($L['empresa']) < 2 || $L['estado'] === ''
     || ($L['tipo'] !== 'descarga' && !in_array($L['licencias'], ['1', '2-5', '6+'], true))) {
     http_response_code(422); out(false, 'invalid');
 }

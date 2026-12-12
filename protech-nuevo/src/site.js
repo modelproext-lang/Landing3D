@@ -3,6 +3,22 @@
   function link(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);}
   function track(ev,p){try{if(window.gtag)gtag('event',ev,p||{});if(window.fbq)fbq('track',ev==='generate_lead'?'Lead':'Contact');}catch(e){}}
   var root=document;
+  // validación común de formularios: evita datos basura (teléfonos falsos, nombres de prueba, correos temporales)
+  function telDig(v){var d=String(v).replace(/\D/g,'');if(d.length===13&&d.indexOf('521')===0)d=d.slice(3);else if(d.length===12&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
+  function telFmt(d){return d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;}
+  function telOk(d){
+    if(!/^[2-9]\d{9}$/.test(d))return false;
+    if(/(\d)\1{5}/.test(d))return false;
+    if(/^(\d\d)\1{4}$/.test(d)||/^(\d{5})\1$/.test(d)||new Set(d.split('')).size<4)return false;
+    var up='01234567890123',dn='98765432109876';for(var i=0;i<=3;i++){var c=d.substr(i,7);if(up.indexOf(c)>-1||dn.indexOf(c)>-1)return false;}
+    return true;}
+  var JUNK=/^(test|prueba|asdf|qwer|xxx|aaa|abc|na|no|nada|ninguno|hola|demo)/i;
+  function nameOk(v){v=v.trim();var w=v.split(/\s+/).filter(function(x){return x.replace(/[^a-záéíóúüñ]/gi,'').length>=2;});
+    return /^[a-záéíóúüñ.'\- ]{5,}$/i.test(v)&&w.length>=2&&!/(.)\1\1/i.test(v)&&!JUNK.test(v);}
+  var TMP=/@(mailinator|yopmail|guerrillamail|sharklasers|10minutemail|tempmail|temp-mail|trashmail|getnada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|emailondeck|example|test)\./i;
+  function mailOk(v){v=v.trim();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)&&!TMP.test(v)&&!/^(test|prueba|asdf|qwer|xxx|aaa|abc|correo|email|mail)@/i.test(v);}
+  function txtOk(v,n){v=v.trim();return v.length>=n&&/[a-záéíóúüñ]{2,}/i.test(v)&&!/(.)\1{3}/.test(v);}
+  var ERR={nombre:'Escribe tu nombre y apellido reales.',empresa:'Escribe el nombre de tu empresa.',whatsapp:'Revisa tu número: escribe tus 10 dígitos reales de celular o teléfono.',correo:'Escribe un correo válido (no temporales).',estado:'Elige tu estado.',producto:'Elige el producto.',tipo_sol:'Elige el tipo de solicitud.',mensaje:'Describe el problema (mínimo 15 caracteres).'};
   root.querySelectorAll('.wa').forEach(function(a){
     a.href=link(a.getAttribute('data-msg')||'Hola ProTech');a.target='_blank';a.rel='noopener';
     a.addEventListener('click',function(){track('whatsapp_click',{label:a.getAttribute('data-msg')});});
@@ -299,17 +315,14 @@
     var q=new URLSearchParams(location.search),UTM=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'],saved={};
     try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');if(!saved.t||Date.now()-saved.t>30*864e5)saved={};}catch(e){saved={};}
     if(UTM.some(function(k){return q.get(k);})){saved={t:Date.now()};UTM.forEach(function(k){if(q.get(k))saved[k]=q.get(k).slice(0,200);});try{localStorage.setItem('pt_utm',JSON.stringify(saved));}catch(e){}}
-    function telDigits(v){var d=String(v).replace(/\D/g,'');if(d.length>10&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
-    function telFmt(d){return d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;}
-    function telOk(d){return /^[2-9]\d{9}$/.test(d)&&!/^(\d)\1{9}$/.test(d)&&d!=='1234567890'&&!/^(\d{2})\1{4}$/.test(d);}
-    var MSG={nombre:'Escribe tu nombre.',whatsapp:'Escribe un WhatsApp válido de 10 dígitos.',correo:'Escribe un correo válido.',producto:'Elige qué te interesa.',estado:'Elige tu estado.',licencias:'Elige cuántas licencias necesitas.',captcha:'Confirma que no eres un robot.'};
+    var MSG={nombre:ERR.nombre,empresa:ERR.empresa,whatsapp:ERR.whatsapp,correo:ERR.correo,producto:'Elige qué te interesa.',estado:'Elige tu estado.',licencias:'Elige cuántas licencias necesitas.',captcha:'Confirma que no eres un robot.'};
     var tsLoaded=false;
     forms.forEach(function(form){
       var wrap=form.closest('[data-lead-wrap]'),p2=wrap.querySelector('[data-paso2]'),ok=wrap.querySelector('[data-fok]'),err=form.querySelector('[data-ferr]');
       var demo=!form.getAttribute('action');
       UTM.forEach(function(k){if(form[k])form[k].value=saved[k]||'';});
       form.t0.value=String(Date.now());
-      form.whatsapp.addEventListener('input',function(){form.whatsapp.value=telFmt(telDigits(form.whatsapp.value));});
+      form.whatsapp.addEventListener('input',function(){form.whatsapp.value=telFmt(telDig(form.whatsapp.value));});
       var ts=form.querySelector('[data-ts]'),tsKey=ts&&ts.getAttribute('data-sitekey');
       if(tsKey){var draw=function(){window.turnstile.render(ts,{sitekey:tsKey,language:'es',theme:'light'});};
         if(window.turnstile)draw();else{(window.ptTsQ=window.ptTsQ||[]).push(draw);if(!tsLoaded){tsLoaded=true;window.ptTs=function(){window.ptTsQ.forEach(function(f){f();});};var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ptTs&render=explicit';sc.async=true;document.head.appendChild(sc);}}}
@@ -324,9 +337,10 @@
       [].forEach.call(form.querySelectorAll('input,select'),function(i){i.addEventListener('change',function(){i.removeAttribute('aria-invalid');if(i.name==='licencias')form.querySelector('.chips').classList.remove('bad');});});
       form.addEventListener('submit',function(e){
         e.preventDefault();err.hidden=true;var bad=[];
-        if(form.nombre.value.trim().length<3)bad.push('nombre');
-        if(!telOk(telDigits(form.whatsapp.value)))bad.push('whatsapp');
-        if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.correo.value.trim()))bad.push('correo');
+        if(!nameOk(form.nombre.value))bad.push('nombre');
+        if(!txtOk(form.empresa.value,2))bad.push('empresa');
+        if(!telOk(telDig(form.whatsapp.value)))bad.push('whatsapp');
+        if(!mailOk(form.correo.value))bad.push('correo');
         if(!form.producto.value)bad.push('producto');
         if(!form.estado.value)bad.push('estado');
         if(!form.querySelector('[name=licencias]:checked'))bad.push('licencias');
@@ -351,9 +365,9 @@
           err.innerHTML='No pudimos enviar tus datos. Escríbenos por <a href="'+link('Hola ProTech, quiero una cotización.')+'" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.';err.hidden=false;
         });
       });
-      p2.querySelector('[data-skip]').addEventListener('click',function(){track('paso2',{accion:'omitir'});showOk();});
       p2.addEventListener('submit',function(e){
-        e.preventDefault();var fd=new FormData(p2);fd.append('paso','2');fd.append('ref',p2.dataset.ref||'');fd.append('sig',p2.dataset.sig||'');
+        e.preventDefault();var e2=p2.querySelector('[data-ferr2]'),miss=[].filter.call(p2.querySelectorAll('select'),function(s){s.toggleAttribute('aria-invalid',!s.value);return !s.value;});
+        if(miss.length){miss[0].focus();e2.textContent='Responde las 4 preguntas para preparar tu cotización.';e2.hidden=false;return;}e2.hidden=true;var fd=new FormData(p2);fd.append('paso','2');fd.append('ref',p2.dataset.ref||'');fd.append('sig',p2.dataset.sig||'');
         var b=p2.querySelector('button[type="submit"]');b.disabled=true;b.textContent='Enviando…';
         track('paso2',{accion:'enviar'});post(fd).catch(function(){}).then(showOk);
       });
@@ -378,7 +392,7 @@
   // franja de asesoría del pie: se oculta donde ya hay formulario de cotización; mide la industria elegida
   (function(){var band=root.querySelector('.band-cta');if(!band)return;
     band.querySelectorAll('[data-ind]').forEach(function(a){a.addEventListener('click',function(){track('cta_industria',{industria:a.getAttribute('data-ind')});});});
-    function upd(){var on=[].some.call(root.querySelectorAll('[data-lead-wrap]'),function(w){return w.offsetParent!==null;});band.classList.toggle('bc-off',on);}
+    function upd(){var on=[].some.call(root.querySelectorAll('[data-lead-wrap],[data-no-band]'),function(w){return w.offsetParent!==null;});band.classList.toggle('bc-off',on);}
     setTimeout(upd,0);addEventListener('load',upd);addEventListener('hashchange',function(){setTimeout(upd,30);});})();
   // centro de descargas: datos antes de descargar (se recuerdan en este navegador) -> lead en Odoo -> enlace
   (function(){
@@ -388,8 +402,7 @@
     sec.querySelectorAll('.dlc-seg button').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});});});
     var q=new URLSearchParams(location.search),saved={};try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');}catch(e){}
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(f[k])f[k].value=q.get(k)||saved[k]||'';});
-    function telD(v){var d=String(v).replace(/\D/g,'');if(d.length>10&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
-    f.whatsapp.addEventListener('input',function(){var d=telD(f.whatsapp.value);f.whatsapp.value=d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;});
+    f.whatsapp.addEventListener('input',function(){f.whatsapp.value=telFmt(telDig(f.whatsapp.value));});
     function known(){try{return !!localStorage.getItem(KEY);}catch(e){return false;}}
     function showOk(){var url=(cfg.links||{})[cur]||'',name=(cfg.names||{})[cur]||'';
       f.hidden=true;ok.hidden=false;m.querySelector('[data-dlm-p2]').textContent=name;
@@ -408,9 +421,11 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
     f.addEventListener('submit',function(e){
       e.preventDefault();err.hidden=true;var bad=[];
-      if(f.nombre.value.trim().length<3)bad.push(['nombre','Escribe tu nombre.']);
-      if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.correo.value.trim()))bad.push(['correo','Escribe un correo válido.']);
-      var d=telD(f.whatsapp.value);if(!/^[2-9]\d{9}$/.test(d)||/^(\d)\1{9}$/.test(d))bad.push(['whatsapp','Escribe un WhatsApp válido de 10 dígitos.']);
+      if(!nameOk(f.nombre.value))bad.push(['nombre',ERR.nombre]);
+      if(!mailOk(f.correo.value))bad.push(['correo',ERR.correo]);
+      if(!telOk(telDig(f.whatsapp.value)))bad.push(['whatsapp',ERR.whatsapp]);
+      if(!f.estado.value)bad.push(['estado',ERR.estado]);
+      if(!txtOk(f.empresa.value,2))bad.push(['empresa',ERR.empresa]);
       f.querySelectorAll('input,select').forEach(function(i){i.removeAttribute('aria-invalid');});
       if(bad.length){bad.forEach(function(b){f[b[0]].setAttribute('aria-invalid','true');});f[bad[0][0]].focus();err.innerHTML=bad.map(function(b){return b[1];}).join('<br>');err.hidden=false;return;}
       var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Preparando tu descarga…';
@@ -420,6 +435,30 @@
        .then(function(){btn.disabled=false;btn.textContent='Descargar ahora';});
     });
   })();
+  // soporte técnico (clientes): soporte.php -> correo a soporte@protechmexico.com
+  root.querySelectorAll('form[data-sup]').forEach(function(f){
+    var card=f.parentNode,ok=card.querySelector('[data-sup-ok]'),err=f.querySelector('[data-ferr]'),demo=!f.getAttribute('action');
+    f.t0.value=String(Date.now());
+    f.whatsapp.addEventListener('input',function(){f.whatsapp.value=telFmt(telDig(f.whatsapp.value));});
+    f.querySelectorAll('input,select,textarea').forEach(function(i){i.addEventListener('change',function(){i.removeAttribute('aria-invalid');});});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();err.hidden=true;var bad=[];
+      if(!nameOk(f.nombre.value))bad.push('nombre');
+      if(!txtOk(f.empresa.value,2))bad.push('empresa');
+      if(!mailOk(f.correo.value))bad.push('correo');
+      if(!telOk(telDig(f.whatsapp.value)))bad.push('whatsapp');
+      if(!f.producto.value)bad.push('producto');
+      if(!f.tipo_sol.value)bad.push('tipo_sol');
+      if(!txtOk(f.mensaje.value,15))bad.push('mensaje');
+      if(bad.length){bad.forEach(function(n){f[n].setAttribute('aria-invalid','true');});f[bad[0]].focus();err.innerHTML=bad.map(function(n){return ERR[n];}).join('<br>');err.hidden=false;return;}
+      var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+      var p=demo?new Promise(function(r){setTimeout(function(){r({ok:true,folio:'PT-DEMO'});},500);}):fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false};});});
+      p.then(function(res){if(!res.ok)throw 0;track('soporte_solicitud',{producto:f.producto.value,tipo:f.tipo_sol.value});
+        var fo=ok.querySelector('[data-sup-fol]');if(res.folio){fo.textContent='Folio: '+res.folio;fo.hidden=false;}
+        f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});var t=card.getBoundingClientRect().top;if(t<70||t>innerHeight*.6)card.scrollIntoView({behavior:'smooth',block:'start'});})
+       .catch(function(){btn.disabled=false;btn.textContent='Enviar solicitud';err.innerHTML='No pudimos enviar tu solicitud. Llámanos al <a href="tel:+524429494873">442 949 4873</a> o escribe a <a href="mailto:soporte@protechmexico.com">soporte@protechmexico.com</a>.';err.hidden=false;});
+    });
+  });
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){
