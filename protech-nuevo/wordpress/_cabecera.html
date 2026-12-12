@@ -1830,6 +1830,10 @@
 @media(prefers-reduced-motion:reduce){.pt .about-aw,.pt .about-shine,.pt .about-swirl{animation:none}}
 .pt .about-shine{background-image:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.75) 49%,rgba(200,235,255,.5) 51%,transparent 56%);background-size:300% 100%}
 @keyframes awShine{0%{background-position:120% 0}40%,100%{background-position:-20% 0}}
+/* espiral: sin giro, solo un leve vaivén */
+.pt .about-swirl{animation:awSway 9s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes awSway{0%,100%{transform:translateY(-8%)}50%{transform:translateY(-10%) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.pt .about-swirl{animation:none}}
 </style>
 <div class="pt"><header class="nav"><div class="w">
   <a class="brand" href="/"><img src="/wp-content/uploads/protech/logo-protech.svg" alt="ProTech México" width="145" height="30"></a>
