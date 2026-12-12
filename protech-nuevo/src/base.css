@@ -1503,3 +1503,24 @@
 @media(min-width:961px){.pt .vd-list{gap:8px}.pt .vd-it{grid-template-columns:128px minmax(0,1fr);padding:8px;gap:12px}.pt .vd-tx small{font-size:11px;margin-bottom:2px}.pt .vd-tx b{font-size:14px}.pt .vd-yt{margin-top:8px;padding:11px}}
 .pt .vd-open{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--b)}
 .pt .vd-open:hover{text-decoration:underline}
+
+/* franja "¿No sabes qué licencia te conviene?": selector por industria */
+.pt .band-cta{padding:clamp(40px,5vw,56px) 0}
+.pt .bc-g{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pt .bc-t h2{margin-bottom:8px}
+.pt .bc-t p{margin:0 0 14px;color:var(--t)}
+.pt .bc-tel{font-size:14px;color:var(--m)}
+.pt .bc-tel b{color:var(--n);font-weight:600}
+.pt .bc-tel:hover b{color:var(--b)}
+.pt .bc-os{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt .bc-o{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--n);font-weight:600;font-size:15px;line-height:1.3;transition:border-color .2s,box-shadow .2s,transform .2s}
+.pt .bc-o:hover{border-color:var(--b);box-shadow:0 12px 26px -16px rgba(10,106,201,.5);transform:translateY(-2px)}
+.pt .bc-o:focus-visible{outline:3px solid #9fd2ff;outline-offset:2px}
+.pt .bc-i{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#eaf4ff;color:var(--bd);transition:background .2s,color .2s}
+.pt .bc-i svg{width:21px;height:21px}
+.pt .bc-o:hover .bc-i{background:var(--b);color:#fff}
+.pt .bc-o i{margin-left:auto;font-style:normal;color:var(--b);opacity:.5;transition:opacity .2s,transform .2s}
+.pt .bc-o:hover i{opacity:1;transform:translateX(3px)}
+.pt .band-cta.bc-off{display:none}
+@media(max-width:900px){.pt .bc-g{grid-template-columns:1fr}}
+@media(max-width:520px){.pt .bc-os{grid-template-columns:1fr}}

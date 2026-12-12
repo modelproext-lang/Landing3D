@@ -375,6 +375,11 @@
       if(innerWidth<=960){var t=pl.getBoundingClientRect().top;if(t<70||t>innerHeight*.5)pl.scrollIntoView({behavior:'smooth',block:'center'});}
     });});
   });
+  // franja de asesoría del pie: se oculta donde ya hay formulario de cotización; mide la industria elegida
+  (function(){var band=root.querySelector('.band-cta');if(!band)return;
+    band.querySelectorAll('[data-ind]').forEach(function(a){a.addEventListener('click',function(){track('cta_industria',{industria:a.getAttribute('data-ind')});});});
+    function upd(){var on=[].some.call(root.querySelectorAll('[data-lead-wrap]'),function(w){return w.offsetParent!==null;});band.classList.toggle('bc-off',on);}
+    setTimeout(upd,0);addEventListener('load',upd);addEventListener('hashchange',function(){setTimeout(upd,30);});})();
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){
