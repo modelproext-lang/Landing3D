@@ -90,3 +90,24 @@
 @media(max-width:900px){.pt .mc-g{grid-template-columns:1fr}.pt .mc-c{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:start}.pt .mc-i{grid-row:span 2;margin:0}.pt .mc-n{display:none}}
 @media(max-width:560px){.pt .mc{width:calc(100% - 24px)}.pt .mc-in{padding:40px 20px}}
 @media(prefers-reduced-motion:reduce){.pt .mc-c,.pt .mc-i{transition:none}.pt .mc-c:hover{transform:none}}
+/* misión v2: colores base del sitio (claro + azul ProTech) y más compacta */
+.pt .mc-in{padding:clamp(32px,4vw,52px) clamp(20px,4vw,52px);background:radial-gradient(50% 70% at 100% 0%,rgba(26,163,255,.14),transparent 70%),linear-gradient(160deg,#f2f8ff,#e6f2fd);border:1px solid #d4e6f8;color:var(--t);border-radius:clamp(20px,2vw,28px)}
+.pt .mc-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px clamp(24px,4vw,56px);align-items:end}
+.pt .mc-head .eb{grid-column:1/-1;color:var(--g1);margin-bottom:0}
+.pt .mc-head .eb:before{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.pt .mc-head h2{font-size:clamp(26px,2.6vw,36px);margin:0;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,#0b1b33 0%,#0b1b33 30%,#0a6ac9 75%,#0096ff 100%);-webkit-background-clip:text;background-clip:text;width:fit-content}
+.pt .mc-head h2 span{-webkit-text-fill-color:transparent;color:transparent}
+.pt .mc-head p{font-size:16px;color:var(--t);max-width:none}
+.pt .mc-g{margin-top:clamp(24px,3vw,36px);gap:14px}
+.pt .mc-c{padding:22px 22px 24px;border-radius:18px;background:#fff!important;border:1px solid #dbe9f8;box-shadow:0 8px 22px rgba(10,106,201,.06)}
+.pt .mc-c:hover{background:#fff!important;border-color:#9fd2ff;box-shadow:0 16px 32px rgba(10,106,201,.12)}
+.pt .mc-i{width:44px;height:44px;margin-bottom:16px;border:0;background:#eaf4ff;color:var(--g1)}
+.pt .mc-i svg{width:22px;height:22px}
+.pt .mc-c:hover .mc-i{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.pt .mc-n{top:22px;right:22px;color:#9fb4cf}
+.pt .mc-c h3{color:var(--n);font-size:18px}
+.pt .mc-c p{color:var(--m);font-size:14.5px}
+.pt .mc-foot{margin-top:22px;color:var(--m);font-size:13.5px}
+.pt .mc-foot span{background:linear-gradient(90deg,var(--g1),var(--g2))}
+@media(max-width:900px){.pt .mc-head{grid-template-columns:1fr}.pt .mc-i{margin:0}}
+.pt .mc-head h2 span{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text}

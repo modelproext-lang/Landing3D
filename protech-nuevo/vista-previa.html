@@ -1864,6 +1864,27 @@
 @media(max-width:900px){.pt .mc-g{grid-template-columns:1fr}.pt .mc-c{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:start}.pt .mc-i{grid-row:span 2;margin:0}.pt .mc-n{display:none}}
 @media(max-width:560px){.pt .mc{width:calc(100% - 24px)}.pt .mc-in{padding:40px 20px}}
 @media(prefers-reduced-motion:reduce){.pt .mc-c,.pt .mc-i{transition:none}.pt .mc-c:hover{transform:none}}
+/* misión v2: colores base del sitio (claro + azul ProTech) y más compacta */
+.pt .mc-in{padding:clamp(32px,4vw,52px) clamp(20px,4vw,52px);background:radial-gradient(50% 70% at 100% 0%,rgba(26,163,255,.14),transparent 70%),linear-gradient(160deg,#f2f8ff,#e6f2fd);border:1px solid #d4e6f8;color:var(--t);border-radius:clamp(20px,2vw,28px)}
+.pt .mc-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px clamp(24px,4vw,56px);align-items:end}
+.pt .mc-head .eb{grid-column:1/-1;color:var(--g1);margin-bottom:0}
+.pt .mc-head .eb:before{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.pt .mc-head h2{font-size:clamp(26px,2.6vw,36px);margin:0;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,#0b1b33 0%,#0b1b33 30%,#0a6ac9 75%,#0096ff 100%);-webkit-background-clip:text;background-clip:text;width:fit-content}
+.pt .mc-head h2 span{-webkit-text-fill-color:transparent;color:transparent}
+.pt .mc-head p{font-size:16px;color:var(--t);max-width:none}
+.pt .mc-g{margin-top:clamp(24px,3vw,36px);gap:14px}
+.pt .mc-c{padding:22px 22px 24px;border-radius:18px;background:#fff!important;border:1px solid #dbe9f8;box-shadow:0 8px 22px rgba(10,106,201,.06)}
+.pt .mc-c:hover{background:#fff!important;border-color:#9fd2ff;box-shadow:0 16px 32px rgba(10,106,201,.12)}
+.pt .mc-i{width:44px;height:44px;margin-bottom:16px;border:0;background:#eaf4ff;color:var(--g1)}
+.pt .mc-i svg{width:22px;height:22px}
+.pt .mc-c:hover .mc-i{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.pt .mc-n{top:22px;right:22px;color:#9fb4cf}
+.pt .mc-c h3{color:var(--n);font-size:18px}
+.pt .mc-c p{color:var(--m);font-size:14.5px}
+.pt .mc-foot{margin-top:22px;color:var(--m);font-size:13.5px}
+.pt .mc-foot span{background:linear-gradient(90deg,var(--g1),var(--g2))}
+@media(max-width:900px){.pt .mc-head{grid-template-columns:1fr}.pt .mc-i{margin:0}}
+.pt .mc-head h2 span{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text}
 </style>
 <div class="pt"><header class="nav"><div class="w">
   <a class="brand" href="#inicio"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iX+WbvuWxgl8yIiBkYXRhLW5hbWU9IuWbvuWxgiAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTkuMzcgMzMuMDMiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICMzMzM7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogIzAwOTZmZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9Il/lm77lsYJfMS0yIiBkYXRhLW5hbWU9IuWbvuWxgiAxIj4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01NC42Niw2LjU2Yy03LjMsMC0xMy4yNCw1Ljk0LTEzLjI0LDEzLjI0czUuOTQsMTMuMjQsMTMuMjQsMTMuMjQsMTMuMjQtNS45NCwxMy4yNC0xMy4yNC01Ljk0LTEzLjI0LTEzLjI0LTEzLjI0Wk01NC42NiwyNy4wMWMtMy45OCwwLTcuMjItMy4yNC03LjIyLTcuMjJzMy4yNC03LjIyLDcuMjItNy4yMiw3LjIyLDMuMjQsNy4yMiw3LjIyLTMuMjQsNy4yMi03LjIyLDcuMjJaIi8+CiAgICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMiIgcG9pbnRzPSI4Ny44MiAwIDYzLjU5IDAgNjMuNTkgMy45NyA3My43MiAzLjk3IDczLjcyIDMyLjY5IDc3LjY5IDMyLjY5IDc3LjY5IDMuOTcgODcuODIgMy45NyA4Ny44MiAwIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyLjM5LDBIMHYzMi42OWg2LjAxdi04LjQzaDYuMzhjNi43LDAsMTIuMTMtNS40MywxMi4xMy0xMi4xM1MxOS4wOSwwLDEyLjM5LDBaTTEyLjM5LDE4LjI1aC02LjM4VjYuMDFoNi4zOGMzLjM4LDAsNi4xMiwyLjc0LDYuMTIsNi4xMnMtMi43NCw2LjEyLTYuMTIsNi4xMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTQ3LjQ5LDYuNTZjLTMuMDQsMC01LjgxLDEuMTYtNy45MSwzLjA0VjBoLTMuOTd2MzIuNjloMy45N3YtMTQuMjVjMC00LjM2LDMuNTUtNy45MSw3LjkxLTcuOTFzNy45MSwzLjU1LDcuOTEsNy45MXYxNC4yNWgzLjk3di0xNC4yNWMwLTYuNTUtNS4zMy0xMS44OC0xMS44OC0xMS44OFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzMuMTYsNi43NGgtNi4wMXYyNS45NWg2LjAxdi0xMi4yNmMwLTQuMzMsMy41My03Ljg2LDcuODYtNy44NnYtNi4wMWMtMi45MiwwLTUuNjIuOTEtNy44NiwyLjQ1di0yLjI3WiIvPgogICAgICA8Zz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMzAuMjMsMjYuMjljLTEuNzYsMS43OS00LjEsMi43Ny02LjYxLDIuNzctNSwwLTkuMDctMy45OC05LjI1LTguOTNsLTMuMDksNC4zNWMxLjksNC45OSw2LjcsOC41NSwxMi4zNCw4LjU1LDMuNTgsMCw2LjkzLTEuNCw5LjQ0LTMuOTZsLTIuODMtMi43OFoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMjMuNjIsNi41NmMtNi41MSwwLTEwLjU5LDUuMzUtMTQuMzIsMTAuODNsLS44MiwxLjJjLTMuNjEsNS4zNS03LjAyLDEwLjQ3LTEyLjE2LDEwLjQ3cy05LjI3LTQuMTYtOS4yNy05LjI3LDQuMTYtOS4yNyw5LjI3LTkuMjdjNC40MywwLDguMTQsMy4xMiw5LjA1LDcuMjhoLTE0LjA3djMuOTdoMTIuODJsNC42MS02LjQ5Yy0xLjg1LTUuMDgtNi43LTguNzMtMTIuNDEtOC43My03LjMsMC0xMy4yNCw1Ljk0LTEzLjI0LDEzLjI0czUuOTQsMTMuMjQsMTMuMjQsMTMuMjRjMTMuOTUsMCwxNy4xMi0yMi41LDI3LjMtMjIuNSwyLjQ4LDAsNC44Ljk2LDYuNTUsMi43MWwyLjgxLTIuODFjLTIuNS0yLjUtNS44Mi0zLjg4LTkuMzYtMy44OFoiLz4KICAgICAgPC9nPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="ProTech México" width="145" height="30"></a>
