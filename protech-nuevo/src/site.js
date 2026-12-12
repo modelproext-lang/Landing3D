@@ -293,29 +293,6 @@
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.3}).observe(c);
     new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']});
   });
-  // licencia perpetua: AutoCAD vs ZWCAD Professional (3, 5 y 10 años)
-  document.querySelectorAll('.pt [data-lpcalc]').forEach(function(c){
-    var q=function(s){return c.querySelector(s);},y=5,seen=false,LIC=+c.getAttribute('data-lic'),MT=+c.getAttribute('data-mt');
-    function num(v){return Math.max(0,parseFloat(String(v).replace(/[^0-9.]/g,''))||0);}
-    function fmt(n){return '$'+Math.round(n).toLocaleString('es-MX');}
-    function inp(k){return q('[data-k="'+k+'"]');}
-    function calc(){var sub=num(inp('sub').value),mt=inp('mant').checked,n=Math.max(1,Math.round(num(inp('n').value))||1);
-      var S=sub*y*n,P=(LIC+(mt?LIC*MT*(y-1):0))*n,max=Math.max(S,P,1),d=S-P;
-      q('[data-o="s"]').textContent=fmt(S);q('[data-o="p"]').textContent=fmt(P);
-      q('.lp-bar.s u').style.width=(seen?S/max*100:0)+'%';q('.lp-bar.p u').style.width=(seen?P/max*100:0)+'%';
-      var lic=n>1?' para '+n+' licencias':'';
-      if(!sub){q('[data-o="lbl"]').textContent='Escribe tu costo anual';q('[data-o="d"]').textContent='—';q('[data-o="note"]').textContent='Captura lo que pagas al renovar tu suscripción.';}
-      else if(d>0){q('[data-o="lbl"]').textContent='Tu ahorro estimado en '+y+' años';q('[data-o="d"]').textContent=fmt(d);q('[data-o="note"]').textContent='Con ZWCAD Professional'+(mt?' y mantenimiento anual':' sin mantenimiento')+lic+'.';}
-      else{q('[data-o="lbl"]').textContent='Diferencia en '+y+' años';q('[data-o="d"]').textContent=fmt(-d);q('[data-o="note"]').textContent='Con estos datos la suscripción resulta menor en este plazo. Habla con un asesor.';}
-      var msg='Hola ProTech, quiero cotizar ZWCAD Professional con licencia perpetua ('+n+' licencia'+(n>1?'s':'')+(mt?', con mantenimiento anual':'')+').'+(sub?' Hoy pago '+fmt(sub)+' al año por licencia de AutoCAD.':'');
-      var go=q('.lp-go');go.setAttribute('data-msg',msg);go.href=link(msg);}
-    ['sub','n'].forEach(function(k){inp(k).addEventListener('input',calc);});inp('mant').addEventListener('change',calc);
-    inp('sub').addEventListener('blur',function(){inp('sub').value=num(inp('sub').value).toLocaleString('es-MX');});
-    c.querySelectorAll('.lp-n button').forEach(function(b){b.addEventListener('click',function(){inp('n').value=Math.max(1,Math.min(500,(num(inp('n').value)||1)+ +b.getAttribute('data-q')));calc();});});
-    c.querySelectorAll('.lp-hz button').forEach(function(b){b.addEventListener('click',function(){y=+b.getAttribute('data-y');c.querySelectorAll('.lp-hz button').forEach(function(x){x.classList.toggle('on',x===b);});calc();});});
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen=true;calc();io.disconnect();}},{threshold:.3});io.observe(c);}else seen=true;
-    calc();
-  });
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){

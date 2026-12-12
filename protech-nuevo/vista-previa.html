@@ -1360,73 +1360,6 @@
 @media(max-width:520px){#soluciones .pc-vs{grid-template-columns:1fr}}
 @media(max-width:1000px){#soluciones .pc-vs{grid-template-columns:1fr}#soluciones .pc-vs .pc-v:nth-child(2){display:none}}
 
-/* licencia perpetua: sección de conversión */
-.pt .lp{position:relative;overflow:hidden;color:#b9cbe3;background:radial-gradient(45% 50% at 85% 8%,rgba(26,140,255,.20),transparent 70%),radial-gradient(40% 45% at 5% 95%,rgba(10,106,201,.18),transparent 70%),#06162e;padding-block:clamp(64px,8vw,112px)}
-.pt .lp:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(124,196,255,.05) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(124,196,255,.05) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask:radial-gradient(60% 55% at 50% 30%,#000,transparent 80%);mask:radial-gradient(60% 55% at 50% 30%,#000,transparent 80%)}
-.pt .lp>.w{position:relative}
-.pt .lp-head{text-align:center;max-width:760px;margin:0 auto}
-.pt .lp-head .eb{color:#7cc4ff}
-.pt .lp-head .eb:before,.pt .lp-head .eb:after{background:linear-gradient(90deg,#7cc4ff,#fff)}
-.pt .lp-head h2{width:auto;background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:clamp(32px,4vw,54px);line-height:1.08;letter-spacing:-.02em;margin:8px auto 18px}
-.pt .lp-head h2 span{-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#7cc4ff,#1aa3ff 60%,#9bd6ff);-webkit-background-clip:text;background-clip:text}
-.pt .lp-head p{font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:#b9cbe3;margin:0}
-.pt .lp-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(40px,5vw,64px) auto 0;max-width:960px;border-top:1px solid rgba(124,196,255,.16);border-bottom:1px solid rgba(124,196,255,.16)}
-.pt .lp-stats>div{display:grid;justify-items:center;gap:6px;padding:clamp(22px,3vw,34px) 12px;text-align:center}
-.pt .lp-stats>div+div{border-left:1px solid rgba(124,196,255,.16)}
-.pt .lp-stats b{font-size:clamp(56px,7vw,96px);line-height:1;font-weight:700;letter-spacing:-.04em;color:transparent;background:linear-gradient(180deg,#fff 30%,#7cc4ff);-webkit-background-clip:text;background-clip:text}
-.pt .lp-stats span{font-size:14.5px;color:#9fb4cf;max-width:180px}
-.pt .lp-vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);max-width:960px;margin:clamp(40px,5vw,64px) auto 0}
-.pt .lp-c{padding:clamp(24px,2.6vw,34px);border-radius:22px;border:1px solid rgba(155,200,255,.14);background:rgba(255,255,255,.03)}
-.pt .lp-c header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.pt .lp-c h3{margin:0;font-size:20px;color:#cfdcec}
-.pt .lp-ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(155,200,255,.25);color:#8fa9c9}
-.pt .lp-ci svg{width:21px;height:21px}
-.pt .lp-c ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.pt .lp-c li{display:flex;align-items:center;gap:12px;font-size:15.5px;color:#9fb4cf}
-.pt .lp-c li>span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#7f97b6}
-.pt .lp-c li>span svg{width:12px;height:12px}
-.pt .lp-c.per{border-color:rgba(26,163,255,.55);background:linear-gradient(180deg,rgba(26,140,255,.10),rgba(26,140,255,.03));box-shadow:0 0 0 1px rgba(26,163,255,.15),0 30px 60px rgba(0,40,110,.35)}
-.pt .lp-c.per h3{color:#fff}
-.pt .lp-c.per .lp-ci{border-color:transparent;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
-.pt .lp-c.per li{color:#e6f0ff}
-.pt .lp-c.per li>span{background:#1aa3ff;color:#fff}
-.pt .lp-c em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7cc4ff;border:1px solid rgba(124,196,255,.4);border-radius:100px;padding:4px 10px}
-.pt .lp-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;max-width:1080px;margin:clamp(40px,5vw,64px) auto 0;border-radius:26px;border:1px solid rgba(155,200,255,.16);background:rgba(255,255,255,.025);overflow:hidden}
-.pt .lp-in{display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-right:1px solid rgba(155,200,255,.12)}
-.pt .lp-in h3{color:#fff;font-size:20px;margin:0 0 4px}
-.pt .lp-in label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#dbe7f5}
-.pt .lp-in small{font-weight:500;font-size:12.5px;color:#7f97b6}
-.pt .lp-money{display:flex;align-items:center;border:1px solid rgba(155,200,255,.25);border-radius:12px;background:rgba(6,22,46,.6);overflow:hidden}
-.pt .lp-money i{font-style:normal;padding-left:14px;color:#7f97b6;font-weight:600}
-.pt .lp-money input{flex:1;min-width:0;border:0;background:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:12px 10px;outline:0}
-.pt .lp-money em{font-style:normal;font-size:12.5px;color:#7f97b6;padding-right:14px;white-space:nowrap}
-.pt .lp-money:focus-within{border-color:#1aa3ff;box-shadow:0 0 0 3px rgba(26,163,255,.18)}
-.pt .lp-in select{width:100%;border:1px solid rgba(155,200,255,.25);border-radius:12px;background:#0b2244;color:#fff;font:inherit;font-size:15px;padding:12px}
-.pt .lp-n{width:max-content}
-.pt .lp-n input{width:56px;text-align:center;flex:none}
-.pt .lp-n button{border:0;background:none;color:#7cc4ff;font-size:20px;width:42px;height:44px;cursor:pointer}
-.pt .lp-out{display:flex;flex-direction:column;gap:22px;padding:clamp(22px,3vw,36px);background:radial-gradient(70% 60% at 100% 0%,rgba(26,140,255,.12),transparent 70%)}
-.pt .lp-hz{display:inline-flex;align-self:flex-start;gap:4px;padding:4px;border-radius:100px;border:1px solid rgba(155,200,255,.2)}
-.pt .lp-hz button{border:0;background:none;color:#9fb4cf;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:100px;cursor:pointer}
-.pt .lp-hz button.on{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff}
-.pt .lp-bars{display:grid;gap:18px}
-.pt .lp-bl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;font-size:14px}
-.pt .lp-bl span{color:#9fb4cf}.pt .lp-bl b{color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
-.pt .lp-bar i{display:block;height:14px;border-radius:10px;background:rgba(255,255,255,.06);overflow:hidden}
-.pt .lp-bar u{display:block;height:100%;width:0;border-radius:10px;transition:width .9s cubic-bezier(.22,.61,.36,1)}
-.pt .lp-bar.s u{background:#5d7290}
-.pt .lp-bar.p u{background:linear-gradient(90deg,var(--g1),var(--g2));box-shadow:0 0 16px rgba(26,163,255,.5)}
-.pt .lp-diff{display:grid;gap:4px;padding:18px 20px;border-radius:16px;border:1px solid rgba(26,163,255,.35);background:rgba(26,140,255,.08)}
-.pt .lp-diff small{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7cc4ff}
-.pt .lp-diff b{font-size:clamp(32px,3.6vw,44px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
-.pt .lp-diff span{font-size:13.5px;color:#9fb4cf}
-.pt .lp-go{justify-content:center}
-.pt .lp-fine{margin:0;font-size:12px;color:#6f86a6}
-@media(max-width:900px){.pt .lp-vs,.pt .lp-calc{grid-template-columns:1fr}.pt .lp-in{border-right:0;border-bottom:1px solid rgba(155,200,255,.12)}}
-@media(max-width:600px){.pt .lp-stats{grid-template-columns:1fr}.pt .lp-stats>div+div{border-left:0;border-top:1px solid rgba(124,196,255,.16)}.pt .lp-stats>div{padding:18px 8px}.pt .lp-hz{align-self:stretch;justify-content:space-between}.pt .lp-hz button{flex:1}}
-@media(prefers-reduced-motion:reduce){.pt .lp-bar u{transition:none}}
-.pt .lp-money input::placeholder{color:#5f7899;font-weight:500}
-
 /* productos: logotipos de ZWCAD y ZW3D */
 #soluciones .pc-tab .pc-wm{display:block;height:15px;width:auto;border-radius:0;filter:none;overflow:visible;margin:2px 0 5px;opacity:.45;transition:opacity .3s}
 #soluciones .pc-tab.on .pc-wm{opacity:1}
@@ -1435,27 +1368,24 @@
 #soluciones .pc-s .pa-hd .pa-wm img{display:block;width:auto;height:clamp(30px,3vw,40px);border-radius:0;filter:brightness(0) invert(1)}
 @media(max-width:600px){#soluciones .pc-tab .pc-wm{margin:0 auto;height:14px}}
 
-/* licencia perpetua v2 */
-.pt .lp-tag{text-align:center;margin:28px 0 0;font-size:clamp(18px,1.8vw,22px);font-weight:600;color:#fff}
-.pt .lp-tag span{color:#7cc4ff}
-.pt .lp-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7cc4ff}
-.pt .lp-in h3{margin:-6px 0 4px}
-.pt .lp-fix{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;border:1px solid rgba(26,163,255,.45);background:rgba(26,140,255,.08)}
-.pt .lp-fix span{display:grid;gap:2px}.pt .lp-fix small{font-size:12.5px;color:#9fb4cf;font-weight:600}
-.pt .lp-fix b{font-size:22px;color:#fff}.pt .lp-fix em{font-style:normal;font-size:12.5px;color:#7cc4ff}
-.pt .lp-in label.lp-sw{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
-.pt .lp-sw input{position:absolute;opacity:0;width:1px;height:1px}
-.pt .lp-swt{flex:none;width:40px;height:22px;border-radius:20px;background:rgba(255,255,255,.12);position:relative;transition:background .25s;margin-top:1px}
-.pt .lp-swt:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s}
-.pt .lp-sw input:checked+.lp-swt{background:#1aa3ff}.pt .lp-sw input:checked+.lp-swt:after{transform:translateX(18px)}
-.pt .lp-sw input:focus-visible+.lp-swt{outline:3px solid #9fd2ff;outline-offset:2px}
-.pt .lp-sw b{display:block;font-size:14px;color:#dbe7f5}.pt .lp-sw small{display:block;margin-top:3px}
-.pt .lp-more{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;max-width:1080px;margin:20px auto 0;padding:18px 24px;border-radius:18px;border:1px solid rgba(155,200,255,.14)}
-.pt .lp-more p{margin:0;color:#cfdcec;font-size:15px}
-.pt .lp-more div{display:flex;gap:10px;flex-wrap:wrap}
-.pt .lp-more .btn-o{color:#fff;border-color:rgba(124,196,255,.5);background:transparent;font-size:14px;padding:10px 18px}
-.pt .lp-more .btn-o:hover{border-color:#7cc4ff;background:rgba(124,196,255,.08)}
-@media(max-width:600px){.pt .lp-more{padding:18px}.pt .lp-more div,.pt .lp-more .btn-o{width:100%;justify-content:center}}
+
+/* licencia perpetua: franja compacta */
+.pt .lpx{position:relative;overflow:hidden;background:radial-gradient(50% 90% at 100% 50%,rgba(26,140,255,.14),transparent 70%),#06162e;color:#b9cbe3;padding-block:clamp(48px,5.5vw,72px)}
+.pt .lpx:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(124,196,255,.045) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(124,196,255,.045) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:linear-gradient(90deg,transparent 30%,#000);mask:linear-gradient(90deg,transparent 30%,#000)}
+.pt .lpx-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(32px,5vw,72px)}
+.pt .lpx .eb{color:#7cc4ff}
+.pt .lpx .eb:before,.pt .lpx .eb:after{background:#7cc4ff}
+.pt .lpx h2{width:auto;background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
+.pt .lpx h2 span{-webkit-text-fill-color:#7cc4ff;color:#7cc4ff}
+.pt .lpx-l p{margin:0 0 24px;font-size:clamp(16px,1.25vw,18px);line-height:1.6;max-width:440px}
+.pt .lpx-b{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.pt .lpx-b li{display:grid;justify-items:start;gap:14px;padding:6px clamp(16px,2vw,28px)}
+.pt .lpx-b li+li{border-left:1px solid rgba(124,196,255,.16)}
+.pt .lpx-i{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#7cc4ff;background:rgba(26,140,255,.12);box-shadow:inset 0 0 0 1px rgba(124,196,255,.22)}
+.pt .lpx-i svg{width:22px;height:22px}
+.pt .lpx-b b{font-size:16.5px;line-height:1.3;color:#fff;font-weight:600}
+@media(max-width:900px){.pt .lpx-g{grid-template-columns:1fr}.pt .lpx-b li:first-child{padding-left:0}}
+@media(max-width:600px){.pt .lpx-b{grid-template-columns:1fr;gap:0}.pt .lpx-b li{grid-template-columns:auto 1fr;align-items:center;padding:14px 0}.pt .lpx-b li+li{border-left:0;border-top:1px solid rgba(124,196,255,.14)}.pt .lpx-l .btn{width:100%;justify-content:center}}
 /* ===== cotizador ===== */
 .pt .cz{text-align:left;margin-top:36px}
 .pt .cz-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -2077,45 +2007,14 @@
 </section>
 
 <!-- LICENCIA PERPETUA -->
-<section class="lp" id="inicio-inversion"><div class="w">
-  <div class="lp-head">
-    <span class="eb" data-aos="fade-up">Libertad para tu negocio</span>
-    <h2 data-aos="fade-up" style="--d:.05s">Tu licencia. Tu inversión.<br><span>Tú decides cuándo actualizar.</span></h2>
-    <p data-aos="fade-up" style="--d:.1s">Con ZWCAD y ZW3D adquiere una licencia perpetua, elimina las renovaciones obligatorias y toma el control de tu inversión en software.</p>
+<section class="lpx" id="inicio-inversion"><div class="w lpx-g">
+  <div class="lpx-l" data-aos="fade-up">
+    <span class="eb">Libertad para tu negocio</span>
+    <h2>Invierte una vez.<br><span>Actualiza a tu ritmo.</span></h2>
+    <p>Software profesional con licencia perpetua y sin renovaciones obligatorias.</p>
+    <a class="btn btn-p" href="#precios">Ver licencias y precios</a>
   </div>
-  <div class="lp-stats">
-    <div data-aos="fade-up" style="--d:.1s"><b>1</b><span>pago por tu licencia</span></div>
-    <div data-aos="fade-up" style="--d:.18s"><b>0</b><span>renovaciones obligatorias</span></div>
-    <div data-aos="fade-up" style="--d:.26s"><b>∞</b><span>vigencia perpetua de tu licencia</span></div>
-  </div>
-  <p class="lp-tag" data-aos="fade-up">Invierte una vez. <span>Actualiza a tu ritmo.</span></p>
-  <div class="lp-vs">
-    <article class="lp-c lp-sub" data-aos="fade-up"><header><span class="lp-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Suscripción anual</h3></header><ul><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Pagos recurrentes.</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Acceso sujeto a renovación.</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Presupuesto comprometido cada año.</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Dependencia de la suscripción.</li></ul></article>
-    <article class="lp-c per" data-aos="fade-up" style="--d:.1s"><header><span class="lp-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.7 3.2 8.4 7.5 10 4.3-1.6 7.5-5.3 7.5-10v-6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></span><h3>Licencia perpetua</h3><em>Recomendada</em></header><ul><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Una sola inversión en licencia.</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Derecho de uso sin vencimiento.</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Actualizaciones opcionales.</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Mayor control de tu presupuesto.</li></ul></article>
-  </div>
-  <div class="lp-calc" data-lpcalc data-sub="28260" data-lic="23980" data-mt="0.2" data-aos="fade-up">
-    <div class="lp-in">
-      <span class="lp-k">Prueba rápida</span>
-      <h3>AutoCAD® vs. ZWCAD Professional</h3>
-      <label>Tu suscripción anual de AutoCAD® <small>Precio de referencia: $28,260 MXN al año, 1 usuario, pago anual, sin IVA. Cámbialo por lo que pagas al renovar.</small>
-        <span class="lp-money"><i>$</i><input type="text" inputmode="numeric" data-k="sub" value="28,260" aria-label="Costo anual de tu suscripción"><em>MXN / año</em></span></label>
-      <div class="lp-fix"><span><small>ZWCAD Professional · licencia perpetua</small><b>$23,980</b></span><em>MXN + IVA · pago único</em></div>
-      <label class="lp-sw"><input type="checkbox" data-k="mant" checked><span class="lp-swt" aria-hidden="true"></span><span><b>Incluir mantenimiento anual opcional</b><small>Aprox. 20 % del valor de la licencia al año, desde el año 2, para tener siempre la última versión.</small></span></label>
-      <label>Número de licencias
-        <span class="lp-money lp-n"><button type="button" data-q="-1" aria-label="Quitar">−</button><input type="text" inputmode="numeric" data-k="n" value="1" aria-label="Número de licencias"><button type="button" data-q="1" aria-label="Agregar">+</button></span></label>
-    </div>
-    <div class="lp-out" aria-live="polite">
-      <div class="lp-hz" role="group" aria-label="Horizonte"><button type="button" data-y="3">3 años</button><button type="button" data-y="5" class="on">5 años</button><button type="button" data-y="10">10 años</button></div>
-      <div class="lp-bars">
-        <div class="lp-bar s"><div class="lp-bl"><span>AutoCAD® · suscripción anual</span><b data-o="s"></b></div><i><u></u></i></div>
-        <div class="lp-bar p"><div class="lp-bl"><span>ZWCAD Professional · perpetua</span><b data-o="p"></b></div><i><u></u></i></div>
-      </div>
-      <div class="lp-diff"><small data-o="lbl"></small><b data-o="d"></b><span data-o="note"></span></div>
-      <a class="btn btn-p wa lp-go" href="#" data-msg="Hola ProTech, quiero cotizar ZWCAD Professional con licencia perpetua.">Cotizar ZWCAD Professional</a>
-      <p class="lp-fine">Cálculo estimado sin IVA. El porcentaje de mantenimiento es aproximado. AutoCAD® es marca registrada de Autodesk, Inc.</p>
-    </div>
-  </div>
-  <div class="lp-more" data-aos="fade-up"><p>¿Quieres comparar otras soluciones? Hazlo con tus propios datos.</p><div><a class="btn btn-o" href="#zwcad-ahorro">Explora cuánto ahorras con ZWCAD</a><a class="btn btn-o" href="#zw3d-precios">Explora tu ahorro con ZW3D</a></div></div>
+  <ul class="lpx-b"><li data-aos="fade-up" style="--d:0.10s"><span class="lpx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.7 3.2 8.4 7.5 10 4.3-1.6 7.5-5.3 7.5-10v-6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></span><b>Licencia perpetua</b></li><li data-aos="fade-up" style="--d:0.18s"><span class="lpx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/><path d="M12 8.5V12l2.5 1.5"/></svg></span><b>Actualizaciones opcionales</b></li><li data-aos="fade-up" style="--d:0.26s"><span class="lpx-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><b>Respaldo en México</b></li></ul>
 </div></section>
 
 <!-- PRODUCTS -->
@@ -3317,29 +3216,6 @@
     var vis=false;function sync(){c.querySelectorAll('.pc-s').forEach(function(s){s.querySelectorAll('video').forEach(function(v){if(vis&&s.classList.contains('on')&&!c.closest('[hidden]')&&v.offsetParent!==null){v.preload='auto';var r=v.play();if(r&&r.catch)r.catch(function(){});}else v.pause();});});}
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.3}).observe(c);
     new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']});
-  });
-  // licencia perpetua: AutoCAD vs ZWCAD Professional (3, 5 y 10 años)
-  document.querySelectorAll('.pt [data-lpcalc]').forEach(function(c){
-    var q=function(s){return c.querySelector(s);},y=5,seen=false,LIC=+c.getAttribute('data-lic'),MT=+c.getAttribute('data-mt');
-    function num(v){return Math.max(0,parseFloat(String(v).replace(/[^0-9.]/g,''))||0);}
-    function fmt(n){return '$'+Math.round(n).toLocaleString('es-MX');}
-    function inp(k){return q('[data-k="'+k+'"]');}
-    function calc(){var sub=num(inp('sub').value),mt=inp('mant').checked,n=Math.max(1,Math.round(num(inp('n').value))||1);
-      var S=sub*y*n,P=(LIC+(mt?LIC*MT*(y-1):0))*n,max=Math.max(S,P,1),d=S-P;
-      q('[data-o="s"]').textContent=fmt(S);q('[data-o="p"]').textContent=fmt(P);
-      q('.lp-bar.s u').style.width=(seen?S/max*100:0)+'%';q('.lp-bar.p u').style.width=(seen?P/max*100:0)+'%';
-      var lic=n>1?' para '+n+' licencias':'';
-      if(!sub){q('[data-o="lbl"]').textContent='Escribe tu costo anual';q('[data-o="d"]').textContent='—';q('[data-o="note"]').textContent='Captura lo que pagas al renovar tu suscripción.';}
-      else if(d>0){q('[data-o="lbl"]').textContent='Tu ahorro estimado en '+y+' años';q('[data-o="d"]').textContent=fmt(d);q('[data-o="note"]').textContent='Con ZWCAD Professional'+(mt?' y mantenimiento anual':' sin mantenimiento')+lic+'.';}
-      else{q('[data-o="lbl"]').textContent='Diferencia en '+y+' años';q('[data-o="d"]').textContent=fmt(-d);q('[data-o="note"]').textContent='Con estos datos la suscripción resulta menor en este plazo. Habla con un asesor.';}
-      var msg='Hola ProTech, quiero cotizar ZWCAD Professional con licencia perpetua ('+n+' licencia'+(n>1?'s':'')+(mt?', con mantenimiento anual':'')+').'+(sub?' Hoy pago '+fmt(sub)+' al año por licencia de AutoCAD.':'');
-      var go=q('.lp-go');go.setAttribute('data-msg',msg);go.href=link(msg);}
-    ['sub','n'].forEach(function(k){inp(k).addEventListener('input',calc);});inp('mant').addEventListener('change',calc);
-    inp('sub').addEventListener('blur',function(){inp('sub').value=num(inp('sub').value).toLocaleString('es-MX');});
-    c.querySelectorAll('.lp-n button').forEach(function(b){b.addEventListener('click',function(){inp('n').value=Math.max(1,Math.min(500,(num(inp('n').value)||1)+ +b.getAttribute('data-q')));calc();});});
-    c.querySelectorAll('.lp-hz button').forEach(function(b){b.addEventListener('click',function(){y=+b.getAttribute('data-y');c.querySelectorAll('.lp-hz button').forEach(function(x){x.classList.toggle('on',x===b);});calc();});});
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen=true;calc();io.disconnect();}},{threshold:.3});io.observe(c);}else seen=true;
-    calc();
   });
   // ===== cotizador de licencias =====
   function money(n){return '$'+Math.round(n).toLocaleString('es-MX');}
