@@ -301,6 +301,12 @@
     new IntersectionObserver(function(es){document.documentElement.classList.toggle('vd-on',es[0].isIntersecting&&!v.closest('[hidden]'));},{threshold:.25}).observe(v);
     addEventListener('hashchange',function(){document.documentElement.classList.remove('vd-on');});
   });
+  // productos del inicio: el video de la tarjeta visible se reproduce solo cuando la sección está en pantalla
+  document.querySelectorAll('.pt [data-pc]').forEach(function(c){
+    var vis=false;function sync(){c.querySelectorAll('.pc-s').forEach(function(s){var v=s.querySelector('video');if(!v)return;if(vis&&s.classList.contains('on')&&!c.closest('[hidden]')){v.preload='auto';var r=v.play();if(r&&r.catch)r.catch(function(){});}else v.pause();});}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.3}).observe(c);
+    new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']});
+  });
   // ===== cotizador de licencias =====
   function money(n){return '$'+Math.round(n).toLocaleString('es-MX');}
   document.querySelectorAll('.pt .cz').forEach(function(cz){
