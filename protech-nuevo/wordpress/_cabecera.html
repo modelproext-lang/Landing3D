@@ -1819,6 +1819,17 @@
 .pt .about-glass b{font-size:18px;line-height:1.25}
 .pt .about-glass span{font-size:13.5px}
 .pt .about-txt h1{font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:6px 0 22px;background-image:linear-gradient(90deg,#0b1b33 0%,#0b1b33 18%,#0a6ac9 68%,#0096ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.pt .about-txt h1 .grad{-webkit-text-fill-color:transparent}
+/* trofeo: flota, destello que lo recorre y espiral girando */
+.pt .about-aw{position:relative;width:78%;max-width:520px;animation:awFloat 6s ease-in-out infinite}
+.pt .about-aw .about-award{width:100%;max-width:none;display:block}
+.pt .about-shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/wp-content/uploads/protech/award.webp) center/contain no-repeat;mask:url(/wp-content/uploads/protech/award.webp) center/contain no-repeat;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 48%,rgba(190,230,255,.6) 52%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:awShine 5s ease-in-out 1.2s infinite;mix-blend-mode:screen}
+@keyframes awShine{0%{background-position:150% 0}35%,100%{background-position:-60% 0}}
+@keyframes awFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pt .about-swirl{animation:awSpin 40s linear infinite;transform-origin:50% 54%}
+@keyframes awSpin{from{transform:translateY(-8%) rotate(0)}to{transform:translateY(-8%) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pt .about-aw,.pt .about-shine,.pt .about-swirl{animation:none}}
+.pt .about-shine{background-image:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.75) 49%,rgba(200,235,255,.5) 51%,transparent 56%);background-size:300% 100%}
+@keyframes awShine{0%{background-position:120% 0}40%,100%{background-position:-20% 0}}
 </style>
 <div class="pt"><header class="nav"><div class="w">
   <a class="brand" href="/"><img src="/wp-content/uploads/protech/logo-protech.svg" alt="ProTech México" width="145" height="30"></a>
