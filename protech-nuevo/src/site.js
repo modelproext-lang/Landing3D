@@ -359,6 +359,10 @@
       });
     });
   })();
+  // franja de licencia perpetua: el video de fondo solo corre cuando se ve
+  (function(){var v=root.querySelector('.lpx-bg video');if(!v||!('IntersectionObserver' in window))return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&v.offsetParent!==null){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.15}).observe(v.closest('.lpx'));})();
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){

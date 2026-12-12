@@ -1427,3 +1427,11 @@
 .pt .fok p{color:var(--m);margin:0}
 .pt .fok .btn{margin-top:6px}
 @media(max-width:560px){.pt .fcard{padding:22px}.pt .lead-2{grid-template-columns:1fr}.pt .fcard select,.pt .fcard input{font-size:16px}}
+
+/* franja licencia perpetua: video de fondo difuminado */
+.pt .lpx-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pt .lpx-bg video{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(6px) saturate(.8);opacity:.6}
+.pt .lpx-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,22,46,.97) 0%,rgba(6,22,46,.86) 38%,rgba(6,22,46,.5) 100%),linear-gradient(180deg,rgba(6,22,46,.55),transparent 30%,transparent 70%,rgba(6,22,46,.55))}
+.pt .lpx:before{z-index:1}
+@media(max-width:900px){.pt .lpx-bg:after{background:linear-gradient(180deg,rgba(6,22,46,.9),rgba(6,22,46,.7))}}
+.pt .lpx-g{z-index:2}
