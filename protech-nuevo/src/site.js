@@ -380,6 +380,46 @@
     band.querySelectorAll('[data-ind]').forEach(function(a){a.addEventListener('click',function(){track('cta_industria',{industria:a.getAttribute('data-ind')});});});
     function upd(){var on=[].some.call(root.querySelectorAll('[data-lead-wrap]'),function(w){return w.offsetParent!==null;});band.classList.toggle('bc-off',on);}
     setTimeout(upd,0);addEventListener('load',upd);addEventListener('hashchange',function(){setTimeout(upd,30);});})();
+  // centro de descargas: datos antes de descargar (se recuerdan en este navegador) -> lead en Odoo -> enlace
+  (function(){
+    var sec=root.querySelector('[data-dl]'),m=root.querySelector('[data-dlm]');if(!sec||!m)return;
+    var cfg={};try{cfg=JSON.parse(sec.getAttribute('data-dl'));}catch(e){}
+    var f=m.querySelector('[data-dlm-f]'),ok=m.querySelector('[data-dlm-ok]'),err=f.querySelector('[data-ferr]'),demo=!f.getAttribute('action'),cur='',last=null,KEY='pt_dl_lead';
+    sec.querySelectorAll('.dlc-seg button').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});});});
+    var q=new URLSearchParams(location.search),saved={};try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');}catch(e){}
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(f[k])f[k].value=q.get(k)||saved[k]||'';});
+    function telD(v){var d=String(v).replace(/\D/g,'');if(d.length>10&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
+    f.whatsapp.addEventListener('input',function(){var d=telD(f.whatsapp.value);f.whatsapp.value=d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;});
+    function known(){try{return !!localStorage.getItem(KEY);}catch(e){return false;}}
+    function showOk(){var url=(cfg.links||{})[cur]||'',name=(cfg.names||{})[cur]||'';
+      f.hidden=true;ok.hidden=false;m.querySelector('[data-dlm-p2]').textContent=name;
+      var a=m.querySelector('[data-dlm-link]'),pend=m.querySelector('[data-dlm-pend]');
+      if(url){a.hidden=false;a.href=url;pend.hidden=true;}else{a.hidden=true;pend.hidden=false;}
+      track('file_download',{producto:name});ok.focus();}
+    function open(k){cur=k;last=document.activeElement;var name=(cfg.names||{})[k]||'';
+      m.querySelector('[data-dlm-p]').textContent=name;f.producto.value=name;f.origen.value='Centro de descargas · '+name;f.t0.value=String(Date.now());
+      err.hidden=true;m.hidden=false;document.documentElement.style.overflow='hidden';
+      if(known()){showOk();}else{f.hidden=false;ok.hidden=true;setTimeout(function(){f.nombre.focus();},60);}
+      track('download_intent',{producto:name});}
+    function close(){m.hidden=true;document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
+    root.querySelectorAll('[data-dl-open]').forEach(function(b){b.addEventListener('click',function(){
+      var k=b.getAttribute('data-k');if(!k){var on=b.closest('.dlc').querySelector('.dlc-seg .on');k=on&&on.getAttribute('data-k');}open(k);});});
+    m.querySelectorAll('[data-dlm-x]').forEach(function(x){x.addEventListener('click',close);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();err.hidden=true;var bad=[];
+      if(f.nombre.value.trim().length<3)bad.push(['nombre','Escribe tu nombre.']);
+      if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.correo.value.trim()))bad.push(['correo','Escribe un correo válido.']);
+      var d=telD(f.whatsapp.value);if(!/^[2-9]\d{9}$/.test(d)||/^(\d)\1{9}$/.test(d))bad.push(['whatsapp','Escribe un WhatsApp válido de 10 dígitos.']);
+      f.querySelectorAll('input,select').forEach(function(i){i.removeAttribute('aria-invalid');});
+      if(bad.length){bad.forEach(function(b){f[b[0]].setAttribute('aria-invalid','true');});f[bad[0][0]].focus();err.innerHTML=bad.map(function(b){return b[1];}).join('<br>');err.hidden=false;return;}
+      var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Preparando tu descarga…';
+      var p=demo?new Promise(function(r){setTimeout(function(){r({ok:true});},500);}):fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false};});});
+      p.then(function(res){if(!res.ok)throw 0;try{localStorage.setItem(KEY,'1');}catch(e){}track('generate_lead',{form:'descarga',producto:f.producto.value});showOk();})
+       .catch(function(){err.innerHTML='No pudimos registrar tus datos. Escríbenos por <a href="'+link('Hola ProTech, quiero descargar '+f.producto.value+'.')+'" target="_blank" rel="noopener">WhatsApp</a> y te enviamos el enlace.';err.hidden=false;})
+       .then(function(){btn.disabled=false;btn.textContent='Descargar ahora';});
+    });
+  })();
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){

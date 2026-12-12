@@ -167,6 +167,7 @@ def lead_html(origen, url_of):
 
 def render(text, url_of, img_of):
     text = re.sub(r"\{\{lead:([^}]+)\}\}", lambda m: lead_html(m.group(1), url_of), text)
+    text = text.replace("{{lead-endpoint}}", "" if url_of("inicio").startswith("#") else "/cotizacion.php")
     text = text.replace("{{wa-icon}}", WA_ICON)
     text = re.sub(r"\{\{ahorro:(\w+)\}\}", lambda m: ahorro_html(m.group(1)), text)
     text = re.sub(r"\{\{plans-lic:(\w+)\}\}", lambda m: plans_lic_html(m.group(1)), text)

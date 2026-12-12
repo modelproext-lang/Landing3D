@@ -65,6 +65,7 @@ $L = [
     'interes'   => f('interes', 120),
     'calculo'   => f('calculo', 600),
     'origen'    => f('origen', 120),
+    'tipo'      => f('tipo', 20) === 'descarga' ? 'descarga' : 'cotizacion',
     'estado'    => strtoupper(f('estado', 3)),
     'estado_ip' => f('estado_ip', 60),
 ];
@@ -79,7 +80,8 @@ $digits = preg_replace('/\D/', '', $L['whatsapp']);
 if (strlen($digits) === 12 && strpos($digits, '52') === 0) $digits = substr($digits, 2);
 $telOk = preg_match('/^[2-9]\d{9}$/', $digits) && !preg_match('/^(\d)\1{9}$/', $digits) && $digits !== '1234567890';
 if (mb_strlen($L['nombre']) < 3 || !$telOk
-    || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL) || !in_array($L['licencias'], ['1', '2-5', '6+'], true)) {
+    || !filter_var($L['correo'], FILTER_VALIDATE_EMAIL)
+    || ($L['tipo'] !== 'descarga' && !in_array($L['licencias'], ['1', '2-5', '6+'], true))) {
     http_response_code(422); out(false, 'invalid');
 }
 
@@ -143,7 +145,8 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     $esLT = false; $esPE = false;
     $familia = stripos($L['edicion'], 'ZW3D') !== false ? 'ZW3D' : (stripos($L['edicion'], 'ZWCAD') !== false ? 'ZWCAD' : '');
     $anuncio = $utm['utm_content'] ?? '';   // en Meta: nombre del conjunto de anuncios (estado)
-    $titulo = ($esPE ? '[Plan especial] ' : '') . ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'Cotización')
+    $esDL = $L['tipo'] === 'descarga';
+    $titulo = ($esDL ? '[Descarga] ' : '') . ($esPE ? '[Plan especial] ' : '') . ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'Cotización')
             . ($anuncio !== '' ? ' (Anuncio: ' . $anuncio . ')' : ' (Sitio web)');
     $nota = '<p><b>Formulario del sitio protechmexico.com</b></p><ul>'
           . '<li>Le interesa: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
@@ -187,6 +190,7 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     foreach (['campaign_id', 'source_id', 'medium_id'] as $k) if (isset($vals[$k]) && !$vals[$k]) unset($vals[$k]);
     $tags = $familia !== '' ? [odoo_ref($c, $uid, 'crm.tag', $familia)] : [];
     if (!empty($c['tag'])) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag']);
+    if ($esDL) $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Descarga de prueba');
     if ($esLT) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT');
     if ($L['calculo'] !== '') $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Calculadora de ahorro');
     if ($esPE) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_pe'] ?? 'Plan especial');
