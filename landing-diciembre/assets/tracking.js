@@ -25,8 +25,9 @@
   /* Uso: ptTrack('lead', {edicion:'pro'}) · ptTrack('whatsapp') · ptTrack('phone') · ptTrack('email') */
   window.ptTrack = function (ev, data) {
     data = data || {};
-    var meta = { lead: 'Lead', whatsapp: 'Contact', phone: 'Contact', email: 'Contact', plan: 'ViewContent' }[ev];
-    var ga = { lead: 'generate_lead', whatsapp: 'contact_whatsapp', phone: 'contact_phone', email: 'contact_email', plan: 'select_item' }[ev];
+    if (ev === 'llamada') ev = 'phone';
+    var meta = { lead: 'Lead', whatsapp: 'Contact', phone: 'Contact', email: 'Contact', plan: 'ViewContent', pdf: 'ViewContent' }[ev];
+    var ga = { lead: 'generate_lead', whatsapp: 'contact_whatsapp', phone: 'contact_phone', email: 'contact_email', plan: 'select_item', pdf: 'file_download', video: 'video_play', calc_open: 'calculadora_abierta' }[ev];
     try { if (window.fbq && meta) fbq('track', meta, Object.assign({ content_name: 'ZWCAD Fin de Año 2026', channel: ev }, data)); } catch (e) {}
     try { if (window.gtag && ga) gtag('event', ga, Object.assign({ campaign: 'zwcad_fin_de_anio_2026' }, data)); } catch (e) {}
   };
