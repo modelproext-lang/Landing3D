@@ -293,6 +293,72 @@
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.3}).observe(c);
     new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']});
   });
+  // formulario de cotización en 2 pasos (datos + calificación BANT) -> cotizacion.php -> Odoo
+  (function(){
+    var forms=root.querySelectorAll('form[data-lead]');if(!forms.length)return;
+    var q=new URLSearchParams(location.search),UTM=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'],saved={};
+    try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');if(!saved.t||Date.now()-saved.t>30*864e5)saved={};}catch(e){saved={};}
+    if(UTM.some(function(k){return q.get(k);})){saved={t:Date.now()};UTM.forEach(function(k){if(q.get(k))saved[k]=q.get(k).slice(0,200);});try{localStorage.setItem('pt_utm',JSON.stringify(saved));}catch(e){}}
+    function telDigits(v){var d=String(v).replace(/\D/g,'');if(d.length>10&&d.indexOf('52')===0)d=d.slice(2);return d.slice(0,10);}
+    function telFmt(d){return d.length>6?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d.length>3?d.slice(0,3)+' '+d.slice(3):d;}
+    function telOk(d){return /^[2-9]\d{9}$/.test(d)&&!/^(\d)\1{9}$/.test(d)&&d!=='1234567890'&&!/^(\d{2})\1{4}$/.test(d);}
+    var MSG={nombre:'Escribe tu nombre.',whatsapp:'Escribe un WhatsApp válido de 10 dígitos.',correo:'Escribe un correo válido.',producto:'Elige qué te interesa.',estado:'Elige tu estado.',licencias:'Elige cuántas licencias necesitas.',captcha:'Confirma que no eres un robot.'};
+    var tsLoaded=false;
+    forms.forEach(function(form){
+      var wrap=form.closest('[data-lead-wrap]'),p2=wrap.querySelector('[data-paso2]'),ok=wrap.querySelector('[data-fok]'),err=form.querySelector('[data-ferr]');
+      var demo=!form.getAttribute('action');
+      UTM.forEach(function(k){if(form[k])form[k].value=saved[k]||'';});
+      form.t0.value=String(Date.now());
+      form.whatsapp.addEventListener('input',function(){form.whatsapp.value=telFmt(telDigits(form.whatsapp.value));});
+      var ts=form.querySelector('[data-ts]'),tsKey=ts&&ts.getAttribute('data-sitekey');
+      if(tsKey){var draw=function(){window.turnstile.render(ts,{sitekey:tsKey,language:'es',theme:'light'});};
+        if(window.turnstile)draw();else{(window.ptTsQ=window.ptTsQ||[]).push(draw);if(!tsLoaded){tsLoaded=true;window.ptTs=function(){window.ptTsQ.forEach(function(f){f();});};var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ptTs&render=explicit';sc.async=true;document.head.appendChild(sc);}}}
+      else if(ts)ts.hidden=true;
+      function post(fd){
+        if(demo)return new Promise(function(r){setTimeout(function(){r({ok:true,ref:'demo',sig:''});},500);});
+        return fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false};});});
+      }
+      function showOk(){p2.hidden=true;form.hidden=true;ok.hidden=false;ok.focus();}
+      function mark(sl){sl.classList.toggle('has-v',!!sl.value);sl.classList.toggle('no-v',!sl.value);}
+      [].forEach.call(p2.querySelectorAll('select'),function(sl){mark(sl);sl.addEventListener('change',function(){mark(sl);});});
+      [].forEach.call(form.querySelectorAll('input,select'),function(i){i.addEventListener('change',function(){i.removeAttribute('aria-invalid');if(i.name==='licencias')form.querySelector('.chips').classList.remove('bad');});});
+      form.addEventListener('submit',function(e){
+        e.preventDefault();err.hidden=true;var bad=[];
+        if(form.nombre.value.trim().length<3)bad.push('nombre');
+        if(!telOk(telDigits(form.whatsapp.value)))bad.push('whatsapp');
+        if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.correo.value.trim()))bad.push('correo');
+        if(!form.producto.value)bad.push('producto');
+        if(!form.estado.value)bad.push('estado');
+        if(!form.querySelector('[name=licencias]:checked'))bad.push('licencias');
+        if(tsKey&&!(form['cf-turnstile-response']&&form['cf-turnstile-response'].value))bad.push('captcha');
+        form.querySelector('.chips').classList.toggle('bad',bad.indexOf('licencias')>-1);
+        if(bad.length){
+          bad.forEach(function(n){if(form[n]&&form[n].setAttribute)form[n].setAttribute('aria-invalid','true');});
+          var first=form[bad[0]];if(first&&first.focus)first.focus();else if(bad[0]==='licencias')form.querySelector('[name=licencias]').focus();
+          err.innerHTML=bad.map(function(n){return MSG[n];}).join('<br>');err.hidden=false;return;
+        }
+        var btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Enviando…';
+        post(new FormData(form)).then(function(res){
+          if(!res.ok)throw new Error(res.error||'send');
+          track('generate_lead',{form:form.getAttribute('data-origen')||'cotizacion',producto:form.producto.value});
+          form.hidden=true;
+          if(!res.ref)return showOk();
+          p2.dataset.ref=res.ref;p2.dataset.sig=res.sig||'';p2.hidden=false;p2.focus({preventScroll:true});
+          var top=wrap.getBoundingClientRect().top;if(top<70||top>innerHeight*.6)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+        }).catch(function(){
+          btn.disabled=false;btn.textContent='Solicitar cotización';
+          if(window.turnstile&&tsKey)window.turnstile.reset();
+          err.innerHTML='No pudimos enviar tus datos. Escríbenos por <a href="'+link('Hola ProTech, quiero una cotización.')+'" target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+524429494873">442 949 4873</a>.';err.hidden=false;
+        });
+      });
+      p2.querySelector('[data-skip]').addEventListener('click',function(){track('paso2',{accion:'omitir'});showOk();});
+      p2.addEventListener('submit',function(e){
+        e.preventDefault();var fd=new FormData(p2);fd.append('paso','2');fd.append('ref',p2.dataset.ref||'');fd.append('sig',p2.dataset.sig||'');
+        var b=p2.querySelector('button[type="submit"]');b.disabled=true;b.textContent='Enviando…';
+        track('paso2',{accion:'enviar'});post(fd).catch(function(){}).then(showOk);
+      });
+    });
+  })();
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){

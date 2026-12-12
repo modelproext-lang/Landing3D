@@ -131,28 +131,64 @@
   <div>
     <span class="eb">Contacto</span>
     <h2>Cotiza o pide tu prueba gratis hoy</h2>
-    <p class="lead">Déjanos 4 datos y te respondemos por WhatsApp. Sin formularios eternos.</p>
+    <p class="lead">Déjanos tus datos y un asesor te contacta con tu cotización. Si lo prefieres, escríbenos directo por WhatsApp.</p>
     <div class="cinfo">
       <a class="wa" data-msg="Hola ProTech, quiero información." href="#">WhatsApp: +52 442 604 4489</a>
       <a href="tel:+524429494873">Teléfono: +52 442 949 4873</a>
       <a href="mailto:contacto@protechmexico.com">contacto@protechmexico.com</a>
     </div>
   </div>
-  <form id="f-home" data-wa="Hola ProTech, quiero información.">
-    <label for="fh-n">Nombre<input id="fh-n" data-label="Nombre" required autocomplete="name" placeholder="Tu nombre"></label>
-    <label for="fh-e">Empresa<input id="fh-e" data-label="Empresa" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
-    <label for="fh-p">Me interesa
-      <select id="fh-p" data-label="Me interesa" required>
-        <option value="">Selecciona…</option>
-        <option>ZWCAD Standard</option><option>ZWCAD Professional</option><option>ZWCAD MFG (Mecánico)</option>
-        <option>ZW3D Lite</option><option>ZW3D Standard</option><option>ZW3D Professional / Advanced / Premium</option><option>ZW3D CAM</option>
-        <option>Prueba gratis 30 días</option><option>Ser distribuidor</option><option>No sé, necesito asesoría</option>
-      </select></label>
-    <label for="fh-u">Número de usuarios
-      <select id="fh-u" data-label="Usuarios"><option>1</option><option>2 a 5</option><option>6 a 20</option><option>Más de 20</option></select></label>
-    <button class="btn btn-wa" type="submit">Enviar por WhatsApp</button>
-    <small>Se abrirá WhatsApp con tu mensaje listo. Al enviarlo aceptas nuestro <a href="/privacy-policy/" style="text-decoration:underline">aviso de privacidad</a>.</small>
+  <div class="fcard" data-lead-wrap>
+  <form class="lead-f" data-lead action="/cotizacion.php" method="post" novalidate>
+    <h3 class="fcard-h">Solicita tu cotización</h3>
+    <p class="fcard-p">Déjanos tus datos y un asesor de ProTech te contacta con tu cotización.</p>
+    <label><span class="fl">Nombre <i class="rq">*</i></span><input name="nombre" type="text" autocomplete="name" required minlength="3" maxlength="80"></label>
+    <label><span class="fl">Empresa <span class="opt">(opcional)</span></span><input name="empresa" type="text" autocomplete="organization" maxlength="120"></label>
+    <div class="lead-2">
+      <label><span class="fl">WhatsApp <i class="rq">*</i></span><span class="tel"><em>+52</em><input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" required maxlength="12" placeholder="442 123 4567"></span></label>
+      <label><span class="fl">Correo <i class="rq">*</i></span><input name="correo" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@empresa.com"></label>
+    </div>
+    <div class="lead-2">
+      <label><span class="fl">Me interesa <i class="rq">*</i></span><select name="producto" required><option value="">Selecciona…</option><option>ZWCAD Standard</option><option>ZWCAD Professional</option><option>ZWCAD MFG (Mecánico)</option><option>ZW3D Lite</option><option>ZW3D Standard</option><option>ZW3D Professional / Advanced / Premium</option><option>ZW3D CAM</option><option>Prueba gratis 30 días</option><option>No sé, necesito asesoría</option></select></label>
+      <label><span class="fl">Estado <i class="rq">*</i></span><select name="estado" required autocomplete="address-level1"><option value="">Selecciona…</option><option value="AGU">Aguascalientes</option><option value="BCN">Baja California</option><option value="BCS">Baja California Sur</option><option value="CAM">Campeche</option><option value="CHP">Chiapas</option><option value="CHH">Chihuahua</option><option value="CMX">Ciudad de México</option><option value="COA">Coahuila</option><option value="COL">Colima</option><option value="DUR">Durango</option><option value="MEX">Estado de México</option><option value="GUA">Guanajuato</option><option value="GRO">Guerrero</option><option value="HID">Hidalgo</option><option value="JAL">Jalisco</option><option value="MIC">Michoacán</option><option value="MOR">Morelos</option><option value="NAY">Nayarit</option><option value="NLE">Nuevo León</option><option value="OAX">Oaxaca</option><option value="PUE">Puebla</option><option value="QUE">Querétaro</option><option value="ROO">Quintana Roo</option><option value="SLP">San Luis Potosí</option><option value="SIN">Sinaloa</option><option value="SON">Sonora</option><option value="TAB">Tabasco</option><option value="TAM">Tamaulipas</option><option value="TLA">Tlaxcala</option><option value="VER">Veracruz</option><option value="YUC">Yucatán</option><option value="ZAC">Zacatecas</option></select></label>
+    </div>
+    <fieldset class="chips">
+      <legend>¿Cuántas licencias? <i class="rq">*</i></legend>
+      <label><input type="radio" name="licencias" value="1" required><span>1</span></label>
+      <label><input type="radio" name="licencias" value="2-5"><span>2 a 5</span></label>
+      <label><input type="radio" name="licencias" value="6+"><span>6 o más</span></label>
+    </fieldset>
+    <input type="hidden" name="origen" value="Inicio · Contacto"><input type="hidden" name="estado_ip" value="">
+    <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="fbclid"><input type="hidden" name="gclid">
+    <input type="hidden" name="t0" value="">
+    <div class="hp" aria-hidden="true"><label>No llenar<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="cf-ts" data-ts data-sitekey=""></div>
+    <button class="btn btn-p" type="submit">Solicitar cotización</button>
+    <p class="ferr" data-ferr role="alert" hidden></p>
+    <small>Al enviar aceptas nuestro <a href="/privacy-policy/">aviso de privacidad</a>.</small>
   </form>
+  <form class="paso2" data-paso2 hidden tabindex="-1" novalidate>
+    <p class="paso2-ok"><span aria-hidden="true">✓</span> ¡Listo! Ya tenemos tus datos.</p>
+    <h3 class="fcard-h">Personalicemos tu cotización</h3>
+    <p class="p2-d">Cuéntanos un poco sobre lo que necesitas para ofrecerte la opción que mejor se adapte a tu trabajo y presupuesto.</p>
+    <p class="p2-t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Te tomará menos de un minuto.</p>
+    <label class="p2-q"><span class="p2-l">¿Qué software utilizas actualmente?</span><select name="cad"><option value="">Selecciona una opción</option><option value="autocad">AutoCAD</option><option value="lt">AutoCAD LT</option><option value="cad3d">SOLIDWORKS, Inventor u otro CAD 3D</option><option value="otro">Otro software CAD</option><option value="nada">Ninguno por el momento</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Quién participa en la decisión de compra?</span><select name="decide"><option value="">Selecciona una opción</option><option value="yo">Yo tomo la decisión</option><option value="socio">Mi socio o director</option><option value="compras">Compras o administración</option><option value="varios">Participamos varias personas</option><option value="nose">Aún no está definido</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Cuándo te gustaría comenzar a utilizarlo?</span><select name="cuando"><option value="">Selecciona una opción</option><option value="ya">Lo antes posible</option><option value="30dias">Dentro de 30 días</option><option value="3meses">En los próximos 3 meses</option><option value="evaluando">Solo estoy evaluando opciones</option></select></label>
+    <label class="p2-q"><span class="p2-l">¿Qué opción de compra prefieres?</span><select name="compra"><option value="">Selecciona una opción</option><option value="contado">De contado</option><option value="msi">A meses sin intereses</option><option value="opciones">Me gustaría conocer las opciones</option></select></label>
+    <button class="btn btn-p p2-btn" type="submit">Recibir mi cotización</button>
+    <p class="p2-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Sin compromiso de compra</p>
+    <button class="paso2-skip" type="button" data-skip>Omitir este paso</button>
+  </form>
+  <div class="fok" data-fok hidden tabindex="-1">
+    <div class="fok-i" aria-hidden="true">✓</div>
+    <h3 class="fcard-h">¡Listo! Recibimos tus datos</h3>
+    <p>Un asesor de ProTech te contactará con tu cotización.</p>
+    <p>¿Lo quieres más rápido? Escríbenos y te atendemos al momento.</p>
+    <a class="btn btn-wa wa" data-msg="Hola ProTech, acabo de solicitar una cotización en su sitio web." href="#"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></svg>Seguir por WhatsApp</a>
+  </div>
+</div>
+
 </div></section>
 
 <nav class="pnav" aria-label="Secciones de la página de inicio"><div class="pnav-in">
