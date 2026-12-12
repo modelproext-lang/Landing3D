@@ -376,12 +376,15 @@
   // videos del inicio: YouTube solo se carga al dar clic (página ligera)
   root.querySelectorAll('.vd').forEach(function(sec){
     var pl=sec.querySelector('.vd-pl');if(!pl)return;
-    function embed(id){pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" title="Video de ProTech" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';track('video_play',{video:id});}
+    var yl=sec.querySelector('[data-vy]');
+    function embed(id){var o=/^https?:/.test(location.protocol)&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'';
+      pl.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1'+o+'" title="Video de ProTech" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';track('video_play',{video:id});}
+    function ylink(id){if(yl)yl.href='https://www.youtube.com/watch?v='+id;}
     pl.addEventListener('click',function(e){if(e.target.closest('.vd-cover'))embed(pl.getAttribute('data-yt'));});
     sec.querySelectorAll('.vd-it').forEach(function(b){b.addEventListener('click',function(){
       var id=b.getAttribute('data-yt');pl.setAttribute('data-yt',id);
       sec.querySelectorAll('.vd-it').forEach(function(x){x.classList.toggle('on',x===b);});
-      sec.querySelector('[data-vk]').textContent=b.getAttribute('data-k');sec.querySelector('[data-vt]').textContent=b.getAttribute('data-t');sec.querySelector('[data-vd]').textContent=b.getAttribute('data-d');
+      sec.querySelector('[data-vk]').textContent=b.getAttribute('data-k');sec.querySelector('[data-vt]').textContent=b.getAttribute('data-t');sec.querySelector('[data-vd]').textContent=b.getAttribute('data-d');ylink(id);
       embed(id);
       if(innerWidth<=960){var t=pl.getBoundingClientRect().top;if(t<70||t>innerHeight*.5)pl.scrollIntoView({behavior:'smooth',block:'center'});}
     });});
