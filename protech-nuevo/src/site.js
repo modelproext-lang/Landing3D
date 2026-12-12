@@ -293,6 +293,29 @@
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.3}).observe(c);
     new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']});
   });
+  // licencia perpetua: calculadora de diferencia de inversión (3, 5 y 10 años)
+  document.querySelectorAll('.pt [data-lpcalc]').forEach(function(c){
+    var q=function(s){return c.querySelector(s);},y=5,seen=false;
+    function num(v){return Math.max(0,parseFloat(String(v).replace(/[^0-9.]/g,''))||0);}
+    function fmt(n){return '$'+Math.round(n).toLocaleString('es-MX');}
+    function inp(k){return q('[data-k="'+k+'"]');}
+    function calc(){var sub=num(inp('sub').value),lic=num(inp('lic').value),mt=num(inp('mant').value)/100,n=Math.max(1,Math.round(num(inp('n').value))||1);
+      var S=sub*y*n,P=(lic+lic*mt*Math.max(0,y-1))*n,max=Math.max(S,P,1),d=S-P;
+      q('[data-o="s"]').textContent=fmt(S);q('[data-o="p"]').textContent=fmt(P);
+      q('.lp-bar.s u').style.width=(seen?S/max*100:0)+'%';q('.lp-bar.p u').style.width=(seen?P/max*100:0)+'%';
+      if(!sub){q('[data-o="lbl"]').textContent='Escribe tu costo anual';q('[data-o="d"]').textContent='—';q('[data-o="note"]').textContent='Captura lo que pagas hoy por tu suscripción para comparar.';q('.lp-bar.s u').style.width='0%';q('.lp-bar.p u').style.width=(seen?100:0)+'%';}
+      else if(d>0){q('[data-o="lbl"]').textContent='Diferencia a favor en '+y+' años';q('[data-o="d"]').textContent=fmt(d);q('[data-o="note"]').textContent='Inversión total de la suscripción menos la de la licencia perpetua'+(mt?' con mantenimiento':'')+'.';}
+      else{q('[data-o="lbl"]').textContent='Diferencia en '+y+' años';q('[data-o="d"]').textContent=fmt(-d);q('[data-o="note"]').textContent='Con estos datos la suscripción resulta menor en este plazo. Habla con un asesor para revisar la mejor opción.';}
+      var prod=inp('prod');var name=prod.options[prod.selectedIndex].text.split(' · ')[0];
+      var msg='Hola ProTech, quiero cotizar '+name+' con licencia perpetua ('+n+' licencia'+(n>1?'s':'')+').'+(sub?' Hoy pago '+fmt(sub)+' al año por licencia de suscripción.':'');var go=q('.lp-go');go.setAttribute('data-msg',msg);go.href=link(msg);}
+    inp('prod').addEventListener('change',function(e){inp('lic').value=Number(e.target.value).toLocaleString('es-MX');calc();});
+    ['sub','lic','mant','n'].forEach(function(k){inp(k).addEventListener('input',calc);});
+    ['sub','lic'].forEach(function(k){inp(k).addEventListener('blur',function(){inp(k).value=num(inp(k).value).toLocaleString('es-MX');});});
+    c.querySelectorAll('.lp-n button').forEach(function(b){b.addEventListener('click',function(){inp('n').value=Math.max(1,Math.min(500,(num(inp('n').value)||1)+ +b.getAttribute('data-q')));calc();});});
+    c.querySelectorAll('.lp-hz button').forEach(function(b){b.addEventListener('click',function(){y=+b.getAttribute('data-y');c.querySelectorAll('.lp-hz button').forEach(function(x){x.classList.toggle('on',x===b);});calc();});});
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen=true;calc();io.disconnect();}},{threshold:.3});io.observe(c);}else seen=true;
+    calc();
+  });
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){
