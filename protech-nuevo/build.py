@@ -232,6 +232,7 @@ def main():
         f"<style>:root{{color-scheme:light}}body{{background:#fff;color:#33415c}}body::before{{content:\"\";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:#fff}}{render(css, pv_url, pv_img)}</style>\n"
         '<div class="pt">' + render(header, pv_url, pv_img) + "<main>" + sections + "</main>"
         + render(footer, pv_url, pv_img) + f"</div>\n<script>{js}</script>\n")
+    preview = re.sub(r'href="#[\w-]+#([\w-]+)"', r'href="#\1"', preview)
     (ROOT / "vista-previa.html").write_text(preview, encoding="utf-8")
     print(f"{len(pages)} páginas generadas; vista previa {len(preview)//1024} KB")
 
