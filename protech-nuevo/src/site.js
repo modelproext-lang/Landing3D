@@ -289,7 +289,7 @@
   });
   // productos del inicio: el video de la tarjeta visible se reproduce solo cuando la sección está en pantalla
   document.querySelectorAll('.pt [data-pc]').forEach(function(c){
-    var vis=false;function sync(){c.querySelectorAll('.pc-s').forEach(function(s){var v=s.querySelector('video');if(!v)return;if(vis&&s.classList.contains('on')&&!c.closest('[hidden]')){v.preload='auto';var r=v.play();if(r&&r.catch)r.catch(function(){});}else v.pause();});}
+    var vis=false;function sync(){c.querySelectorAll('.pc-s').forEach(function(s){s.querySelectorAll('video').forEach(function(v){if(vis&&s.classList.contains('on')&&!c.closest('[hidden]')){v.preload='auto';var r=v.play();if(r&&r.catch)r.catch(function(){});}else v.pause();});});}
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync();},{threshold:.3}).observe(c);
     new MutationObserver(sync).observe(c,{subtree:true,attributes:true,attributeFilter:['class']});
   });
