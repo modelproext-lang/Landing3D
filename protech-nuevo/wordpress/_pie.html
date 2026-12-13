@@ -479,6 +479,36 @@
     chk();addEventListener('hashchange',chk);
     d.addEventListener('toggle',function(){if(d.open)track('soporte_abrir',{});});
   });
+  // licencia de evaluación especial (desde preguntas frecuentes): ventana con formulario -> lead en Odoo
+  (function(){
+    var m=root.querySelector('[data-evm]');if(!m)return;
+    var f=m.querySelector('[data-evm-f]'),ok=m.querySelector('[data-evm-ok]'),err=f.querySelector('[data-ferr]'),demo=!f.getAttribute('action'),last=null;
+    var q=new URLSearchParams(location.search),saved={};try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');}catch(e){}
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(f[k])f[k].value=q.get(k)||saved[k]||'';});
+    f.whatsapp.addEventListener('input',function(){f.whatsapp.value=telFmt(telDig(f.whatsapp.value));});
+    function open(){last=document.activeElement;f.t0.value=String(Date.now());err.hidden=true;m.hidden=false;document.documentElement.style.overflow='hidden';
+      if(ok.hidden){f.hidden=false;setTimeout(function(){f.nombre.focus();},60);}track('evaluacion_intent',{});}
+    function close(){m.hidden=true;document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
+    root.querySelectorAll('[data-evm-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open();});});
+    m.querySelectorAll('[data-evm-x]').forEach(function(x){x.addEventListener('click',close);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();err.hidden=true;var bad=[];
+      f.querySelectorAll('input,select,textarea').forEach(function(i){i.removeAttribute('aria-invalid');});
+      if(!nameOk(f.nombre.value))bad.push(['nombre',ERR.nombre]);
+      if(!txtOk(f.empresa.value,2))bad.push(['empresa',ERR.empresa]);
+      if(!mailOk(f.correo.value))bad.push(['correo',ERR.correo]);
+      if(!telOk(telDig(f.whatsapp.value)))bad.push(['whatsapp',ERR.whatsapp]);
+      if(!f.estado.value)bad.push(['estado',ERR.estado]);
+      if(!f.producto.value)bad.push(['producto',ERR.producto]);
+      if(!txtOk(f.interes.value,10))bad.push(['interes','Cuéntanos qué necesitas evaluar.']);
+      if(bad.length){bad.forEach(function(b){f[b[0]].setAttribute('aria-invalid','true');});f[bad[0][0]].focus();err.innerHTML=bad.map(function(b){return b[1];}).join('<br>');err.hidden=false;return;}
+      var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+      var p=demo?new Promise(function(r){setTimeout(function(){r({ok:true});},500);}):fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false};});});
+      p.then(function(res){if(!res.ok)throw 0;track('generate_lead',{form:'evaluacion',producto:f.producto.value});f.hidden=true;ok.hidden=false;ok.focus();})
+       .catch(function(){btn.disabled=false;btn.textContent='Enviar solicitud';err.innerHTML='No pudimos enviar tu solicitud. Escríbenos por <a href="'+link('Hola ProTech, necesito una licencia de evaluación especial.')+'" target="_blank" rel="noopener">WhatsApp</a>.';err.hidden=false;});
+    });
+  })();
   // ===== cotizador de licencias =====
   function money(n){return '$'+Math.round(n).toLocaleString('es-MX');}
   document.querySelectorAll('.pt .cz').forEach(function(cz){

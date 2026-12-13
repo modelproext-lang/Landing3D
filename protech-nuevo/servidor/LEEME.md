@@ -19,6 +19,9 @@ El formulario "¿Necesitas soporte técnico?" del Centro de descargas manda un c
 - El remitente es `no-reply@protechmexico.com`. Créalo en SiteGround (Email → Accounts) o cámbialo en `PT_SOPORTE_DE` por una cuenta que exista; si no, el correo puede caer en spam.
 - Límite: 5 solicitudes por hora por IP.
 
+## Evaluación especial
+El enlace "solicítala aquí" de las preguntas frecuentes de Descargas abre un formulario que envía a `cotizacion.php` con `tipo=evaluacion`. Entra a Odoo como "[Evaluación especial] Empresa · Producto", con la etiqueta "Evaluación especial" y lo que necesita evaluar en la descripción.
+
 ## Instalar en SiteGround
 1. Sube `cotizacion.php`, `soporte.php` y `validar.php` a la raíz de `public_html` del sitio principal, junto a `wp-config.php`. WordPress no lo toca.
 2. Copia el archivo de credenciales de Odoo de la landing como `odoo-config.php` **una carpeta arriba de public_html** del sitio principal. Debe quedar fuera de la web y nunca en el repositorio. Si ya existe ahí, no hagas nada.

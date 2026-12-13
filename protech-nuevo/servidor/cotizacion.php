@@ -62,10 +62,10 @@ $L = [
     'licencias' => f('licencias', 10),
     'edicion'   => f('producto', 80),
     'modalidad' => f('modalidad', 40),
-    'interes'   => f('interes', 120),
+    'interes'   => f('interes', 400),
     'calculo'   => f('calculo', 600),
     'origen'    => f('origen', 120),
-    'tipo'      => f('tipo', 20) === 'descarga' ? 'descarga' : 'cotizacion',
+    'tipo'      => in_array(f('tipo', 20), ['descarga', 'evaluacion'], true) ? f('tipo', 20) : 'cotizacion',
     'estado'    => strtoupper(f('estado', 3)),
     'estado_ip' => f('estado_ip', 60),
 ];
@@ -81,7 +81,8 @@ $digits = pt_tel_digitos($L['whatsapp']);
 $telOk = pt_tel_ok($digits);
 if (!pt_nombre_ok($L['nombre']) || !$telOk || !pt_correo_ok($L['correo'])
     || mb_strlen($L['empresa']) < 2 || $L['estado'] === ''
-    || ($L['tipo'] !== 'descarga' && !in_array($L['licencias'], ['1', '2-5', '6+'], true))) {
+    || ($L['tipo'] === 'evaluacion' && mb_strlen($L['interes']) < 10)
+    || ($L['tipo'] === 'cotizacion' && !in_array($L['licencias'], ['1', '2-5', '6+'], true))) {
     http_response_code(422); out(false, 'invalid');
 }
 
@@ -145,8 +146,8 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     $esLT = false; $esPE = false;
     $familia = stripos($L['edicion'], 'ZW3D') !== false ? 'ZW3D' : (stripos($L['edicion'], 'ZWCAD') !== false ? 'ZWCAD' : '');
     $anuncio = $utm['utm_content'] ?? '';   // en Meta: nombre del conjunto de anuncios (estado)
-    $esDL = $L['tipo'] === 'descarga';
-    $titulo = ($esDL ? '[Descarga] ' : '') . ($esPE ? '[Plan especial] ' : '') . ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'Cotización')
+    $esDL = $L['tipo'] === 'descarga'; $esEV = $L['tipo'] === 'evaluacion';
+    $titulo = ($esDL ? '[Descarga] ' : '') . ($esEV ? '[Evaluación especial] ' : '') . ($esPE ? '[Plan especial] ' : '') . ($esLT ? '[Usuario AutoCAD LT] ' : '') . ($L['empresa'] ?: $L['nombre']) . ' · ' . ($L['edicion'] ?: 'Cotización')
             . ($anuncio !== '' ? ' (Anuncio: ' . $anuncio . ')' : ' (Sitio web)');
     $nota = '<p><b>Formulario del sitio protechmexico.com</b></p><ul>'
           . '<li>Le interesa: ' . htmlspecialchars($L['edicion'] ?: 'No eligió') . '</li>'
@@ -191,6 +192,7 @@ function crear_en_odoo($c, $L, $phone, $utm) {
     $tags = $familia !== '' ? [odoo_ref($c, $uid, 'crm.tag', $familia)] : [];
     if (!empty($c['tag'])) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag']);
     if ($esDL) $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Descarga de prueba');
+    if ($esEV) $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Evaluación especial');
     if ($esLT) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_lt'] ?? 'Usuario AutoCAD LT');
     if ($L['calculo'] !== '') $tags[] = odoo_ref($c, $uid, 'crm.tag', 'Calculadora de ahorro');
     if ($esPE) $tags[] = odoo_ref($c, $uid, 'crm.tag', $c['tag_pe'] ?? 'Plan especial');
