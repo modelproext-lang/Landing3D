@@ -506,6 +506,37 @@
        .catch(function(){btn.disabled=false;btn.textContent='Enviar solicitud';err.innerHTML='No pudimos enviar tu solicitud. Escríbenos por <a href="'+link('Hola ProTech, necesito una licencia de evaluación especial.')+'" target="_blank" rel="noopener">WhatsApp</a>.';err.hidden=false;});
     });
   })();
+  // Programa de Partners: botones que preseleccionan el programa + formulario de solicitud -> lead en Odoo
+  (function(){
+    var f=root.querySelector('[data-ptn-f]');if(!f)return;
+    var ok=root.querySelector('[data-ptn-ok]'),err=f.querySelector('[data-ferr]'),demo=!f.getAttribute('action');
+    var q=new URLSearchParams(location.search),saved={};try{saved=JSON.parse(localStorage.getItem('pt_utm')||'{}');}catch(e){}
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(f[k])f[k].value=q.get(k)||saved[k]||'';});
+    f.t0.value=String(Date.now());
+    f.whatsapp.addEventListener('input',function(){f.whatsapp.value=telFmt(telDig(f.whatsapp.value));});
+    root.querySelectorAll('[data-ptn-go]').forEach(function(a){a.addEventListener('click',function(){
+      var v=a.getAttribute('data-ptn-go');[].forEach.call(f.querySelectorAll('input[name=programa]'),function(r){r.checked=r.value===v;});
+      track('partner_intent',{programa:v});setTimeout(function(){if(!f.hidden)f.nombre.focus({preventScroll:true});},500);
+    });});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();err.hidden=true;var bad=[];
+      f.querySelectorAll('input,select,textarea').forEach(function(i){i.removeAttribute('aria-invalid');});
+      if(!nameOk(f.nombre.value))bad.push(['nombre',ERR.nombre]);
+      if(!txtOk(f.empresa.value,2))bad.push(['empresa','Escribe tu empresa o actividad.']);
+      if(!mailOk(f.correo.value))bad.push(['correo',ERR.correo]);
+      if(!telOk(telDig(f.whatsapp.value)))bad.push(['whatsapp',ERR.whatsapp]);
+      if(!f.estado.value)bad.push(['estado',ERR.estado]);
+      if(!f.giro.value)bad.push(['giro','Elige tu giro.']);
+      if(bad.length){bad.forEach(function(b){f[b[0]].setAttribute('aria-invalid','true');});f[bad[0][0]].focus();err.innerHTML=bad.map(function(b){return b[1];}).join('<br>');err.hidden=false;return;}
+      var prog=(f.querySelector('input[name=programa]:checked')||{}).value||'Reseller';
+      f.producto.value='Programa de Partners · '+(prog==='Referidos'?'Referidor':'Distribuidor (reseller)');
+      f.interes.value=('Giro: '+f.giro.value+'. '+f.mensaje.value.trim()).trim();
+      var btn=f.querySelector('button[type=submit]'),bh=btn.innerHTML;btn.disabled=true;btn.textContent='Enviando…';
+      var p=demo?new Promise(function(r){setTimeout(function(){r({ok:true});},500);}):fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false};});});
+      p.then(function(res){if(!res.ok)throw 0;track('generate_lead',{form:'partners',programa:prog});f.hidden=true;ok.hidden=false;ok.focus();})
+       .catch(function(){btn.disabled=false;btn.innerHTML=bh;err.innerHTML='No pudimos enviar tu solicitud. Escríbenos por <a href="'+link('Hola ProTech, quiero información del programa de Partners.')+'" target="_blank" rel="noopener">WhatsApp</a>.';err.hidden=false;});
+    });
+  })();
   // Página ZWCAD: lógica de la landing de fin de año (precios, calculadora, comparativa, funciones)
 try{(function () {
   var R = document.querySelector('.pt [data-lzroot]'); if (!R) return;

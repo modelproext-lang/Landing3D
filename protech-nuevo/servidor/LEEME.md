@@ -32,3 +32,6 @@ Si Odoo falla, el lead llega por correo a `fallback_email` (configurado en `odoo
 
 ## Vista previa
 En `vista-previa.html` el formulario corre en modo demostración: no envía nada, solo muestra los pasos.
+
+## Programa de Partners (tipo=partner)
+El formulario de `/partner/` envía a `cotizacion.php` con `tipo=partner`. Entra a Odoo como Lead con el título `[Partner] Empresa · Programa de Partners · Distribuidor (reseller)|Referidor`, la etiqueta **Programa de Partners** y en "Interés" el giro y el comentario. No pide licencias. Basta con volver a subir `cotizacion.php`.
