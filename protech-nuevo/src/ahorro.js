@@ -1,5 +1,6 @@
   // ===== calculadora de ahorro ZWCAD vs suscripción =====
   document.querySelectorAll('.pt .sv').forEach(function(sv){
+    if(sv.closest('.lzw'))return;
     var D=JSON.parse(sv.getAttribute('data-sv')),st={v:1,t:'sa',n:1,cur:25000,plan:'mant',up:3,mv:false,mp:false};
     function fmt(n){return '$'+Math.round(n).toLocaleString('es-MX');}
     var opts=D.map(function(p,i){return '<option value="'+i+'"'+(i===1?' selected':'')+'>'+({'ZWCAD Standard':'ZWCAD Standard (sólo 2D)','ZWCAD Professional':'ZWCAD Professional (2D y 3D)'}[p.name]||p.name)+'</option>';}).join('');

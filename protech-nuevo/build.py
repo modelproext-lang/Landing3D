@@ -183,7 +183,7 @@ def render(text, url_of, img_of):
 def main():
     pages = load_pages()
     by_id = {p["id"]: p for p in pages}
-    css = (SRC / "base.css").read_text(encoding="utf-8") + (SRC / "cotizador.css").read_text(encoding="utf-8") + (SRC / "zw3d.css").read_text(encoding="utf-8") + (SRC / "about.css").read_text(encoding="utf-8")
+    css = (SRC / "base.css").read_text(encoding="utf-8") + (SRC / "cotizador.css").read_text(encoding="utf-8") + (SRC / "zw3d.css").read_text(encoding="utf-8") + (SRC / "about.css").read_text(encoding="utf-8") + (SRC / "zwcad-promo.css").read_text(encoding="utf-8")
     js = (SRC / "site.js").read_text(encoding="utf-8")
     marker = "  // single-file preview: hash router"
     js = js.replace(marker, (SRC / "cotizador.js").read_text(encoding="utf-8") + (SRC / "ahorro.js").read_text(encoding="utf-8") + marker, 1)
@@ -227,7 +227,7 @@ def main():
         if name.endswith(".mp4"):
             return "img/" + name  # se publica como archivo aparte
         if name not in cache:
-            mime = "image/svg+xml" if name.endswith(".svg") else ("video/mp4" if name.endswith(".mp4") else "image/webp")
+            mime = "image/svg+xml" if name.endswith(".svg") else ("video/mp4" if name.endswith(".mp4") else ("image/png" if name.endswith(".png") else "image/webp"))
             cache[name] = f"data:{mime};base64," + base64.b64encode((ROOT / "img" / name).read_bytes()).decode()
         return cache[name]
 
