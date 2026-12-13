@@ -1681,3 +1681,5 @@
 @media(max-width:860px){.pt .sup-g{grid-template-columns:1fr}}
 .pt .dlx-nlm>div:first-child{flex:1 1 320px}
 @media(max-width:560px){.pt .dlx-nlm .dlc-seg{width:100%}.pt .dlx-nlm .dlc-seg button{flex:1}}
+.pt .sup-call a{color:var(--n);font-weight:700;white-space:nowrap}
+.pt textarea{background:#fff;color:var(--n)}
