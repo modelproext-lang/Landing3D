@@ -430,7 +430,7 @@
       track('download_intent',{producto:name});}
     function close(){m.hidden=true;document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
     root.querySelectorAll('[data-dl-open]').forEach(function(b){b.addEventListener('click',function(){
-      var k=b.getAttribute('data-k');if(!k){var on=b.closest('.dlc').querySelector('.dlc-seg .on');k=on&&on.getAttribute('data-k');}open(k);});});
+      var k=b.getAttribute('data-k');if(!k){var on=b.closest('.dlc,.dlx-nlm').querySelector('.dlc-seg .on');k=on&&on.getAttribute('data-k');}open(k);});});
     m.querySelectorAll('[data-dlm-x]').forEach(function(x){x.addEventListener('click',close);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
     f.addEventListener('submit',function(e){
