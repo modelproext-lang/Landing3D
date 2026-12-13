@@ -1683,3 +1683,19 @@
 @media(max-width:560px){.pt .dlx-nlm .dlc-seg{width:100%}.pt .dlx-nlm .dlc-seg button{flex:1}}
 .pt .sup-call a{color:var(--n);font-weight:700;white-space:nowrap}
 .pt textarea{background:#fff;color:var(--n)}
+.pt textarea:focus{outline:2px solid var(--b);border-color:transparent}
+.pt .dln{margin-top:16px;padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.pt .dln-h b{display:block;color:var(--n)}
+.pt .dln-h small{color:var(--m);font-size:14px}
+.pt .dln-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pt .dln-c{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--l)}
+.pt .dln-c img{width:40px;height:40px;border-radius:10px;flex:none}
+.pt .dln-c div{flex:1;min-width:0}
+.pt .dln-c b{display:block;color:var(--n);font-size:15px}
+.pt .dln-c small{color:var(--m);font-size:13.5px}
+.pt .dln-c .btn{display:inline-flex;align-items:center;gap:8px;flex:none;background:#fff;padding:10px 16px}
+.pt .dln-c .btn svg{width:18px;height:18px}
+.pt .dln-c .btn:after{display:none}
+@media(max-width:700px){.pt .dln-g{grid-template-columns:1fr}.pt .dln{padding:18px}}
+@media(max-width:420px){.pt .dln-c{flex-wrap:wrap}.pt .dln-c .btn{width:100%;justify-content:center}}
+.pt .dln-c .btn{border:1px solid #b9d8f7}.pt .dln-c small{font-weight:600;color:var(--b)}
