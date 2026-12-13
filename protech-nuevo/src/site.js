@@ -459,6 +459,12 @@
        .catch(function(){btn.disabled=false;btn.textContent='Enviar solicitud';err.innerHTML='No pudimos enviar tu solicitud. Llámanos al <a href="tel:+524429494873">442 949 4873</a> o escribe a <a href="mailto:soporte@protechmexico.com">soporte@protechmexico.com</a>.';err.hidden=false;});
     });
   });
+  // soporte técnico desplegable: se abre solo si llegan con #soporte-tecnico
+  root.querySelectorAll('[data-sup-d]').forEach(function(d){
+    function chk(){if(location.hash==='#soporte-tecnico'){d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'});},40);}}
+    chk();addEventListener('hashchange',chk);
+    d.addEventListener('toggle',function(){if(d.open)track('soporte_abrir',{});});
+  });
   // single-file preview: hash router
   var pages=root.querySelectorAll('[data-page]');
   if(pages.length>1){
