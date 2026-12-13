@@ -5,7 +5,7 @@
  */
 header('X-Robots-Tag: noindex');
 const PT_SOPORTE_PARA = 'soporte@protechmexico.com';
-const PT_SOPORTE_DE   = 'no-reply@protechmexico.com';   // debe ser una cuenta del dominio para que no caiga en spam
+const PT_SOPORTE_DE   = 'contacto@protechmexico.com';   // cuenta real del dominio; el cliente queda en Reply-To
 
 function out($ok, $err = '', $extra = []) {
     $json = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false;

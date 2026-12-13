@@ -16,7 +16,7 @@ Es la misma lógica que la landing de diciembre. Cambian estas etiquetas: "Sitio
 ## Soporte técnico (`soporte.php`)
 El formulario "¿Necesitas soporte técnico?" del Centro de descargas manda un correo a **soporte@protechmexico.com** con folio, datos del cliente y un enlace directo a su WhatsApp. Responder al correo le contesta al cliente (Reply-To).
 - No usa credenciales: usa `mail()` del servidor.
-- El remitente es `no-reply@protechmexico.com`. Créalo en SiteGround (Email → Accounts) o cámbialo en `PT_SOPORTE_DE` por una cuenta que exista; si no, el correo puede caer en spam.
+- El remitente es `contacto@protechmexico.com` (cuenta real). Si el correo del dominio no está en SiteGround, revisa que el SPF del dominio incluya a SiteGround; si no, el aviso puede caer en spam.
 - Límite: 5 solicitudes por hora por IP.
 
 ## Evaluación especial
