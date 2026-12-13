@@ -775,3 +775,13 @@
 .pt .lzw .terms-d .terms-l{padding:4px 0 6px}
 .pt .lzw .pay2 .pl{background:none;color:inherit;padding:0}
 .pt .lzw .terms{background:var(--l);padding:0 0 56px}
+/* logos: título igual a los h2 de sección, fondo blanco y logos sin recuadro */
+.pt .lzw .logos{background:#fff;border-bottom:0;padding:56px 0 40px}
+.pt .lzw .lg-h{text-align:center;margin-bottom:22px}
+.pt .lzw .logos h2.lg-t{font-size:clamp(28px,3.6vw,40px);margin:0;background-image:linear-gradient(90deg,#0b1b33 0%,#0b1b33 18%,#0a6ac9 68%,#0096ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.pt .lzw .lg-t span{background:none;-webkit-text-fill-color:inherit}
+.pt .lzw .mq li,.pt .lzw .mq li:hover{background:none;border:0;box-shadow:none;height:80px;min-width:0;padding:0 30px}
+.pt .lzw .mq li:hover{transform:scale(1.08)}
+.pt .lzw .mq ul{gap:0;padding-right:0}
+@media(max-width:600px){.pt .lzw .logos{padding:40px 0 28px}.pt .lzw .mq li,.pt .lzw .mq li:hover{height:64px;padding:0 20px}}
+.pt .lzw .logos h2.lg-t{margin:0 auto;text-align:center}
