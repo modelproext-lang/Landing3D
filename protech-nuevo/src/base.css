@@ -1672,3 +1672,10 @@
 .pt .dlq-f p a{color:var(--b);font-weight:700}
 .pt .dlq-f p a:hover{text-decoration:underline}
 .pt .dlm{z-index:1000}
+.pt .sup-t .sup-h+.sup-h{margin-top:12px}
+.pt a.sup-call{align-items:center;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.pt a.sup-call:hover{border-color:#9fcbf7;box-shadow:0 10px 24px -16px rgba(0,120,230,.6)}
+.pt .sup-call strong{color:var(--n);font-weight:700;white-space:nowrap}
+.pt .sup-call div{flex:1}
+.pt .sup-cb{flex:none;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:999px;padding:8px 16px}
+@media(max-width:860px){.pt .sup-g{grid-template-columns:1fr}}
