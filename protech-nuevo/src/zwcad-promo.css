@@ -762,3 +762,16 @@
 /* ajustes del sitio */
 .pt .lzw .lz-wm{display:block;height:34px;width:auto;margin:0 0 18px}
 .pt .lzw .lz-lead .fcard{width:100%}
+
+/* logos: el sitio usa carrusel arrastrable; aquí se conserva la marquesina animada de la landing */
+.pt .lzw .mq{overflow:hidden!important;cursor:default}
+.pt .lzw .mq ul{animation:lzptMq 38s linear infinite!important}
+.pt .lzw .mq:hover ul{animation-play-state:paused!important}
+@media(max-width:600px){.pt .lzw .mq ul{animation-duration:28s!important}}
+@media(prefers-reduced-motion:reduce){.pt .lzw .mq ul{animation:none!important}}
+/* términos desplegables */
+.pt .lzw .terms-d{max-width:820px;margin:0 auto}
+.pt .lzw .terms-d>summary{font-size:15px;font-weight:600;color:var(--n)}
+.pt .lzw .terms-d .terms-l{padding:4px 0 6px}
+.pt .lzw .pay2 .pl{background:none;color:inherit;padding:0}
+.pt .lzw .terms{background:var(--l);padding:0 0 56px}

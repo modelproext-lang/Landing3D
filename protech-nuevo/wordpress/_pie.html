@@ -101,6 +101,13 @@
         var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;
         if(el.matches('.feat>div,.prod,.plan,.step,.st,.rs>div,.dl>div,details,.about-glass>li,.how-c,.z3-adv>a,.z3-ctrl>div,.z3-cases>article,.z3-reviews>figure,.z3-points>div'))el.style.setProperty('--d',Math.min(sib,5)*0.08+'s');
       });});
+      // ZWCAD (secciones de la landing): animación de entrada propia, sin tocar el hero
+      var lz=['.c>.eb','.c>h2','.c>.lead','.tabs','.pay2','.plans>*','.lt-one','.vb','.calc','.vr-pick','.bia-hint','.bia-tabs','.mg-list>*','.mg-media','.trm','.tr-g>*','.faq>details','.final-txt','.lz-lead','.terms-d'];
+      r.querySelectorAll('.lzw section:not(.hero):not(.logos)').forEach(function(sec){lz.forEach(function(sel){sec.querySelectorAll(sel).forEach(function(el){
+        if(el.hasAttribute('data-aos'))return;el.classList.remove('rv');
+        el.setAttribute('data-aos',el.matches('.mg-media,.lz-lead')?'fade-left':'fade-up');
+        if(el.matches('.plans>*,.mg-list>*,.tr-g>*,.faq>details')){var k=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',Math.min(k,5)*0.08+'s');}
+      });});});
       r.classList.add('aos');
     });
     var io=new IntersectionObserver(function(es){es.forEach(function(e){var rep=e.target.closest('[data-aos-repeat]');if(e.isIntersecting){e.target.classList.add('in');if(!rep)io.unobserve(e.target);}else if(rep&&e.boundingClientRect.top>0){e.target.classList.remove('in');}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});

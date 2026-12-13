@@ -1471,10 +1471,10 @@
 .pt .vd-cover{padding:0;cursor:pointer;background:none}
 .pt .vd-cover img{object-fit:cover;transition:transform .6s}
 .pt .vd-cover:hover img{transform:scale(1.03)}
-.pt .vd-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,150,255,.92);box-shadow:0 0 0 10px rgba(0,150,255,.22),0 16px 40px rgba(0,40,110,.45);transition:transform .25s}
-.pt .vd-play svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.pt .vd-cover .vd-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,150,255,.92);box-shadow:0 0 0 10px rgba(0,150,255,.22),0 16px 40px rgba(0,40,110,.45);transition:transform .25s}
+.pt .vd-cover .vd-play svg{width:34px;height:34px;fill:#fff;margin-left:4px}
 .pt .vd-cover:hover .vd-play{transform:scale(1.08)}
-.pt .vd-play:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(124,196,255,.7);animation:vdPing 2.4s ease-out infinite}
+.pt .vd-cover .vd-play:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(124,196,255,.7);animation:vdPing 2.4s ease-out infinite}
 @keyframes vdPing{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
 .pt .vd-info{padding:18px 4px 0}
 .pt .vd-info small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
@@ -1496,7 +1496,7 @@
 .pt .vd-yt svg{width:26px;height:26px}
 .pt .vd-yt:hover{border-color:#ffb3c2;color:#cc0029}
 @media(max-width:960px){.pt .vd-g{grid-template-columns:1fr}}
-@media(max-width:560px){.pt .vd-it{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:8px}.pt .vd-play{width:68px;height:68px;margin:-34px 0 0 -34px}.pt .vd-play svg{width:28px;height:28px}}
+@media(max-width:560px){.pt .vd-it{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:8px}.pt .vd-cover .vd-play{width:68px;height:68px;margin:-34px 0 0 -34px}.pt .vd-play svg{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.pt .vd-play:before{animation:none}}
 @media(min-width:961px){.pt .vd-list{gap:8px}.pt .vd-it{grid-template-columns:128px minmax(0,1fr);padding:8px;gap:12px}.pt .vd-tx small{font-size:11px;margin-bottom:2px}.pt .vd-tx b{font-size:14px}.pt .vd-yt{margin-top:8px;padding:11px}}
 .pt .vd-open{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--b)}

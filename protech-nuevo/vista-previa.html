@@ -1475,10 +1475,10 @@
 .pt .vd-cover{padding:0;cursor:pointer;background:none}
 .pt .vd-cover img{object-fit:cover;transition:transform .6s}
 .pt .vd-cover:hover img{transform:scale(1.03)}
-.pt .vd-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,150,255,.92);box-shadow:0 0 0 10px rgba(0,150,255,.22),0 16px 40px rgba(0,40,110,.45);transition:transform .25s}
-.pt .vd-play svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.pt .vd-cover .vd-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,150,255,.92);box-shadow:0 0 0 10px rgba(0,150,255,.22),0 16px 40px rgba(0,40,110,.45);transition:transform .25s}
+.pt .vd-cover .vd-play svg{width:34px;height:34px;fill:#fff;margin-left:4px}
 .pt .vd-cover:hover .vd-play{transform:scale(1.08)}
-.pt .vd-play:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(124,196,255,.7);animation:vdPing 2.4s ease-out infinite}
+.pt .vd-cover .vd-play:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(124,196,255,.7);animation:vdPing 2.4s ease-out infinite}
 @keyframes vdPing{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
 .pt .vd-info{padding:18px 4px 0}
 .pt .vd-info small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
@@ -1500,7 +1500,7 @@
 .pt .vd-yt svg{width:26px;height:26px}
 .pt .vd-yt:hover{border-color:#ffb3c2;color:#cc0029}
 @media(max-width:960px){.pt .vd-g{grid-template-columns:1fr}}
-@media(max-width:560px){.pt .vd-it{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:8px}.pt .vd-play{width:68px;height:68px;margin:-34px 0 0 -34px}.pt .vd-play svg{width:28px;height:28px}}
+@media(max-width:560px){.pt .vd-it{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:8px}.pt .vd-cover .vd-play{width:68px;height:68px;margin:-34px 0 0 -34px}.pt .vd-play svg{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.pt .vd-play:before{animation:none}}
 @media(min-width:961px){.pt .vd-list{gap:8px}.pt .vd-it{grid-template-columns:128px minmax(0,1fr);padding:8px;gap:12px}.pt .vd-tx small{font-size:11px;margin-bottom:2px}.pt .vd-tx b{font-size:14px}.pt .vd-yt{margin-top:8px;padding:11px}}
 .pt .vd-open{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--b)}
@@ -3024,6 +3024,19 @@
 /* ajustes del sitio */
 .pt .lzw .lz-wm{display:block;height:34px;width:auto;margin:0 0 18px}
 .pt .lzw .lz-lead .fcard{width:100%}
+
+/* logos: el sitio usa carrusel arrastrable; aquí se conserva la marquesina animada de la landing */
+.pt .lzw .mq{overflow:hidden!important;cursor:default}
+.pt .lzw .mq ul{animation:lzptMq 38s linear infinite!important}
+.pt .lzw .mq:hover ul{animation-play-state:paused!important}
+@media(max-width:600px){.pt .lzw .mq ul{animation-duration:28s!important}}
+@media(prefers-reduced-motion:reduce){.pt .lzw .mq ul{animation:none!important}}
+/* términos desplegables */
+.pt .lzw .terms-d{max-width:820px;margin:0 auto}
+.pt .lzw .terms-d>summary{font-size:15px;font-weight:600;color:var(--n)}
+.pt .lzw .terms-d .terms-l{padding:4px 0 6px}
+.pt .lzw .pay2 .pl{background:none;color:inherit;padding:0}
+.pt .lzw .terms{background:var(--l);padding:0 0 56px}
 </style>
 <div class="pt"><header class="nav"><div class="w">
   <a class="brand" href="#inicio"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iX+WbvuWxgl8yIiBkYXRhLW5hbWU9IuWbvuWxgiAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTkuMzcgMzMuMDMiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICMzMzM7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogIzAwOTZmZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9Il/lm77lsYJfMS0yIiBkYXRhLW5hbWU9IuWbvuWxgiAxIj4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01NC42Niw2LjU2Yy03LjMsMC0xMy4yNCw1Ljk0LTEzLjI0LDEzLjI0czUuOTQsMTMuMjQsMTMuMjQsMTMuMjQsMTMuMjQtNS45NCwxMy4yNC0xMy4yNC01Ljk0LTEzLjI0LTEzLjI0LTEzLjI0Wk01NC42NiwyNy4wMWMtMy45OCwwLTcuMjItMy4yNC03LjIyLTcuMjJzMy4yNC03LjIyLDcuMjItNy4yMiw3LjIyLDMuMjQsNy4yMiw3LjIyLTMuMjQsNy4yMi03LjIyLDcuMjJaIi8+CiAgICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMiIgcG9pbnRzPSI4Ny44MiAwIDYzLjU5IDAgNjMuNTkgMy45NyA3My43MiAzLjk3IDczLjcyIDMyLjY5IDc3LjY5IDMyLjY5IDc3LjY5IDMuOTcgODcuODIgMy45NyA4Ny44MiAwIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyLjM5LDBIMHYzMi42OWg2LjAxdi04LjQzaDYuMzhjNi43LDAsMTIuMTMtNS40MywxMi4xMy0xMi4xM1MxOS4wOSwwLDEyLjM5LDBaTTEyLjM5LDE4LjI1aC02LjM4VjYuMDFoNi4zOGMzLjM4LDAsNi4xMiwyLjc0LDYuMTIsNi4xMnMtMi43NCw2LjEyLTYuMTIsNi4xMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTQ3LjQ5LDYuNTZjLTMuMDQsMC01LjgxLDEuMTYtNy45MSwzLjA0VjBoLTMuOTd2MzIuNjloMy45N3YtMTQuMjVjMC00LjM2LDMuNTUtNy45MSw3LjkxLTcuOTFzNy45MSwzLjU1LDcuOTEsNy45MXYxNC4yNWgzLjk3di0xNC4yNWMwLTYuNTUtNS4zMy0xMS44OC0xMS44OC0xMS44OFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzMuMTYsNi43NGgtNi4wMXYyNS45NWg2LjAxdi0xMi4yNmMwLTQuMzMsMy41My03Ljg2LDcuODYtNy44NnYtNi4wMWMtMi45MiwwLTUuNjIuOTEtNy44NiwyLjQ1di0yLjI3WiIvPgogICAgICA8Zz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMzAuMjMsMjYuMjljLTEuNzYsMS43OS00LjEsMi43Ny02LjYxLDIuNzctNSwwLTkuMDctMy45OC05LjI1LTguOTNsLTMuMDksNC4zNWMxLjksNC45OSw2LjcsOC41NSwxMi4zNCw4LjU1LDMuNTgsMCw2LjkzLTEuNCw5LjQ0LTMuOTZsLTIuODMtMi43OFoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMjMuNjIsNi41NmMtNi41MSwwLTEwLjU5LDUuMzUtMTQuMzIsMTAuODNsLS44MiwxLjJjLTMuNjEsNS4zNS03LjAyLDEwLjQ3LTEyLjE2LDEwLjQ3cy05LjI3LTQuMTYtOS4yNy05LjI3LDQuMTYtOS4yNyw5LjI3LTkuMjdjNC40MywwLDguMTQsMy4xMiw5LjA1LDcuMjhoLTE0LjA3djMuOTdoMTIuODJsNC42MS02LjQ5Yy0xLjg1LTUuMDgtNi43LTguNzMtMTIuNDEtOC43My03LjMsMC0xMy4yNCw1Ljk0LTEzLjI0LDEzLjI0czUuOTQsMTMuMjQsMTMuMjQsMTMuMjRjMTMuOTUsMCwxNy4xMi0yMi41LDI3LjMtMjIuNSwyLjQ4LDAsNC44Ljk2LDYuNTUsMi43MWwyLjgxLTIuODFjLTIuNS0yLjUtNS44Mi0zLjg4LTkuMzYtMy44OFoiLz4KICAgICAgPC9nPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="ProTech México" width="145" height="30"></a>
@@ -3914,7 +3927,7 @@
 </section>
 <section data-lz class="terms" id="zw-terminos">
   <div class="w">
-    <h2>Términos y condiciones</h2>
+    <details class="terms-d"><summary>Términos y condiciones de la promoción</summary>
     <ul class="terms-l">
       <li><b>Vigencia:</b> hasta el 18 de diciembre de 2026, solo en la compra de licencias perpetuas nuevas de los productos participantes.</li>
       <li><b>Pago de contado:</b> 15% de descuento sobre el precio de lista.</li>
@@ -3924,7 +3937,7 @@
       <li><b>Mantenimiento:</b> ambas modalidades incluyen un año de mantenimiento: soporte técnico, reset de licencia por pérdida o daño del equipo y actualización a la versión 2027 cuando sea liberada. No incluye versiones posteriores. Aplica solo a licencias perpetuas, no a licencias anuales.</li>
       <li><b>Productos participantes:</b> ZWCAD 2026 Standard, ZWCAD 2026 Professional y ZWCAD MFG 2026, en licencias perpetuas individuales (Standalone) y de red (Network).</li>
       <li><b>Precios:</b> en pesos mexicanos (MXN) más IVA.</li>
-    </ul>
+    </ul></details>
   </div>
 </section>
 </div>
@@ -4775,6 +4788,13 @@
         var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;
         if(el.matches('.feat>div,.prod,.plan,.step,.st,.rs>div,.dl>div,details,.about-glass>li,.how-c,.z3-adv>a,.z3-ctrl>div,.z3-cases>article,.z3-reviews>figure,.z3-points>div'))el.style.setProperty('--d',Math.min(sib,5)*0.08+'s');
       });});
+      // ZWCAD (secciones de la landing): animación de entrada propia, sin tocar el hero
+      var lz=['.c>.eb','.c>h2','.c>.lead','.tabs','.pay2','.plans>*','.lt-one','.vb','.calc','.vr-pick','.bia-hint','.bia-tabs','.mg-list>*','.mg-media','.trm','.tr-g>*','.faq>details','.final-txt','.lz-lead','.terms-d'];
+      r.querySelectorAll('.lzw section:not(.hero):not(.logos)').forEach(function(sec){lz.forEach(function(sel){sec.querySelectorAll(sel).forEach(function(el){
+        if(el.hasAttribute('data-aos'))return;el.classList.remove('rv');
+        el.setAttribute('data-aos',el.matches('.mg-media,.lz-lead')?'fade-left':'fade-up');
+        if(el.matches('.plans>*,.mg-list>*,.tr-g>*,.faq>details')){var k=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',Math.min(k,5)*0.08+'s');}
+      });});});
       r.classList.add('aos');
     });
     var io=new IntersectionObserver(function(es){es.forEach(function(e){var rep=e.target.closest('[data-aos-repeat]');if(e.isIntersecting){e.target.classList.add('in');if(!rep)io.unobserve(e.target);}else if(rep&&e.boundingClientRect.top>0){e.target.classList.remove('in');}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
