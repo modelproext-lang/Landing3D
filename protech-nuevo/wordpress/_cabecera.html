@@ -1700,6 +1700,21 @@
 @media(max-width:700px){.pt .dln-g{grid-template-columns:1fr}.pt .dln{padding:18px}}
 @media(max-width:420px){.pt .dln-c{flex-wrap:wrap}.pt .dln-c .btn{width:100%;justify-content:center}}
 .pt .dln-c .btn{border:1px solid #b9d8f7}.pt .dln-c small{font-weight:600;color:var(--b)}
+/* ZWCAD: bloque BIM (antes en el encabezado) */
+.pt .zbim{padding:clamp(24px,4vw,48px) 0}
+.pt .zbim-c{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(28px,4vw,52px);border-radius:24px;background:#06162e;box-shadow:0 30px 60px -30px rgba(7,42,87,.6)}
+.pt .zbim-bg{position:absolute;inset:0;background-size:cover;background-position:center right;opacity:.55}
+.pt .zbim-c:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#06162e 0%,rgba(6,22,46,.92) 45%,rgba(6,22,46,.35) 100%)}
+.pt .zbim-t,.pt .zbim-r{position:relative;z-index:2}
+.pt .zbim-t{max-width:620px}
+.pt .zbim .eb{color:#7cc4ff}
+.pt .zbim h2{color:#fff;-webkit-text-fill-color:#fff;background:none;font-size:clamp(28px,3.4vw,44px);line-height:1.08;margin:6px 0 12px}
+.pt .zbim h2 span{color:#3aa0ff;-webkit-text-fill-color:#3aa0ff}
+.pt .zbim-t p{color:#c9d9ee;margin:0 0 22px;max-width:540px}
+.pt .zbim-t small{display:block;margin-top:16px;font-size:12px;color:#8ea6c4}
+.pt .zbim-r .zb-ring{width:120px;height:120px;font-size:22px}
+@media(max-width:760px){.pt .zbim-r{display:none}.pt .zbim-c:before{background:rgba(6,22,46,.88)}}
+.pt .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ===== cotizador ===== */
 .pt .cz{text-align:left;margin-top:36px}
 .pt .cz-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
