@@ -254,7 +254,7 @@
         if(k>=0){var l=links[k],box=l.parentNode;box.scrollTo({left:l.offsetLeft-box.clientWidth/2+l.clientWidth/2,behavior:reduce?'auto':'smooth'});}}
     }
     links.forEach(function(a,i){a.addEventListener('click',function(e){var s=secs[i];if(!s)return;e.preventDefault();s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});});
-    nav.querySelector('.pnav-b').addEventListener('click',function(e){var s=secs[0];if(s){e.preventDefault();s.scrollIntoView({behavior:reduce?'auto':'smooth'});}});
+    nav.querySelector('.pnav-b').addEventListener('click',function(e){e.preventDefault();var t=hero||secs[0];var sh=document.querySelector('header.nav'),y=t?t.getBoundingClientRect().top+scrollY-(sh?sh.offsetHeight:0):0;scrollTo({top:y<150?0:y,behavior:reduce?'auto':'smooth'});});
     addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('hashchange',function(){cur=-1;document.documentElement.classList.remove('pnav-show');setTimeout(upd,60);});upd();
   });
   // misión, visión y valores: la tarjeta activa se expande (hover, foco o toque)
