@@ -1724,6 +1724,14 @@
 .pt .sp2-k b{font-size:22px;font-weight:700;color:#4fc3ff;letter-spacing:-.02em}
 @media(max-width:600px){.pt .sp2-k li{font-size:14px;padding:8px 14px}.pt .sp2-k b{font-size:19px}}
 .pt #zwcad-comparacion .sp2-l{max-width:980px}
+/* Localizador: tres tarjetas y soluciones que maneja cada reseller */
+.pt .rs.rs3{grid-template-columns:repeat(3,1fr)}
+.pt .rs.rs3>div{align-content:start}
+.pt .rs>div>img{max-width:100%}
+.pt .rs .sol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.pt .rs .sol li{font-size:12px;font-weight:700;color:var(--b);background:rgba(10,106,201,.08);border:1px solid rgba(10,106,201,.2);padding:3px 10px;border-radius:999px}
+@media(max-width:1000px){.pt .rs.rs3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.pt .rs.rs3{grid-template-columns:1fr}}
 /* ===== cotizador ===== */
 .pt .cz{text-align:left;margin-top:36px}
 .pt .cz-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
