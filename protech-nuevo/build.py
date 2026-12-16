@@ -34,21 +34,27 @@ PLANS = {
           "Cotas, anotaciones y cálculo mecánico"], False),
     ],
     "zw3d": [
-        ("ZW3D Lite", 36000, "Modelado básico de sólidos.", ["Modelado de sólidos", "Ensambles", "Planos 2D"], False),
-        ("ZW3D Standard", 60000, "Sólidos y superficies para producto real.",
+        ("ZW3D Lite", 45000, "Modelado básico de sólidos.", ["Modelado de sólidos", "Ensambles", "Planos 2D", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Standard", 75000, "Sólidos y superficies para producto real.",
          ["Modelado de superficies", "Ensambles y biblioteca de piezas", "Lámina (chapa metálica)", "Ingeniería inversa",
-          "Soldadura y estructuras", "Análisis estático de piezas"], True),
-        ("ZW3D Professional", 90000, "Standard más moldes y electrodos.",
-         ["Todo lo de Standard", "Diseño de moldes", "Electrodos", "Análisis estático de piezas"], False),
-        ("ZW3D Advanced", 100000, "Standard más tuberías, arneses y ECAD.",
+          "Soldadura y estructuras", "Análisis estático de piezas", "1 año de mantenimiento incluido"], True),
+        ("ZW3D Professional", 112500, "Standard más moldes y electrodos.",
+         ["Todo lo de Standard", "Diseño de moldes", "Electrodos", "Análisis estático de piezas", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Advanced", 125000, "Standard más tuberías, arneses y ECAD.",
          ["Todo lo de Standard", "Tuberías (Piping)", "Arneses (Harness)", "ECAD / MCAD", "Colaboración",
-          "Análisis estático de pieza y ensamble"], False),
-        ("ZW3D Premium", 144000, "La suite completa de diseño a fabricación.",
-         ["Todo lo de Standard", "Moldes y electrodos", "CAM 2X y 3X", "Análisis estático de pieza y ensamble"], False),
+          "Análisis estático de pieza y ensamble", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Ultimate", 180000, "La suite completa de diseño a fabricación.",
+         ["Todo lo de Standard", "Moldes y electrodos", "CAM 2X y 3X", "Análisis estático de pieza y ensamble", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on Structural (STD)", 50000, "Complemento de simulación estructural.",
+         ["Se agrega a tu licencia de ZW3D", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on Structural (PRO)", 125000, "Complemento de simulación estructural, nivel PRO.",
+         ["Se agrega a tu licencia de ZW3D", "1 año de mantenimiento incluido"], False),
     ],
     "cam": [
-        ("ZW3D CAM-2X", 50000, "Maquinado 2 ejes.", ["Fresado 2X", "Torneado 2X", "Edición de trayectorias"], False),
-        ("ZW3D CAM-3X", 90000, "Maquinado 2 y 3 ejes.", ["Fresado 2X", "Torneado 2X", "Fresado 3X (Quick Mill)", "Edición de trayectorias"], False),
+        ("ZW3D CAM-2X", 62500, "Maquinado 2 ejes.", ["Fresado 2X", "Torneado 2X", "Edición de trayectorias", "1 año de mantenimiento incluido"], False),
+        ("ZW3D CAM-3X", 112500, "Maquinado 2 y 3 ejes.", ["Fresado 2X", "Torneado 2X", "Fresado 3X (Quick Mill)", "Edición de trayectorias", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on 4-5X", 125000, "Complemento para maquinado de 4 y 5 ejes.",
+         ["Maquinado de 4 y 5 ejes", "Se agrega a tu licencia de ZW3D con CAM", "1 año de mantenimiento incluido"], False),
     ],
 }
 
@@ -59,18 +65,23 @@ NETWORK = {"ZWCAD Standard": 18980, "ZWCAD Professional": 24980, "ZWCAD MFG (Mec
 PRODUCTS = [  # orden y textos del cotizador
     ("zwcad", "ZWCAD", "CAD 2D/3D compatible con DWG", "logo-zwcad.webp"),
     ("zw3d", "ZW3D CAD", "CAD/CAE 3D todo en uno", "logo-zw3d.webp"),
-    ("cam", "ZW3D CAM", "Maquinado 2X y 3X", "logo-zw3d.webp"),
+    ("cam", "ZW3D CAM", "Maquinado de 2 a 5 ejes", "logo-zw3d.webp"),
 ]
 
 
 def cotizador_html(img_of, start=None):
     data = []
+    only3d = start in ("zw3d", "cam")
     for key, label, sub, logo in PRODUCTS:
+        if only3d and key == "zwcad":
+            continue
         data.append({"id": key, "label": label, "sub": sub, "logo": img_of(logo), "plans": [
             {"name": n, "price": p, "net": NETWORK.get(n), "desc": d, "feats": f, "hot": h}
             for n, p, d, f, h in PLANS[key]]})
     js = json.dumps(data, ensure_ascii=False).replace("'", "&#39;")
     st = f' data-start="{start}"' if start else ""
+    if only3d:
+        st += " data-iva"
     return (f"<div class=\"cz\"{st} data-cz='{js}'><noscript><p>Activa JavaScript para usar el cotizador, "
             "o consulta la lista de precios más abajo.</p></noscript></div>")
 
