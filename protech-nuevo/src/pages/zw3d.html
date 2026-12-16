@@ -94,18 +94,22 @@
 
 <!-- PRODUCCIÓN -->
 <section class="z3-dark" id="zw3d-produccion"><div class="w z3-flow">
-  <div class="z3-loop" aria-hidden="true">
-    <svg viewBox="0 0 400 400"><defs><linearGradient id="z3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6ac9"/><stop offset="1" stop-color="#3cabf6"/></linearGradient></defs>
-      <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(124,196,255,.18)" stroke-width="2"/>
-      <circle class="z3-ring" cx="200" cy="200" r="150" fill="none" stroke="url(#z3g)" stroke-width="3" stroke-dasharray="14 10"/>
-      <circle class="z3-dot" r="6" fill="#7cc4ff"><animateMotion dur="9s" repeatCount="indefinite" path="M200,50 a150,150 0 1,1 -0.1,0"/></circle>
-    </svg>
-    <div class="z3-node n1"><b>Diseñar</b><small>Modelado paramétrico</small></div>
-    <div class="z3-node n2"><b>Comprobar</b><small>CAE + interferencias</small></div>
-    <div class="z3-node n3"><b>Fabricar</b><small>Trayectorias CAM</small></div>
-    <div class="z3-node n4"><b>Entregar</b><small>Planos + BOM</small></div>
-    <div class="z3-node n5"><b>Variante</b><small>Copia BOM · parámetros</small></div>
-    <div class="z3-core"><b>ZWTeammate</b><small>Colaboración<br>CAE · CAM · BOM</small></div>
+  <div class="z3c-wrap">
+    <div class="z3c" data-z3c>
+      <svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="z3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6ac9"/><stop offset="1" stop-color="#3cabf6"/></linearGradient></defs>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(124,196,255,.18)" stroke-width="2"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="url(#z3g)" stroke-width="3" stroke-dasharray="14 10"/>
+        <circle class="z3c-dot" data-z3c-dot cx="200" cy="50" r="7" fill="#7cc4ff"/>
+      </svg>
+      <div class="z3c-hub"><img src="{{img:z3c-centro.webp}}" alt="Pieza: mitad física y mitad modelo digital" width="640" height="640" loading="lazy"><b>Un solo modelo 3D</b></div>
+      <div class="z3c-nd on" style="left:50%;top:12.5%"><span class="z3c-c"><img src="{{img:z3c-pieza.webp}}" alt="Pieza diseñada en 3D" width="320" height="320" loading="lazy"></span><b>Diseña</b></div>
+      <div class="z3c-nd" style="left:82.5%;top:31.25%"><span class="z3c-c"><img src="{{img:z3c-ensamble.webp}}" alt="Ensamble explosionado de la pieza" width="320" height="320" loading="lazy"></span><b>Ensambla</b></div>
+      <div class="z3c-nd" style="left:82.5%;top:68.75%"><span class="z3c-c"><img src="{{img:z3c-cae.webp}}" alt="Análisis de esfuerzos de la pieza" width="320" height="320" loading="lazy"></span><b>Simula</b></div>
+      <div class="z3c-nd" style="left:50%;top:87.5%"><span class="z3c-c"><img src="{{img:z3c-plano.webp}}" alt="Plano de fabricación de la pieza" width="320" height="320" loading="lazy"></span><b>Documenta</b></div>
+      <div class="z3c-nd" style="left:17.5%;top:68.75%"><span class="z3c-c"><img src="{{img:z3c-cam.webp}}" alt="Pieza en maquinado CNC" width="320" height="320" loading="lazy"></span><b>Fabrica</b></div>
+      <div class="z3c-nd" style="left:17.5%;top:31.25%"><span class="z3c-c"><img src="{{img:z3c-colab.webp}}" alt="Archivos del proyecto conectados" width="320" height="320" loading="lazy"></span><b>Colabora</b></div>
+    </div>
+    <p class="z3c-note">La colaboración y la gestión de datos dependen de la versión de ZW3D.</p>
   </div>
   <div>
     <span class="eb">Diseña. Simula. Fabrica.</span>
@@ -115,7 +119,7 @@
       <div><h3>Trabaja con la versión correcta</h3><p>Con la gestión de datos, tu equipo consulta los diseños vigentes y aprobados antes de fabricar.</p></div>
       <div><h3>Evita repetir tareas</h3><p>Identifica cómo afecta un cambio a tus planos y al maquinado, sin preparar cada archivo por separado.</p></div>
     </div>
-    <div class="z3-less"><div><b>Menos</b><span>actualizaciones manuales</span></div><div><b>Menos</b><span>errores de entrega</span></div><div><b>Menos</b><span>retrabajo en producción</span></div></div>
+    <a class="btn btn-p" href="{{u:contacto}}">Agenda una demostración con tus archivos</a>
   </div>
 </div></section>
 

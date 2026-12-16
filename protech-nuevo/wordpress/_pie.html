@@ -92,11 +92,11 @@
   });
   // scroll reveal (AOS-like) + counters + bars
   if('IntersectionObserver' in window&&!reduce){
-    var auto=['section h2','section .lead','.feat>div','.prod','.plan','.step','.vs .card','details','.st','.rs>div','.dl>div','.partner','.split>img','form','.z3-adv>a','.z3-ctrl>div','.z3-cases>article','.z3-reviews>figure','.z3-badges','.z3-points>div','.z3-loop','.z3-startup','.about-glass>li','.how-c','#soluciones .pb','.cn-b>li','.cn-card','.nv-c','.of-map'];
+    var auto=['section h2','section .lead','.feat>div','.prod','.plan','.step','.vs .card','details','.st','.rs>div','.dl>div','.partner','.split>img','form','.z3-adv>a','.z3-ctrl>div','.z3-cases>article','.z3-reviews>figure','.z3-badges','.z3-points>div','.z3c','.z3-startup','.about-glass>li','.how-c','#soluciones .pb','.cn-b>li','.cn-card','.nv-c','.of-map'];
     document.querySelectorAll('.pt').forEach(function(r){
       auto.forEach(function(sel){r.querySelectorAll(sel).forEach(function(el){
         if(el.closest('.hs')||el.closest('[data-lz]')||el.hasAttribute('data-aos'))return;
-        var a='fade-up';if(el.matches('.split>img,.vs .card.g'))a='fade-left';if(el.matches('.vs .card.x'))a='fade-right';if(el.matches('.partner,.z3-loop'))a='zoom';
+        var a='fade-up';if(el.matches('.split>img,.vs .card.g'))a='fade-left';if(el.matches('.vs .card.x'))a='fade-right';if(el.matches('.partner,.z3c'))a='zoom';
         el.setAttribute('data-aos',a);
         var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;
         if(el.matches('.feat>div,.prod,.plan,.step,.st,.rs>div,.dl>div,details,.about-glass>li,.how-c,.z3-adv>a,.z3-ctrl>div,.z3-cases>article,.z3-reviews>figure,.z3-points>div'))el.style.setProperty('--d',Math.min(sib,5)*0.08+'s');
@@ -551,6 +551,19 @@
        .catch(function(){btn.disabled=false;btn.innerHTML=bh;err.innerHTML='No pudimos enviar tu solicitud. Escríbenos por <a href="'+link('Hola ProTech, quiero información del programa de Partners.')+'" target="_blank" rel="noopener">WhatsApp</a>.';err.hidden=false;});
     });
   })();
+  // ZW3D: ciclo Diseña · Simula · Fabrica (punto que recorre el anillo e ilumina cada etapa)
+  document.querySelectorAll('[data-z3c]').forEach(function(cy){
+    var dot=cy.querySelector('[data-z3c-dot]'),nds=[].slice.call(cy.querySelectorAll('.z3c-nd')),N=nds.length,P=12000;
+    if(!dot||!N||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var vis=false,hold=-1,el=0,last=0,raf=0;
+    function on(k){nds.forEach(function(n,i){n.classList.toggle('on',i===k);});}
+    function frame(now){raf=0;if(!vis)return;if(last&&hold<0)el+=now-last;last=now;
+      var a=-90+(el%P)/P*360,r=a*Math.PI/180;dot.setAttribute('cx',200+150*Math.cos(r));dot.setAttribute('cy',200+150*Math.sin(r));
+      on(hold>=0?hold:Math.round(((a+90)%360)/(360/N))%N);raf=requestAnimationFrame(frame);}
+    nds.forEach(function(n,i){n.addEventListener('mouseenter',function(){hold=i;el=i*P/N;});n.addEventListener('mouseleave',function(){hold=-1;});});
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;last=0;if(vis&&!raf)raf=requestAnimationFrame(frame);}).observe(cy);
+  });
+
   // Página ZWCAD: lógica de la landing de fin de año (precios, calculadora, comparativa, funciones)
 try{(function () {
   var R = document.querySelector('.pt [data-lzroot]'); if (!R) return;
