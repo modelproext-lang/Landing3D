@@ -83,16 +83,18 @@ def z3cards_html():
 
     def card(name, price, desc, feats, hot, addon=False):
         short = name.replace("ZW3D ", "")
-        lis = "".join(f"<li>{f}</li>" for f in feats if f != MANT)
+        inc = " · ".join(f for f in feats if f != MANT and not f.startswith("Se agrega"))
         msg = f"Hola ProTech, quiero una cotización de {name} (${price:,} MXN + IVA)."
-        cls = "z3p" + (" hot" if hot else "") + (" add" if addon else "")
         badge = '<span class="z3p-badge">Recomendado</span>' if hot else ""
-        tag = '<span class="z3p-tag">Complemento</span>' if addon else ""
         btn = "btn-p" if hot else "btn-o"
-        return (f'<article class="{cls}">{badge}{tag}<h3>{name}</h3><p class="z3p-d">{desc}</p>'
+        if addon:
+            return (f'<article class="z3p add"><div class="z3p-am"><span class="z3p-tag">Complemento</span><h3>{name}</h3>'
+                    f'<p class="z3p-d">{desc} Se agrega a tu licencia.</p></div>'
+                    f'<div class="z3p-pr"><b>${price:,}</b><small>MXN + IVA</small></div>'
+                    f'<a class="btn btn-o wa" data-msg="{msg}" href="#">Cotizar</a></article>')
+        return (f'<article class="z3p{" hot" if hot else ""}">{badge}<h3>{name}</h3>'
                 f'<div class="z3p-pr"><b>${price:,}</b><small>MXN + IVA</small></div>'
-                f'<p class="z3p-ym">✓ 1 año de mantenimiento</p>'
-                f'<details class="z3p-inc"><summary>Qué incluye</summary><ul>{lis}</ul></details>'
+                f'<p class="z3p-inc">{inc}</p>'
                 f'<a class="btn {btn} wa" data-msg="{msg}" href="#">Cotizar {short}</a></article>')
 
     cad = [x for x in PLANS["zw3d"] if "Add-on" not in x[0]]
@@ -103,9 +105,9 @@ def z3cards_html():
             '<button type="button" role="tab" aria-selected="true" class="on" data-z3p="cad">Diseño 3D (CAD)</button>'
             '<button type="button" role="tab" aria-selected="false" data-z3p="cam">Maquinado (CAM)</button></div>')
     cadp = (f'<div class="z3p-panel" data-z3p-panel="cad"><div class="z3p-grid z3p-5">{"".join(card(*x) for x in cad)}</div>'
-            f'<h4 class="z3p-sub">Complementos de simulación</h4><div class="z3p-grid z3p-2">{"".join(card(*x, addon=True) for x in cad_add)}</div></div>')
-    camp = (f'<div class="z3p-panel" data-z3p-panel="cam"><div class="z3p-grid z3p-3">'
-            f'{"".join(card(*x) for x in cam)}{"".join(card(*x, addon=True) for x in cam_add)}</div></div>')
+            f'<div class="z3p-adds">{"".join(card(*x, addon=True) for x in cad_add)}</div></div>')
+    camp = (f'<div class="z3p-panel" data-z3p-panel="cam"><div class="z3p-grid z3p-2">'
+            f'{"".join(card(*x) for x in cam)}</div><div class="z3p-adds">{"".join(card(*x, addon=True) for x in cam_add)}</div></div>')
     return f'<div class="z3p-wrap" data-z3p-wrap>{tabs}{cadp}{camp}</div>'
 
 

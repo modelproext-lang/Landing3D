@@ -558,8 +558,6 @@
     bs.forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-z3p'));});});
     go('cad');
   });
-  // en escritorio, "Qué incluye" siempre abierto
-  if(matchMedia('(min-width:761px)').matches)document.querySelectorAll('.pt .z3p-inc').forEach(function(d){d.open=true;});
   // Página ZWCAD: lógica de la landing de fin de año (precios, calculadora, comparativa, funciones)
 try{(function () {
   var R = document.querySelector('.pt [data-lzroot]'); if (!R) return;
