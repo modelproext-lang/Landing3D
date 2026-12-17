@@ -39,13 +39,10 @@ PLANS = {
         ("ZW3D Professional", 112500, "Diseño de moldes", ["Todo lo de Standard", "Diseño de moldes", "Electrodos", "1 año de mantenimiento incluido"], False),
         ("ZW3D Advanced", 125000, "Maquinaria y equipo", ["Todo lo de Professional", "Tuberías y arneses", "ECAD / MCAD", "Simulación de movimiento", "1 año de mantenimiento incluido"], True),
         ("ZW3D Ultimate", 180000, "CAD/CAM/CAE/PDM", ["Todo lo de Advanced", "Maquinado 2 y 3 ejes", "Gestión de datos (PDM)", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on Structural (STD)", 50000, "Complemento de simulación", ["Simulación estructural", "Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on Structural (PRO)", 125000, "Complemento de simulación", ["Simulación estructural PRO", "Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
     ],
     "cam": [
         ("ZW3D CAM-2X", 62500, "CAD/CAM integrado", ["Todo lo de Lite", "Maquinado 2 ejes", "1 año de mantenimiento incluido"], False),
         ("ZW3D CAM-3X", 112500, "CAD/CAM integrado", ["Todo lo de Lite", "Maquinado 2 y 3 ejes", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on 4-5X", 125000, "Complemento CAM", ["Maquinado 4 y 5 ejes", "Se agrega a tu ZW3D con CAM", "1 año de mantenimiento incluido"], False),
     ],
 }
 
@@ -56,7 +53,7 @@ NETWORK = {"ZWCAD Standard": 18980, "ZWCAD Professional": 24980, "ZWCAD MFG (Mec
 PRODUCTS = [  # orden y textos del cotizador
     ("zwcad", "ZWCAD", "CAD 2D/3D compatible con DWG", "logo-zwcad.webp"),
     ("zw3d", "ZW3D CAD", "CAD/CAE 3D todo en uno", "logo-zw3d.webp"),
-    ("cam", "ZW3D CAM", "Maquinado de 2 a 5 ejes", "logo-zw3d.webp"),
+    ("cam", "ZW3D CAM", "Maquinado 2X y 3X", "logo-zw3d.webp"),
 ]
 
 
@@ -82,7 +79,7 @@ def z3cards_html():
     MANT = "1 año de mantenimiento incluido"
     z = {n: x for x in PLANS["zw3d"] + PLANS["cam"] for n in [x[0]]}
     order = ["ZW3D Lite", "ZW3D Standard", "ZW3D Professional", "ZW3D Advanced", "ZW3D CAM-2X",
-             "ZW3D CAM-3X", "ZW3D Ultimate", "ZW3D Add-on 4-5X", "ZW3D Add-on Structural (STD)", "ZW3D Add-on Structural (PRO)"]
+             "ZW3D CAM-3X", "ZW3D Ultimate"]
     out = []
     for n in order:
         name, price, cat, feats, hot = z[n]

@@ -2180,7 +2180,7 @@
 @media(max-width:480px){.pt .z3c-nd b{font-size:11px;padding:2px 7px}.pt .z3c-hub b{font-size:11px;padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){.pt .z3c-hub img{animation:none}.pt .z3c-c,.pt .z3c-nd b{transition:none}}
 /* precios: todas las versiones en una cuadrícula (referencia ZWSOFT) */
-.pt .z3p-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:stretch;text-align:left;margin-top:36px}
+.pt .z3p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch;text-align:left;margin-top:36px}
 .pt .z3p{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:6px}
 .pt .z3p.hot{border:2px solid var(--b);box-shadow:0 18px 40px rgba(0,150,255,.14)}
 .pt .z3p.add{background:#f8fbff;border-style:dashed}
@@ -2200,6 +2200,11 @@
 @media(max-width:1180px){.pt .z3p-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.pt .z3p-grid{grid-template-columns:1fr 1fr;gap:12px}.pt .z3p{padding:20px 14px 14px}.pt .z3p-pr b{font-size:22px}.pt .z3p h3{font-size:17px}.pt .z3p.hot{order:-1}}
 @media(max-width:400px){.pt .z3p-grid{grid-template-columns:1fr}}
+.pt .z3p-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.pt .z3p-grid>.z3p{flex:0 1 calc(25% - 12px)}
+@media(max-width:1180px){.pt .z3p-grid>.z3p{flex-basis:calc(33.333% - 11px)}}
+@media(max-width:760px){.pt .z3p-grid>.z3p{flex-basis:calc(50% - 6px)}}
+@media(max-width:400px){.pt .z3p-grid>.z3p{flex-basis:100%}}
 /* ===== Quiénes somos (réplica de la sección original, animación AOS 800ms ease-in-out-sine) ===== */
 .pt .about-h{position:relative;overflow:hidden;padding:clamp(56px,7vw,96px) 0 clamp(40px,4vw,64px);background:#fff}
 .pt .about-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative;z-index:3}
