@@ -34,18 +34,18 @@ PLANS = {
           "Cotas, anotaciones y cálculo mecánico"], False),
     ],
     "zw3d": [
-        ("ZW3D Lite", 45000, "Piezas y ensambles.", ["Sólidos", "Ensambles", "Planos 2D", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Standard", 75000, "Sólidos y superficies.", ["Superficies", "Lámina metálica", "Soldadura", "Análisis estático", "1 año de mantenimiento incluido"], True),
-        ("ZW3D Professional", 112500, "Standard + moldes.", ["Todo lo de Standard", "Moldes", "Electrodos", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Advanced", 125000, "Standard + tuberías.", ["Todo lo de Standard", "Tuberías", "Arneses", "ECAD / MCAD", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Ultimate", 180000, "Diseño, moldes y CAM.", ["Todo lo de Standard", "Moldes y electrodos", "CAM 2X y 3X", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on Structural (STD)", 50000, "Simulación estructural.", ["Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on Structural (PRO)", 125000, "Simulación estructural PRO.", ["Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Lite", 45000, "Diseño de producto", ["CAD básico", "Planos 2D", "Importa +25 formatos CAD", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Standard", 75000, "Diseño de producto", ["CAD avanzado", "Lámina y soldadura", "Estructuras de acero", "Análisis estático de piezas", "1 año de mantenimiento incluido"], True),
+        ("ZW3D Professional", 112500, "Diseño de moldes", ["Todo lo de Standard", "Diseño de moldes", "Electrodos", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Advanced", 125000, "Maquinaria y equipo", ["Todo lo de Professional", "Tuberías y arneses", "ECAD / MCAD", "Simulación de movimiento", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Ultimate", 180000, "CAD/CAM/CAE/PDM", ["Todo lo de Advanced", "Maquinado 2 y 3 ejes", "Gestión de datos (PDM)", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on Structural (STD)", 50000, "Complemento de simulación", ["Simulación estructural", "Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on Structural (PRO)", 125000, "Complemento de simulación", ["Simulación estructural PRO", "Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
     ],
     "cam": [
-        ("ZW3D CAM-2X", 62500, "Maquinado 2 ejes.", ["Fresado 2X", "Torneado 2X", "1 año de mantenimiento incluido"], False),
-        ("ZW3D CAM-3X", 112500, "Maquinado 2 y 3 ejes.", ["Fresado 2X y 3X", "Torneado 2X", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on 4-5X", 125000, "Maquinado 4 y 5 ejes.", ["Se agrega a tu ZW3D con CAM", "1 año de mantenimiento incluido"], False),
+        ("ZW3D CAM-2X", 62500, "CAD/CAM integrado", ["Todo lo de Lite", "Maquinado 2 ejes", "1 año de mantenimiento incluido"], False),
+        ("ZW3D CAM-3X", 112500, "CAD/CAM integrado", ["Todo lo de Lite", "Maquinado 2 y 3 ejes", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on 4-5X", 125000, "Complemento CAM", ["Maquinado 4 y 5 ejes", "Se agrega a tu ZW3D con CAM", "1 año de mantenimiento incluido"], False),
     ],
 }
 
@@ -78,37 +78,25 @@ def cotizador_html(img_of, start=None):
 
 
 def z3cards_html():
-    """Tarjetas de precio de ZW3D con el estilo de las de ZWCAD."""
+    """Todas las versiones de ZW3D en una sola cuadrícula (referencia: página de precios de ZWSOFT)."""
     MANT = "1 año de mantenimiento incluido"
-
-    def card(name, price, desc, feats, hot, addon=False):
+    z = {n: x for x in PLANS["zw3d"] + PLANS["cam"] for n in [x[0]]}
+    order = ["ZW3D Lite", "ZW3D Standard", "ZW3D Professional", "ZW3D Advanced", "ZW3D CAM-2X",
+             "ZW3D CAM-3X", "ZW3D Ultimate", "ZW3D Add-on 4-5X", "ZW3D Add-on Structural (STD)", "ZW3D Add-on Structural (PRO)"]
+    out = []
+    for n in order:
+        name, price, cat, feats, hot = z[n]
+        addon = "Add-on" in name
         short = name.replace("ZW3D ", "")
-        inc = " · ".join(f for f in feats if f != MANT and not f.startswith("Se agrega"))
+        lis = "".join(f"<li>{f}</li>" for f in feats if f != MANT)
         msg = f"Hola ProTech, quiero una cotización de {name} (${price:,} MXN + IVA)."
         badge = '<span class="z3p-badge">Recomendado</span>' if hot else ""
-        btn = "btn-p" if hot else "btn-o"
-        if addon:
-            return (f'<article class="z3p add"><div class="z3p-am"><span class="z3p-tag">Complemento</span><h3>{name}</h3>'
-                    f'<p class="z3p-d">{desc} Se agrega a tu licencia.</p></div>'
-                    f'<div class="z3p-pr"><b>${price:,}</b><small>MXN + IVA</small></div>'
-                    f'<a class="btn btn-o wa" data-msg="{msg}" href="#">Cotizar</a></article>')
-        return (f'<article class="z3p{" hot" if hot else ""}">{badge}<h3>{name}</h3>'
-                f'<div class="z3p-pr"><b>${price:,}</b><small>MXN + IVA</small></div>'
-                f'<p class="z3p-inc">{inc}</p>'
-                f'<a class="btn {btn} wa" data-msg="{msg}" href="#">Cotizar {short}</a></article>')
-
-    cad = [x for x in PLANS["zw3d"] if "Add-on" not in x[0]]
-    cad_add = [x for x in PLANS["zw3d"] if "Add-on" in x[0]]
-    cam = [x for x in PLANS["cam"] if "Add-on" not in x[0]]
-    cam_add = [x for x in PLANS["cam"] if "Add-on" in x[0]]
-    tabs = ('<div class="z3p-tabs" role="tablist" aria-label="Tipo de software">'
-            '<button type="button" role="tab" aria-selected="true" class="on" data-z3p="cad">Diseño 3D (CAD)</button>'
-            '<button type="button" role="tab" aria-selected="false" data-z3p="cam">Maquinado (CAM)</button></div>')
-    cadp = (f'<div class="z3p-panel" data-z3p-panel="cad"><div class="z3p-grid z3p-5">{"".join(card(*x) for x in cad)}</div>'
-            f'<div class="z3p-adds">{"".join(card(*x, addon=True) for x in cad_add)}</div></div>')
-    camp = (f'<div class="z3p-panel" data-z3p-panel="cam"><div class="z3p-grid z3p-2">'
-            f'{"".join(card(*x) for x in cam)}</div><div class="z3p-adds">{"".join(card(*x, addon=True) for x in cam_add)}</div></div>')
-    return f'<div class="z3p-wrap" data-z3p-wrap>{tabs}{cadp}{camp}</div>'
+        cls = "z3p" + (" hot" if hot else "") + (" add" if addon else "")
+        trial = "" if addon else f'<a class="z3p-tr wa" data-msg="Hola ProTech, quiero la prueba gratis de 30 días de {name}." href="#">Prueba gratis 30 días</a>'
+        out.append(f'<article class="{cls}">{badge}<span class="z3p-cat">{cat}</span><h3>{short}</h3>'
+                   f'<div class="z3p-pr"><b>${price:,}</b><small>MXN + IVA</small></div><ul>{lis}</ul>'
+                   f'<a class="btn {"btn-p" if hot else "btn-o"} wa" data-msg="{msg}" href="#">Cotizar</a>{trial}</article>')
+    return f'<div class="z3p-grid">{"".join(out)}</div>'
 
 
 def plans_html(key, limit=None):
