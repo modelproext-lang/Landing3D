@@ -35,10 +35,10 @@ PLANS = {
     ],
     "zw3d": [
         ("ZW3D Lite", 45000, "Diseño de producto", ["CAD básico", "Planos 2D", "Importa +25 formatos CAD", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Standard", 75000, "Diseño de producto", ["CAD avanzado", "Lámina y soldadura", "Estructuras de acero", "Análisis estático de piezas", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Standard", 75000, "Diseño de producto", ["CAD avanzado", "Lámina y soldadura", "Estructuras de acero", "Ingeniería inversa", "1 año de mantenimiento incluido"], False),
         ("ZW3D Professional", 112500, "Diseño de moldes", ["Todo lo de Standard", "Diseño de moldes", "Electrodos", "1 año de mantenimiento incluido"], False),
         ("ZW3D Advanced", 125000, "Maquinaria y equipo", ["Todo lo de Professional", "Tuberías y arneses", "ECAD / MCAD", "Simulación de movimiento", "1 año de mantenimiento incluido"], True),
-        ("ZW3D Ultimate", 180000, "CAD/CAM/CAE/PDM", ["Todo lo de Advanced", "Maquinado 2 y 3 ejes", "Gestión de datos (PDM)", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Ultimate", 180000, "CAD/CAM/CAE/PDM", ["Todo lo de Advanced", "Maquinado 2 y 3 ejes", "Análisis estático de ensambles", "1 año de mantenimiento incluido"], False),
     ],
     "cam": [
         ("ZW3D CAM-2X", 62500, "CAD/CAM integrado", ["Todo lo de Lite", "Maquinado 2 ejes", "1 año de mantenimiento incluido"], False),
