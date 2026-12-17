@@ -550,6 +550,16 @@
     new IntersectionObserver(function(es){vis=es[0].isIntersecting;last=0;if(vis&&!raf)raf=requestAnimationFrame(frame);}).observe(cy);
   });
 
+  // ZW3D: pestañas de precios CAD / CAM
+  document.querySelectorAll('.pt [data-z3p-wrap]').forEach(function(w){
+    var bs=w.querySelectorAll('[data-z3p]'),ps=w.querySelectorAll('[data-z3p-panel]');
+    function go(k){bs.forEach(function(b){var on=b.getAttribute('data-z3p')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+      ps.forEach(function(p){p.hidden=p.getAttribute('data-z3p-panel')!==k;});}
+    bs.forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-z3p'));});});
+    go('cad');
+  });
+  // en escritorio, "Qué incluye" siempre abierto
+  if(matchMedia('(min-width:761px)').matches)document.querySelectorAll('.pt .z3p-inc').forEach(function(d){d.open=true;});
   // Página ZWCAD: lógica de la landing de fin de año (precios, calculadora, comparativa, funciones)
 try{(function () {
   var R = document.querySelector('.pt [data-lzroot]'); if (!R) return;

@@ -86,6 +86,38 @@ def cotizador_html(img_of, start=None):
             "o consulta la lista de precios más abajo.</p></noscript></div>")
 
 
+def z3cards_html():
+    """Tarjetas de precio de ZW3D con el estilo de las de ZWCAD."""
+    MANT = "1 año de mantenimiento incluido"
+
+    def card(name, price, desc, feats, hot, addon=False):
+        short = name.replace("ZW3D ", "")
+        lis = "".join(f"<li>{f}</li>" for f in feats if f != MANT)
+        msg = f"Hola ProTech, quiero una cotización de {name} (${price:,} MXN + IVA)."
+        cls = "z3p" + (" hot" if hot else "") + (" add" if addon else "")
+        badge = '<span class="z3p-badge">Recomendado</span>' if hot else ""
+        tag = '<span class="z3p-tag">Complemento</span>' if addon else ""
+        btn = "btn-p" if hot else "btn-o"
+        return (f'<article class="{cls}">{badge}{tag}<h3>{name}</h3><p class="z3p-d">{desc}</p>'
+                f'<div class="z3p-pr"><b>${price:,}</b><small>MXN + IVA</small></div>'
+                f'<p class="z3p-ym">✓ {MANT}</p>'
+                f'<details class="z3p-inc"><summary>Qué incluye</summary><ul>{lis}</ul></details>'
+                f'<a class="btn {btn} wa" data-msg="{msg}" href="#">Cotizar {short}</a></article>')
+
+    cad = [x for x in PLANS["zw3d"] if "Add-on" not in x[0]]
+    cad_add = [x for x in PLANS["zw3d"] if "Add-on" in x[0]]
+    cam = [x for x in PLANS["cam"] if "Add-on" not in x[0]]
+    cam_add = [x for x in PLANS["cam"] if "Add-on" in x[0]]
+    tabs = ('<div class="z3p-tabs" role="tablist" aria-label="Tipo de software">'
+            '<button type="button" role="tab" aria-selected="true" class="on" data-z3p="cad">Diseño 3D (CAD)</button>'
+            '<button type="button" role="tab" aria-selected="false" data-z3p="cam">Maquinado (CAM)</button></div>')
+    cadp = (f'<div class="z3p-panel" data-z3p-panel="cad"><div class="z3p-grid z3p-5">{"".join(card(*x) for x in cad)}</div>'
+            f'<h4 class="z3p-sub">Complementos de simulación</h4><div class="z3p-grid z3p-2">{"".join(card(*x, addon=True) for x in cad_add)}</div></div>')
+    camp = (f'<div class="z3p-panel" data-z3p-panel="cam"><div class="z3p-grid z3p-3">'
+            f'{"".join(card(*x) for x in cam)}{"".join(card(*x, addon=True) for x in cam_add)}</div></div>')
+    return f'<div class="z3p-wrap" data-z3p-wrap>{tabs}{cadp}{camp}</div>'
+
+
 def plans_html(key, limit=None):
     items = PLANS[key][:limit] if limit else PLANS[key]
     out = []
@@ -185,6 +217,7 @@ def render(text, url_of, img_of):
     text = re.sub(r"\{\{plans-lic:(\w+)\}\}", lambda m: plans_lic_html(m.group(1)), text)
     text = re.sub(r"\{\{plans:(\w+)(?::(\d+))?\}\}", lambda m: plans_html(m.group(1), int(m.group(2)) if m.group(2) else None), text)
     text = text.replace("{{terminos}}", terms_html())
+    text = text.replace("{{z3cards}}", z3cards_html())
     text = re.sub(r"\{\{cotizador(?::(\w+))?\}\}", lambda m: cotizador_html(img_of, m.group(1)), text)
     text = re.sub(r"\{\{u:([\w-]+)\}\}", lambda m: url_of(m.group(1)), text)
     text = re.sub(r"\{\{img:([\w.-]+)\}\}", lambda m: img_of(m.group(1)), text)
