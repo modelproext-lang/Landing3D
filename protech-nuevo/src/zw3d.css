@@ -201,7 +201,7 @@
 .pt .z3p-badge{position:absolute;top:-13px;left:22px;background:var(--b);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
 .pt .z3p-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:#e6f4ff;padding:4px 10px;border-radius:999px}
 .pt .z3p h3{font-size:18px;margin:0;color:var(--n)}
-.pt .z3p-d{font-size:14px;color:var(--m);margin:0;min-height:42px}
+.pt .z3p-d{font-size:14px;color:var(--m);margin:0;min-height:21px}
 .pt .z3p-pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .pt .z3p-pr b{font-size:32px;font-weight:700;color:var(--n);letter-spacing:-.02em;line-height:1.05}
 .pt .z3p-pr small{font-size:13px;color:var(--m)}

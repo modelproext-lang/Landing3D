@@ -34,27 +34,18 @@ PLANS = {
           "Cotas, anotaciones y cálculo mecánico"], False),
     ],
     "zw3d": [
-        ("ZW3D Lite", 45000, "Modelado básico de sólidos.", ["Modelado de sólidos", "Ensambles", "Planos 2D", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Standard", 75000, "Sólidos y superficies para producto real.",
-         ["Modelado de superficies", "Ensambles y biblioteca de piezas", "Lámina (chapa metálica)", "Ingeniería inversa",
-          "Soldadura y estructuras", "Análisis estático de piezas", "1 año de mantenimiento incluido"], True),
-        ("ZW3D Professional", 112500, "Standard más moldes y electrodos.",
-         ["Todo lo de Standard", "Diseño de moldes", "Electrodos", "Análisis estático de piezas", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Advanced", 125000, "Standard más tuberías, arneses y ECAD.",
-         ["Todo lo de Standard", "Tuberías (Piping)", "Arneses (Harness)", "ECAD / MCAD", "Colaboración",
-          "Análisis estático de pieza y ensamble", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Ultimate", 180000, "La suite completa de diseño a fabricación.",
-         ["Todo lo de Standard", "Moldes y electrodos", "CAM 2X y 3X", "Análisis estático de pieza y ensamble", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on Structural (STD)", 50000, "Complemento de simulación estructural.",
-         ["Se agrega a tu licencia de ZW3D", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on Structural (PRO)", 125000, "Complemento de simulación estructural, nivel PRO.",
-         ["Se agrega a tu licencia de ZW3D", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Lite", 45000, "Piezas y ensambles.", ["Sólidos", "Ensambles", "Planos 2D", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Standard", 75000, "Sólidos y superficies.", ["Superficies", "Lámina metálica", "Soldadura", "Análisis estático", "1 año de mantenimiento incluido"], True),
+        ("ZW3D Professional", 112500, "Standard + moldes.", ["Todo lo de Standard", "Moldes", "Electrodos", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Advanced", 125000, "Standard + tuberías.", ["Todo lo de Standard", "Tuberías", "Arneses", "ECAD / MCAD", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Ultimate", 180000, "Diseño, moldes y CAM.", ["Todo lo de Standard", "Moldes y electrodos", "CAM 2X y 3X", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on Structural (STD)", 50000, "Simulación estructural.", ["Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on Structural (PRO)", 125000, "Simulación estructural PRO.", ["Se agrega a tu ZW3D", "1 año de mantenimiento incluido"], False),
     ],
     "cam": [
-        ("ZW3D CAM-2X", 62500, "Maquinado 2 ejes.", ["Fresado 2X", "Torneado 2X", "Edición de trayectorias", "1 año de mantenimiento incluido"], False),
-        ("ZW3D CAM-3X", 112500, "Maquinado 2 y 3 ejes.", ["Fresado 2X", "Torneado 2X", "Fresado 3X (Quick Mill)", "Edición de trayectorias", "1 año de mantenimiento incluido"], False),
-        ("ZW3D Add-on 4-5X", 125000, "Complemento para maquinado de 4 y 5 ejes.",
-         ["Maquinado de 4 y 5 ejes", "Se agrega a tu licencia de ZW3D con CAM", "1 año de mantenimiento incluido"], False),
+        ("ZW3D CAM-2X", 62500, "Maquinado 2 ejes.", ["Fresado 2X", "Torneado 2X", "1 año de mantenimiento incluido"], False),
+        ("ZW3D CAM-3X", 112500, "Maquinado 2 y 3 ejes.", ["Fresado 2X y 3X", "Torneado 2X", "1 año de mantenimiento incluido"], False),
+        ("ZW3D Add-on 4-5X", 125000, "Maquinado 4 y 5 ejes.", ["Se agrega a tu ZW3D con CAM", "1 año de mantenimiento incluido"], False),
     ],
 }
 
@@ -100,7 +91,7 @@ def z3cards_html():
         btn = "btn-p" if hot else "btn-o"
         return (f'<article class="{cls}">{badge}{tag}<h3>{name}</h3><p class="z3p-d">{desc}</p>'
                 f'<div class="z3p-pr"><b>${price:,}</b><small>MXN + IVA</small></div>'
-                f'<p class="z3p-ym">✓ {MANT}</p>'
+                f'<p class="z3p-ym">✓ 1 año de mantenimiento</p>'
                 f'<details class="z3p-inc"><summary>Qué incluye</summary><ul>{lis}</ul></details>'
                 f'<a class="btn {btn} wa" data-msg="{msg}" href="#">Cotizar {short}</a></article>')
 
